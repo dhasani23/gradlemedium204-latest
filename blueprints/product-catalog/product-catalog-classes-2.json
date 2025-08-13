@@ -1,0 +1,770 @@
+[
+    {
+        "name": "ProductController",
+        "package": "com.gradlemedium204.productcatalog.controller",
+        "type": "controller",
+        "description": "REST controller for product management endpoints",
+        "dependencies": ["com.gradlemedium204.productcatalog.service.ProductService", "com.gradlemedium204.productcatalog.dto.ProductDto", "com.gradlemedium204.common.dto.ResponseDto"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "productService",
+                "type": "ProductService",
+                "description": "Product service for business logic"
+            }
+        ],
+        "methods": [
+            {
+                "name": "createProduct",
+                "returnType": "ResponseEntity<ResponseDto<ProductDto>>",
+                "parameters": [
+                    {
+                        "name": "productDto",
+                        "type": "ProductDto"
+                    }
+                ],
+                "description": "Create new product endpoint"
+            },
+            {
+                "name": "updateProduct",
+                "returnType": "ResponseEntity<ResponseDto<ProductDto>>",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "productDto",
+                        "type": "ProductDto"
+                    }
+                ],
+                "description": "Update product endpoint"
+            },
+            {
+                "name": "getProduct",
+                "returnType": "ResponseEntity<ResponseDto<ProductDto>>",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get product by ID endpoint"
+            },
+            {
+                "name": "getAllProducts",
+                "returnType": "ResponseEntity<ResponseDto<List<ProductDto>>>",
+                "parameters": [],
+                "description": "Get all products endpoint"
+            },
+            {
+                "name": "deleteProduct",
+                "returnType": "ResponseEntity<ResponseDto<Void>>",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Delete product endpoint"
+            },
+            {
+                "name": "getProductBySku",
+                "returnType": "ResponseEntity<ResponseDto<ProductDto>>",
+                "parameters": [
+                    {
+                        "name": "sku",
+                        "type": "String"
+                    }
+                ],
+                "description": "Get product by SKU endpoint"
+            }
+        ]
+    },
+    {
+        "name": "CategoryController",
+        "package": "com.gradlemedium204.productcatalog.controller",
+        "type": "controller",
+        "description": "REST controller for category management endpoints",
+        "dependencies": ["com.gradlemedium204.productcatalog.service.CategoryService", "com.gradlemedium204.productcatalog.dto.CategoryDto", "com.gradlemedium204.common.dto.ResponseDto"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "categoryService",
+                "type": "CategoryService",
+                "description": "Category service for business logic"
+            }
+        ],
+        "methods": [
+            {
+                "name": "createCategory",
+                "returnType": "ResponseEntity<ResponseDto<CategoryDto>>",
+                "parameters": [
+                    {
+                        "name": "categoryDto",
+                        "type": "CategoryDto"
+                    }
+                ],
+                "description": "Create new category endpoint"
+            },
+            {
+                "name": "updateCategory",
+                "returnType": "ResponseEntity<ResponseDto<CategoryDto>>",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "categoryDto",
+                        "type": "CategoryDto"
+                    }
+                ],
+                "description": "Update category endpoint"
+            },
+            {
+                "name": "getCategory",
+                "returnType": "ResponseEntity<ResponseDto<CategoryDto>>",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get category by ID endpoint"
+            },
+            {
+                "name": "getRootCategories",
+                "returnType": "ResponseEntity<ResponseDto<List<CategoryDto>>>",
+                "parameters": [],
+                "description": "Get root categories endpoint"
+            },
+            {
+                "name": "getSubCategories",
+                "returnType": "ResponseEntity<ResponseDto<List<CategoryDto>>>",
+                "parameters": [
+                    {
+                        "name": "parentId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get subcategories endpoint"
+            },
+            {
+                "name": "getCategoryHierarchy",
+                "returnType": "ResponseEntity<ResponseDto<List<CategoryDto>>>",
+                "parameters": [
+                    {
+                        "name": "categoryId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get category hierarchy endpoint"
+            }
+        ]
+    },
+    {
+        "name": "InventoryController",
+        "package": "com.gradlemedium204.productcatalog.controller",
+        "type": "controller",
+        "description": "REST controller for inventory management endpoints",
+        "dependencies": ["com.gradlemedium204.productcatalog.service.InventoryService", "com.gradlemedium204.productcatalog.dto.InventoryDto", "com.gradlemedium204.common.dto.ResponseDto"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "inventoryService",
+                "type": "InventoryService",
+                "description": "Inventory service for business logic"
+            }
+        ],
+        "methods": [
+            {
+                "name": "updateInventory",
+                "returnType": "ResponseEntity<ResponseDto<InventoryDto>>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "inventoryDto",
+                        "type": "InventoryDto"
+                    }
+                ],
+                "description": "Update inventory endpoint"
+            },
+            {
+                "name": "getInventory",
+                "returnType": "ResponseEntity<ResponseDto<InventoryDto>>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get inventory by product ID endpoint"
+            },
+            {
+                "name": "reserveStock",
+                "returnType": "ResponseEntity<ResponseDto<Boolean>>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "quantity",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Reserve stock endpoint"
+            },
+            {
+                "name": "releaseStock",
+                "returnType": "ResponseEntity<ResponseDto<Void>>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "quantity",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Release stock endpoint"
+            },
+            {
+                "name": "getLowStockItems",
+                "returnType": "ResponseEntity<ResponseDto<List<InventoryDto>>>",
+                "parameters": [],
+                "description": "Get low stock items endpoint"
+            }
+        ]
+    },
+    {
+        "name": "ProductSearchController",
+        "package": "com.gradlemedium204.productcatalog.controller",
+        "type": "controller",
+        "description": "REST controller for product search and filtering endpoints",
+        "dependencies": ["com.gradlemedium204.productcatalog.service.ProductSearchService", "com.gradlemedium204.productcatalog.dto.ProductSearchDto", "com.gradlemedium204.common.dto.ResponseDto"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "productSearchService",
+                "type": "ProductSearchService",
+                "description": "Product search service for business logic"
+            }
+        ],
+        "methods": [
+            {
+                "name": "searchProducts",
+                "returnType": "ResponseEntity<ResponseDto<List<ProductDto>>>",
+                "parameters": [
+                    {
+                        "name": "searchDto",
+                        "type": "ProductSearchDto"
+                    }
+                ],
+                "description": "Search products endpoint"
+            },
+            {
+                "name": "searchByKeyword",
+                "returnType": "ResponseEntity<ResponseDto<List<ProductDto>>>",
+                "parameters": [
+                    {
+                        "name": "keyword",
+                        "type": "String"
+                    }
+                ],
+                "description": "Search by keyword endpoint"
+            },
+            {
+                "name": "searchByCategory",
+                "returnType": "ResponseEntity<ResponseDto<List<ProductDto>>>",
+                "parameters": [
+                    {
+                        "name": "categoryId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Search by category endpoint"
+            },
+            {
+                "name": "searchByPriceRange",
+                "returnType": "ResponseEntity<ResponseDto<List<ProductDto>>>",
+                "parameters": [
+                    {
+                        "name": "minPrice",
+                        "type": "BigDecimal"
+                    },
+                    {
+                        "name": "maxPrice",
+                        "type": "BigDecimal"
+                    }
+                ],
+                "description": "Search by price range endpoint"
+            },
+            {
+                "name": "getPopularProducts",
+                "returnType": "ResponseEntity<ResponseDto<List<ProductDto>>>",
+                "parameters": [
+                    {
+                        "name": "limit",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Get popular products endpoint"
+            }
+        ]
+    },
+    {
+        "name": "ProductDto",
+        "package": "com.gradlemedium204.productcatalog.dto",
+        "type": "dto",
+        "description": "Data transfer object for product information",
+        "dependencies": ["com.gradlemedium204.common.dto.BaseDto"],
+        "implements": [],
+        "extends": "com.gradlemedium204.common.dto.BaseDto",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Product identifier"
+            },
+            {
+                "name": "name",
+                "type": "String",
+                "description": "Product name"
+            },
+            {
+                "name": "description",
+                "type": "String",
+                "description": "Product description"
+            },
+            {
+                "name": "sku",
+                "type": "String",
+                "description": "Stock keeping unit"
+            },
+            {
+                "name": "categoryId",
+                "type": "Long",
+                "description": "Category identifier"
+            },
+            {
+                "name": "categoryName",
+                "type": "String",
+                "description": "Category name"
+            },
+            {
+                "name": "brand",
+                "type": "String",
+                "description": "Product brand"
+            },
+            {
+                "name": "weight",
+                "type": "Double",
+                "description": "Product weight"
+            },
+            {
+                "name": "dimensions",
+                "type": "String",
+                "description": "Product dimensions"
+            },
+            {
+                "name": "status",
+                "type": "String",
+                "description": "Product status"
+            },
+            {
+                "name": "tags",
+                "type": "Set<String>",
+                "description": "Product tags"
+            },
+            {
+                "name": "currentPrice",
+                "type": "BigDecimal",
+                "description": "Current price"
+            },
+            {
+                "name": "availableQuantity",
+                "type": "Integer",
+                "description": "Available quantity"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Get product ID"
+            },
+            {
+                "name": "setId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Set product ID"
+            },
+            {
+                "name": "getName",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get product name"
+            },
+            {
+                "name": "setName",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set product name"
+            }
+        ]
+    },
+    {
+        "name": "CategoryDto",
+        "package": "com.gradlemedium204.productcatalog.dto",
+        "type": "dto",
+        "description": "Data transfer object for category information",
+        "dependencies": ["com.gradlemedium204.common.dto.BaseDto"],
+        "implements": [],
+        "extends": "com.gradlemedium204.common.dto.BaseDto",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Category identifier"
+            },
+            {
+                "name": "name",
+                "type": "String",
+                "description": "Category name"
+            },
+            {
+                "name": "description",
+                "type": "String",
+                "description": "Category description"
+            },
+            {
+                "name": "parentCategoryId",
+                "type": "Long",
+                "description": "Parent category identifier"
+            },
+            {
+                "name": "level",
+                "type": "Integer",
+                "description": "Category level"
+            },
+            {
+                "name": "sortOrder",
+                "type": "Integer",
+                "description": "Sort order"
+            },
+            {
+                "name": "isActive",
+                "type": "Boolean",
+                "description": "Active status"
+            },
+            {
+                "name": "subCategories",
+                "type": "List<CategoryDto>",
+                "description": "Subcategories"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Get category ID"
+            },
+            {
+                "name": "setId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Set category ID"
+            },
+            {
+                "name": "getName",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get category name"
+            },
+            {
+                "name": "setName",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set category name"
+            }
+        ]
+    },
+    {
+        "name": "InventoryDto",
+        "package": "com.gradlemedium204.productcatalog.dto",
+        "type": "dto",
+        "description": "Data transfer object for inventory information",
+        "dependencies": ["com.gradlemedium204.common.dto.BaseDto"],
+        "implements": [],
+        "extends": "com.gradlemedium204.common.dto.BaseDto",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Inventory identifier"
+            },
+            {
+                "name": "productId",
+                "type": "Long",
+                "description": "Product identifier"
+            },
+            {
+                "name": "quantity",
+                "type": "Integer",
+                "description": "Available quantity"
+            },
+            {
+                "name": "reservedQuantity",
+                "type": "Integer",
+                "description": "Reserved quantity"
+            },
+            {
+                "name": "reorderLevel",
+                "type": "Integer",
+                "description": "Reorder level"
+            },
+            {
+                "name": "maxStockLevel",
+                "type": "Integer",
+                "description": "Maximum stock level"
+            },
+            {
+                "name": "warehouseLocation",
+                "type": "String",
+                "description": "Warehouse location"
+            },
+            {
+                "name": "lastRestockDate",
+                "type": "LocalDateTime",
+                "description": "Last restock date"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Get inventory ID"
+            },
+            {
+                "name": "setId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Set inventory ID"
+            },
+            {
+                "name": "getAvailableQuantity",
+                "returnType": "Integer",
+                "parameters": [],
+                "description": "Get available quantity"
+            },
+            {
+                "name": "isLowStock",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if stock is low"
+            }
+        ]
+    },
+    {
+        "name": "PriceDto",
+        "package": "com.gradlemedium204.productcatalog.dto",
+        "type": "dto",
+        "description": "Data transfer object for price information",
+        "dependencies": ["com.gradlemedium204.common.dto.BaseDto"],
+        "implements": [],
+        "extends": "com.gradlemedium204.common.dto.BaseDto",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Price identifier"
+            },
+            {
+                "name": "productId",
+                "type": "Long",
+                "description": "Product identifier"
+            },
+            {
+                "name": "basePrice",
+                "type": "BigDecimal",
+                "description": "Base price"
+            },
+            {
+                "name": "salePrice",
+                "type": "BigDecimal",
+                "description": "Sale price"
+            },
+            {
+                "name": "currency",
+                "type": "String",
+                "description": "Currency"
+            },
+            {
+                "name": "discountPercentage",
+                "type": "BigDecimal",
+                "description": "Discount percentage"
+            },
+            {
+                "name": "effectiveDate",
+                "type": "LocalDateTime",
+                "description": "Effective date"
+            },
+            {
+                "name": "expiryDate",
+                "type": "LocalDateTime",
+                "description": "Expiry date"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Get price ID"
+            },
+            {
+                "name": "setId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Set price ID"
+            },
+            {
+                "name": "getCurrentPrice",
+                "returnType": "BigDecimal",
+                "parameters": [],
+                "description": "Get current price"
+            },
+            {
+                "name": "isOnSale",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if on sale"
+            }
+        ]
+    },
+    {
+        "name": "ProductImageDto",
+        "package": "com.gradlemedium204.productcatalog.dto",
+        "type": "dto",
+        "description": "Data transfer object for product image information",
+        "dependencies": ["com.gradlemedium204.common.dto.BaseDto"],
+        "implements": [],
+        "extends": "com.gradlemedium204.common.dto.BaseDto",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Image identifier"
+            },
+            {
+                "name": "productId",
+                "type": "Long",
+                "description": "Product identifier"
+            },
+            {
+                "name": "imageUrl",
+                "type": "String",
+                "description": "Image URL"
+            },
+            {
+                "name": "altText",
+                "type": "String",
+                "description": "Alternative text"
+            },
+            {
+                "name": "isPrimary",
+                "type": "Boolean",
+                "description": "Primary image flag"
+            },
+            {
+                "name": "sortOrder",
+                "type": "Integer",
+                "description": "Sort order"
+            },
+            {
+                "name": "imageType",
+                "type": "String",
+                "description": "Image type"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Get image ID"
+            },
+            {
+                "name": "setId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Set image ID"
+            },
+            {
+                "name": "getImageUrl",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get image URL"
+            },
+            {
+                "name": "setImageUrl",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "imageUrl",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set image URL"
+            }
+        ]
+    }
+]

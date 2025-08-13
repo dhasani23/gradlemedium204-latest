@@ -1,0 +1,31 @@
+/*
+ * Gradle settings file for the gradlemedium204 e-commerce platform
+ * This file defines the multi-module project structure
+ */
+
+rootProject.name = 'gradlemedium204'
+
+// Include all modules in the project
+include 'common'
+include 'aws-integration'
+include 'user-management'
+include 'product-catalog'
+include 'order-processing'
+include 'notification-service'
+
+// Configure module paths if needed
+// project(':moduleName').projectDir = new File(settingsDir, 'custom/path/to/module')
+
+// Root project will act as the main application entry point and orchestrator
+// for the entire e-commerce platform
+
+/*
+ * Module dependency structure:
+ * - common: base module with shared components used by all other modules
+ * - aws-integration: depends on common, provides AWS service integration
+ * - user-management: depends on common and aws-integration
+ * - product-catalog: depends on common and aws-integration
+ * - order-processing: depends on common, aws-integration, user-management, and product-catalog
+ * - notification-service: depends on common and aws-integration
+ * - root (this module): depends on all other modules
+ */

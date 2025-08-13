@@ -1,0 +1,92 @@
+/*
+ * Build file for User Management Module
+ * 
+ * This module handles user registration, authentication, authorization, profile management, 
+ * and user preferences.
+ */
+
+apply plugin: 'java'
+apply plugin: 'io.spring.dependency-management'
+
+sourceCompatibility = JavaVersion.VERSION_1_8
+targetCompatibility = JavaVersion.VERSION_1_8
+
+description = 'User Management Module for the gradlemedium204 application'
+
+dependencyManagement {
+    imports {
+        mavenBom "org.springframework.boot:spring-boot-dependencies:${springBootVersion}"
+    }
+}
+
+dependencies {
+    // Internal module dependencies
+    implementation project(':common')
+    implementation project(':aws-integration')
+    
+    // Spring Boot dependencies
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+    
+    // JWT for authentication
+    implementation 'io.jsonwebtoken:jjwt:0.9.0'
+    
+    // Database dependencies
+    implementation 'com.h2database:h2:1.4.196'
+    
+    // Lombok for reducing boilerplate code
+    compileOnly 'org.projectlombok:lombok:1.16.20'
+    annotationProcessor 'org.projectlombok:lombok:1.16.20'
+    
+    // AWS dependencies will be available via the aws-integration module
+    
+    // Test dependencies
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.springframework.security:spring-security-test'
+}
+
+// Disable the default Spring Boot main class detection
+bootJar {
+    enabled = false
+}
+
+// Enable JAR creation
+jar {
+    enabled = true
+}
+
+// Configure test execution
+test {
+    useJUnit()
+    testLogging {
+        events 'passed', 'skipped', 'failed'
+    }
+}
+
+// Task for cleaning compiled classes and resources
+clean {
+    delete 'build'
+}
+
+// Additional task for generating JavaDoc
+task generateJavadoc(type: Javadoc) {
+    source = sourceSets.main.allJava
+    classpath = configurations.compileClasspath
+    options.windowTitle = 'User Management Module API Documentation'
+    options.header = 'User Management API'
+    options.footer = 'gradlemedium204'
+}
+
+// Task for static code analysis (future enhancement)
+task codeAnalysis {
+    doLast {
+        println 'TODO: Integrate static code analysis tools like PMD, FindBugs, etc.'
+    }
+}
+
+// Ensure code quality checks run before build
+build.dependsOn codeAnalysis
+
+// Log configuration when initializing build
+println "Configuring User Management Module build for gradlemedium204"

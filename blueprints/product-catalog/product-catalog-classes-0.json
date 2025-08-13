@@ -1,0 +1,726 @@
+[
+    {
+        "name": "Product",
+        "package": "com.gradlemedium204.productcatalog.model",
+        "type": "model",
+        "description": "Main product entity representing a product in the catalog with all product attributes",
+        "dependencies": ["com.gradlemedium204.common.entity.BaseEntity", "com.gradlemedium204.productcatalog.model.Category"],
+        "implements": [],
+        "extends": "com.gradlemedium204.common.entity.BaseEntity",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Unique product identifier"
+            },
+            {
+                "name": "name",
+                "type": "String",
+                "description": "Product name"
+            },
+            {
+                "name": "description",
+                "type": "String",
+                "description": "Detailed product description"
+            },
+            {
+                "name": "sku",
+                "type": "String",
+                "description": "Stock keeping unit identifier"
+            },
+            {
+                "name": "category",
+                "type": "Category",
+                "description": "Product category"
+            },
+            {
+                "name": "brand",
+                "type": "String",
+                "description": "Product brand name"
+            },
+            {
+                "name": "weight",
+                "type": "Double",
+                "description": "Product weight in kilograms"
+            },
+            {
+                "name": "dimensions",
+                "type": "String",
+                "description": "Product dimensions"
+            },
+            {
+                "name": "status",
+                "type": "String",
+                "description": "Product status (ACTIVE, INACTIVE, DISCONTINUED)"
+            },
+            {
+                "name": "tags",
+                "type": "Set<String>",
+                "description": "Product tags for search and categorization"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Get product ID"
+            },
+            {
+                "name": "setId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Set product ID"
+            },
+            {
+                "name": "getName",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get product name"
+            },
+            {
+                "name": "setName",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set product name"
+            },
+            {
+                "name": "isActive",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if product is active"
+            }
+        ]
+    },
+    {
+        "name": "Category",
+        "package": "com.gradlemedium204.productcatalog.model",
+        "type": "model",
+        "description": "Category entity representing product categories with hierarchical structure",
+        "dependencies": ["com.gradlemedium204.common.entity.BaseEntity"],
+        "implements": [],
+        "extends": "com.gradlemedium204.common.entity.BaseEntity",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Unique category identifier"
+            },
+            {
+                "name": "name",
+                "type": "String",
+                "description": "Category name"
+            },
+            {
+                "name": "description",
+                "type": "String",
+                "description": "Category description"
+            },
+            {
+                "name": "parentCategory",
+                "type": "Category",
+                "description": "Parent category for hierarchical structure"
+            },
+            {
+                "name": "subCategories",
+                "type": "List<Category>",
+                "description": "List of subcategories"
+            },
+            {
+                "name": "level",
+                "type": "Integer",
+                "description": "Category level in hierarchy"
+            },
+            {
+                "name": "sortOrder",
+                "type": "Integer",
+                "description": "Display sort order"
+            },
+            {
+                "name": "isActive",
+                "type": "Boolean",
+                "description": "Category active status"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Get category ID"
+            },
+            {
+                "name": "setId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Set category ID"
+            },
+            {
+                "name": "getName",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get category name"
+            },
+            {
+                "name": "addSubCategory",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "subCategory",
+                        "type": "Category"
+                    }
+                ],
+                "description": "Add a subcategory"
+            },
+            {
+                "name": "isRootCategory",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if this is a root category"
+            }
+        ]
+    },
+    {
+        "name": "ProductImage",
+        "package": "com.gradlemedium204.productcatalog.model",
+        "type": "model",
+        "description": "Entity representing product images with metadata",
+        "dependencies": ["com.gradlemedium204.common.entity.BaseEntity", "com.gradlemedium204.productcatalog.model.Product"],
+        "implements": [],
+        "extends": "com.gradlemedium204.common.entity.BaseEntity",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Unique image identifier"
+            },
+            {
+                "name": "product",
+                "type": "Product",
+                "description": "Associated product"
+            },
+            {
+                "name": "imageUrl",
+                "type": "String",
+                "description": "Image URL"
+            },
+            {
+                "name": "altText",
+                "type": "String",
+                "description": "Alternative text for accessibility"
+            },
+            {
+                "name": "isPrimary",
+                "type": "Boolean",
+                "description": "Primary image flag"
+            },
+            {
+                "name": "sortOrder",
+                "type": "Integer",
+                "description": "Display order"
+            },
+            {
+                "name": "imageType",
+                "type": "String",
+                "description": "Image type (THUMBNAIL, MEDIUM, LARGE)"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Get image ID"
+            },
+            {
+                "name": "getImageUrl",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get image URL"
+            },
+            {
+                "name": "setImageUrl",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "imageUrl",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set image URL"
+            },
+            {
+                "name": "isPrimary",
+                "returnType": "Boolean",
+                "parameters": [],
+                "description": "Check if this is primary image"
+            }
+        ]
+    },
+    {
+        "name": "Inventory",
+        "package": "com.gradlemedium204.productcatalog.model",
+        "type": "model",
+        "description": "Inventory entity tracking stock levels and warehouse information",
+        "dependencies": ["com.gradlemedium204.common.entity.BaseEntity", "com.gradlemedium204.productcatalog.model.Product"],
+        "implements": [],
+        "extends": "com.gradlemedium204.common.entity.BaseEntity",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Unique inventory identifier"
+            },
+            {
+                "name": "product",
+                "type": "Product",
+                "description": "Associated product"
+            },
+            {
+                "name": "quantity",
+                "type": "Integer",
+                "description": "Available quantity"
+            },
+            {
+                "name": "reservedQuantity",
+                "type": "Integer",
+                "description": "Reserved quantity for pending orders"
+            },
+            {
+                "name": "reorderLevel",
+                "type": "Integer",
+                "description": "Minimum stock level before reorder"
+            },
+            {
+                "name": "maxStockLevel",
+                "type": "Integer",
+                "description": "Maximum stock level"
+            },
+            {
+                "name": "warehouseLocation",
+                "type": "String",
+                "description": "Warehouse location identifier"
+            },
+            {
+                "name": "lastRestockDate",
+                "type": "LocalDateTime",
+                "description": "Last restock date"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getAvailableQuantity",
+                "returnType": "Integer",
+                "parameters": [],
+                "description": "Get available quantity (total - reserved)"
+            },
+            {
+                "name": "reserveStock",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "quantity",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Reserve stock for order"
+            },
+            {
+                "name": "releaseReservedStock",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "quantity",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Release reserved stock"
+            },
+            {
+                "name": "isLowStock",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if stock is below reorder level"
+            }
+        ]
+    },
+    {
+        "name": "Price",
+        "package": "com.gradlemedium204.productcatalog.model",
+        "type": "model",
+        "description": "Price entity representing product pricing information with currency and discount details",
+        "dependencies": ["com.gradlemedium204.common.entity.BaseEntity", "com.gradlemedium204.productcatalog.model.Product"],
+        "implements": [],
+        "extends": "com.gradlemedium204.common.entity.BaseEntity",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Unique price identifier"
+            },
+            {
+                "name": "product",
+                "type": "Product",
+                "description": "Associated product"
+            },
+            {
+                "name": "basePrice",
+                "type": "BigDecimal",
+                "description": "Base price before discounts"
+            },
+            {
+                "name": "salePrice",
+                "type": "BigDecimal",
+                "description": "Current sale price"
+            },
+            {
+                "name": "currency",
+                "type": "String",
+                "description": "Price currency (USD, EUR, etc.)"
+            },
+            {
+                "name": "discountPercentage",
+                "type": "BigDecimal",
+                "description": "Discount percentage"
+            },
+            {
+                "name": "effectiveDate",
+                "type": "LocalDateTime",
+                "description": "Price effective date"
+            },
+            {
+                "name": "expiryDate",
+                "type": "LocalDateTime",
+                "description": "Price expiry date"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getCurrentPrice",
+                "returnType": "BigDecimal",
+                "parameters": [],
+                "description": "Get current effective price"
+            },
+            {
+                "name": "calculateDiscount",
+                "returnType": "BigDecimal",
+                "parameters": [],
+                "description": "Calculate discount amount"
+            },
+            {
+                "name": "isOnSale",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if product is on sale"
+            },
+            {
+                "name": "isPriceActive",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if price is currently active"
+            }
+        ]
+    },
+    {
+        "name": "ProductAttribute",
+        "package": "com.gradlemedium204.productcatalog.model",
+        "type": "model",
+        "description": "Entity representing dynamic product attributes like size, color, weight etc.",
+        "dependencies": ["com.gradlemedium204.common.entity.BaseEntity", "com.gradlemedium204.productcatalog.model.Product"],
+        "implements": [],
+        "extends": "com.gradlemedium204.common.entity.BaseEntity",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Unique attribute identifier"
+            },
+            {
+                "name": "product",
+                "type": "Product",
+                "description": "Associated product"
+            },
+            {
+                "name": "attributeName",
+                "type": "String",
+                "description": "Attribute name (color, size, etc.)"
+            },
+            {
+                "name": "attributeValue",
+                "type": "String",
+                "description": "Attribute value"
+            },
+            {
+                "name": "dataType",
+                "type": "String",
+                "description": "Data type (STRING, NUMBER, BOOLEAN)"
+            },
+            {
+                "name": "isSearchable",
+                "type": "Boolean",
+                "description": "Whether attribute can be used in search"
+            },
+            {
+                "name": "isFilterable",
+                "type": "Boolean",
+                "description": "Whether attribute can be used as filter"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Get attribute ID"
+            },
+            {
+                "name": "getAttributeName",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get attribute name"
+            },
+            {
+                "name": "getAttributeValue",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get attribute value"
+            },
+            {
+                "name": "getTypedValue",
+                "returnType": "Object",
+                "parameters": [],
+                "description": "Get value converted to appropriate data type"
+            }
+        ]
+    },
+    {
+        "name": "ProductRepository",
+        "package": "com.gradlemedium204.productcatalog.repository",
+        "type": "repository",
+        "description": "JPA repository for product data access operations",
+        "dependencies": ["org.springframework.data.jpa.repository.JpaRepository", "com.gradlemedium204.productcatalog.model.Product"],
+        "implements": ["org.springframework.data.jpa.repository.JpaRepository<Product, Long>"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findBySku",
+                "returnType": "Optional<Product>",
+                "parameters": [
+                    {
+                        "name": "sku",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find product by SKU"
+            },
+            {
+                "name": "findByCategory",
+                "returnType": "List<Product>",
+                "parameters": [
+                    {
+                        "name": "category",
+                        "type": "Category"
+                    }
+                ],
+                "description": "Find products by category"
+            },
+            {
+                "name": "findByNameContainingIgnoreCase",
+                "returnType": "List<Product>",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find products by name containing text"
+            },
+            {
+                "name": "findByStatus",
+                "returnType": "List<Product>",
+                "parameters": [
+                    {
+                        "name": "status",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find products by status"
+            },
+            {
+                "name": "findByBrand",
+                "returnType": "List<Product>",
+                "parameters": [
+                    {
+                        "name": "brand",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find products by brand"
+            }
+        ]
+    },
+    {
+        "name": "CategoryRepository",
+        "package": "com.gradlemedium204.productcatalog.repository",
+        "type": "repository",
+        "description": "JPA repository for category data access operations",
+        "dependencies": ["org.springframework.data.jpa.repository.JpaRepository", "com.gradlemedium204.productcatalog.model.Category"],
+        "implements": ["org.springframework.data.jpa.repository.JpaRepository<Category, Long>"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByParentCategoryIsNull",
+                "returnType": "List<Category>",
+                "parameters": [],
+                "description": "Find root categories"
+            },
+            {
+                "name": "findByParentCategory",
+                "returnType": "List<Category>",
+                "parameters": [
+                    {
+                        "name": "parentCategory",
+                        "type": "Category"
+                    }
+                ],
+                "description": "Find subcategories by parent"
+            },
+            {
+                "name": "findByIsActiveTrue",
+                "returnType": "List<Category>",
+                "parameters": [],
+                "description": "Find active categories"
+            },
+            {
+                "name": "findByLevel",
+                "returnType": "List<Category>",
+                "parameters": [
+                    {
+                        "name": "level",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Find categories by hierarchy level"
+            }
+        ]
+    },
+    {
+        "name": "InventoryRepository",
+        "package": "com.gradlemedium204.productcatalog.repository",
+        "type": "repository",
+        "description": "JPA repository for inventory data access operations",
+        "dependencies": ["org.springframework.data.jpa.repository.JpaRepository", "com.gradlemedium204.productcatalog.model.Inventory"],
+        "implements": ["org.springframework.data.jpa.repository.JpaRepository<Inventory, Long>"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByProduct",
+                "returnType": "Optional<Inventory>",
+                "parameters": [
+                    {
+                        "name": "product",
+                        "type": "Product"
+                    }
+                ],
+                "description": "Find inventory by product"
+            },
+            {
+                "name": "findByQuantityLessThanReorderLevel",
+                "returnType": "List<Inventory>",
+                "parameters": [],
+                "description": "Find low stock items"
+            },
+            {
+                "name": "findByWarehouseLocation",
+                "returnType": "List<Inventory>",
+                "parameters": [
+                    {
+                        "name": "warehouseLocation",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find inventory by warehouse location"
+            },
+            {
+                "name": "findByQuantityGreaterThan",
+                "returnType": "List<Inventory>",
+                "parameters": [
+                    {
+                        "name": "quantity",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Find inventory with quantity greater than specified"
+            }
+        ]
+    },
+    {
+        "name": "PriceRepository",
+        "package": "com.gradlemedium204.productcatalog.repository",
+        "type": "repository",
+        "description": "JPA repository for price data access operations",
+        "dependencies": ["org.springframework.data.jpa.repository.JpaRepository", "com.gradlemedium204.productcatalog.model.Price"],
+        "implements": ["org.springframework.data.jpa.repository.JpaRepository<Price, Long>"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByProduct",
+                "returnType": "List<Price>",
+                "parameters": [
+                    {
+                        "name": "product",
+                        "type": "Product"
+                    }
+                ],
+                "description": "Find prices by product"
+            },
+            {
+                "name": "findCurrentPriceByProduct",
+                "returnType": "Optional<Price>",
+                "parameters": [
+                    {
+                        "name": "product",
+                        "type": "Product"
+                    }
+                ],
+                "description": "Find current active price for product"
+            },
+            {
+                "name": "findByCurrency",
+                "returnType": "List<Price>",
+                "parameters": [
+                    {
+                        "name": "currency",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find prices by currency"
+            },
+            {
+                "name": "findSalePrices",
+                "returnType": "List<Price>",
+                "parameters": [],
+                "description": "Find products on sale"
+            }
+        ]
+    }
+]

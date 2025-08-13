@@ -1,0 +1,383 @@
+[
+    {
+        "name": "JsonUtil",
+        "package": "com.gradlemedium204.common.util",
+        "type": "utility",
+        "description": "JSON serialization and deserialization utilities using Jackson ObjectMapper",
+        "dependencies": ["com.fasterxml.jackson.databind.ObjectMapper", "com.fasterxml.jackson.core.JsonProcessingException"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "objectMapper",
+                "type": "ObjectMapper",
+                "description": "Static ObjectMapper instance for JSON operations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "toJson",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "object",
+                        "type": "Object"
+                    }
+                ],
+                "description": "Converts object to JSON string"
+            },
+            {
+                "name": "fromJson",
+                "returnType": "T",
+                "parameters": [
+                    {
+                        "name": "json",
+                        "type": "String"
+                    },
+                    {
+                        "name": "clazz",
+                        "type": "Class<T>"
+                    }
+                ],
+                "description": "Converts JSON string to object of specified type"
+            },
+            {
+                "name": "fromJsonList",
+                "returnType": "List<T>",
+                "parameters": [
+                    {
+                        "name": "json",
+                        "type": "String"
+                    },
+                    {
+                        "name": "clazz",
+                        "type": "Class<T>"
+                    }
+                ],
+                "description": "Converts JSON string to list of objects of specified type"
+            },
+            {
+                "name": "isValidJson",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "json",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validates if string is valid JSON format"
+            }
+        ]
+    },
+    {
+        "name": "CollectionUtil",
+        "package": "com.gradlemedium204.common.util",
+        "type": "utility",
+        "description": "Collection manipulation utilities including null-safe operations, filtering, and transformations",
+        "dependencies": ["java.util.List", "java.util.Collection", "java.util.Optional"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "isNullOrEmpty",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "collection",
+                        "type": "Collection<?>"
+                    }
+                ],
+                "description": "Checks if collection is null or empty"
+            },
+            {
+                "name": "isNotEmpty",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "collection",
+                        "type": "Collection<?>"
+                    }
+                ],
+                "description": "Checks if collection is not null and not empty"
+            },
+            {
+                "name": "safeSize",
+                "returnType": "int",
+                "parameters": [
+                    {
+                        "name": "collection",
+                        "type": "Collection<?>"
+                    }
+                ],
+                "description": "Returns collection size or 0 if null"
+            },
+            {
+                "name": "getFirst",
+                "returnType": "Optional<T>",
+                "parameters": [
+                    {
+                        "name": "list",
+                        "type": "List<T>"
+                    }
+                ],
+                "description": "Returns first element of list wrapped in Optional"
+            },
+            {
+                "name": "getLast",
+                "returnType": "Optional<T>",
+                "parameters": [
+                    {
+                        "name": "list",
+                        "type": "List<T>"
+                    }
+                ],
+                "description": "Returns last element of list wrapped in Optional"
+            }
+        ]
+    },
+    {
+        "name": "LoggingUtil",
+        "package": "com.gradlemedium204.common.util",
+        "type": "utility",
+        "description": "Logging utility methods for structured logging, performance tracking, and audit logging",
+        "dependencies": ["org.slf4j.Logger", "org.slf4j.LoggerFactory"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "logMethodEntry",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "logger",
+                        "type": "Logger"
+                    },
+                    {
+                        "name": "methodName",
+                        "type": "String"
+                    },
+                    {
+                        "name": "args",
+                        "type": "Object..."
+                    }
+                ],
+                "description": "Logs method entry with parameters"
+            },
+            {
+                "name": "logMethodExit",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "logger",
+                        "type": "Logger"
+                    },
+                    {
+                        "name": "methodName",
+                        "type": "String"
+                    },
+                    {
+                        "name": "result",
+                        "type": "Object"
+                    }
+                ],
+                "description": "Logs method exit with result"
+            },
+            {
+                "name": "logPerformance",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "logger",
+                        "type": "Logger"
+                    },
+                    {
+                        "name": "operation",
+                        "type": "String"
+                    },
+                    {
+                        "name": "durationMs",
+                        "type": "long"
+                    }
+                ],
+                "description": "Logs performance metrics for operations"
+            },
+            {
+                "name": "logAudit",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "logger",
+                        "type": "Logger"
+                    },
+                    {
+                        "name": "userId",
+                        "type": "String"
+                    },
+                    {
+                        "name": "action",
+                        "type": "String"
+                    },
+                    {
+                        "name": "resource",
+                        "type": "String"
+                    }
+                ],
+                "description": "Logs audit information for user actions"
+            }
+        ]
+    },
+    {
+        "name": "GlobalExceptionHandler",
+        "package": "com.gradlemedium204.common.config",
+        "type": "configuration",
+        "description": "Global exception handler to catch and handle all exceptions across the application with consistent error responses",
+        "dependencies": ["org.springframework.web.bind.annotation.ControllerAdvice", "org.springframework.http.ResponseEntity"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "logger",
+                "type": "Logger",
+                "description": "Logger instance for exception logging"
+            }
+        ],
+        "methods": [
+            {
+                "name": "handleBusinessException",
+                "returnType": "ResponseEntity<ErrorResponse>",
+                "parameters": [
+                    {
+                        "name": "ex",
+                        "type": "BusinessException"
+                    }
+                ],
+                "description": "Handles business exceptions and returns appropriate error response"
+            },
+            {
+                "name": "handleValidationException",
+                "returnType": "ResponseEntity<ErrorResponse>",
+                "parameters": [
+                    {
+                        "name": "ex",
+                        "type": "ValidationException"
+                    }
+                ],
+                "description": "Handles validation exceptions with field-level error details"
+            },
+            {
+                "name": "handleResourceNotFoundException",
+                "returnType": "ResponseEntity<ErrorResponse>",
+                "parameters": [
+                    {
+                        "name": "ex",
+                        "type": "ResourceNotFoundException"
+                    }
+                ],
+                "description": "Handles resource not found exceptions"
+            },
+            {
+                "name": "handleUnauthorizedException",
+                "returnType": "ResponseEntity<ErrorResponse>",
+                "parameters": [
+                    {
+                        "name": "ex",
+                        "type": "UnauthorizedException"
+                    }
+                ],
+                "description": "Handles unauthorized access exceptions"
+            },
+            {
+                "name": "handleGenericException",
+                "returnType": "ResponseEntity<ErrorResponse>",
+                "parameters": [
+                    {
+                        "name": "ex",
+                        "type": "Exception"
+                    }
+                ],
+                "description": "Handles all other unhandled exceptions"
+            }
+        ]
+    },
+    {
+        "name": "JacksonConfig",
+        "package": "com.gradlemedium204.common.config",
+        "type": "configuration",
+        "description": "Jackson ObjectMapper configuration for JSON serialization/deserialization with custom settings",
+        "dependencies": ["org.springframework.context.annotation.Configuration", "com.fasterxml.jackson.databind.ObjectMapper"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "objectMapper",
+                "returnType": "ObjectMapper",
+                "parameters": [],
+                "description": "Creates and configures ObjectMapper bean with custom settings"
+            },
+            {
+                "name": "configureObjectMapper",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "mapper",
+                        "type": "ObjectMapper"
+                    }
+                ],
+                "description": "Configures ObjectMapper with application-specific settings"
+            }
+        ]
+    },
+    {
+        "name": "CommonProperties",
+        "package": "com.gradlemedium204.common.config",
+        "type": "configuration",
+        "description": "Configuration properties class for common module settings and feature toggles",
+        "dependencies": ["org.springframework.boot.context.properties.ConfigurationProperties", "lombok.Data"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "enableAuditLogging",
+                "type": "boolean",
+                "description": "Feature toggle for audit logging"
+            },
+            {
+                "name": "enablePerformanceLogging",
+                "type": "boolean",
+                "description": "Feature toggle for performance logging"
+            },
+            {
+                "name": "defaultPageSize",
+                "type": "int",
+                "description": "Default page size for pagination"
+            },
+            {
+                "name": "maxPageSize",
+                "type": "int",
+                "description": "Maximum allowed page size"
+            },
+            {
+                "name": "cachePrefix",
+                "type": "String",
+                "description": "Prefix for cache keys"
+            }
+        ],
+        "methods": [
+            {
+                "name": "isAuditLoggingEnabled",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Checks if audit logging is enabled"
+            },
+            {
+                "name": "isPerformanceLoggingEnabled",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Checks if performance logging is enabled"
+            }
+        ]
+    }
+]

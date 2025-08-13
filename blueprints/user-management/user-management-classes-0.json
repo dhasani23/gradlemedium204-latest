@@ -1,0 +1,867 @@
+[
+    {
+        "name": "User",
+        "package": "com.gradlemedium204.usermanagement.model",
+        "type": "model",
+        "description": "Entity representing a user with personal information, authentication details, and preferences",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Unique identifier for the user"
+            },
+            {
+                "name": "username",
+                "type": "String",
+                "description": "Unique username for authentication"
+            },
+            {
+                "name": "email",
+                "type": "String",
+                "description": "User's email address"
+            },
+            {
+                "name": "password",
+                "type": "String",
+                "description": "Encrypted password for authentication"
+            },
+            {
+                "name": "firstName",
+                "type": "String",
+                "description": "User's first name"
+            },
+            {
+                "name": "lastName",
+                "type": "String",
+                "description": "User's last name"
+            },
+            {
+                "name": "phoneNumber",
+                "type": "String",
+                "description": "User's phone number"
+            },
+            {
+                "name": "enabled",
+                "type": "boolean",
+                "description": "Flag indicating if the user account is enabled"
+            },
+            {
+                "name": "accountLocked",
+                "type": "boolean",
+                "description": "Flag indicating if the user account is locked"
+            },
+            {
+                "name": "createdAt",
+                "type": "LocalDateTime",
+                "description": "Timestamp when the user was created"
+            },
+            {
+                "name": "updatedAt",
+                "type": "LocalDateTime",
+                "description": "Timestamp when the user was last updated"
+            },
+            {
+                "name": "roles",
+                "type": "Set<Role>",
+                "description": "Set of roles assigned to the user"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Get the user ID"
+            },
+            {
+                "name": "setId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Set the user ID"
+            },
+            {
+                "name": "getUsername",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the username"
+            },
+            {
+                "name": "setUsername",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "username",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set the username"
+            },
+            {
+                "name": "getEmail",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the email address"
+            },
+            {
+                "name": "setEmail",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "email",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set the email address"
+            },
+            {
+                "name": "isEnabled",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if the user account is enabled"
+            },
+            {
+                "name": "isAccountLocked",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if the user account is locked"
+            }
+        ]
+    },
+    {
+        "name": "Role",
+        "package": "com.gradlemedium204.usermanagement.model",
+        "type": "model",
+        "description": "Entity representing user roles for authorization and access control",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Unique identifier for the role"
+            },
+            {
+                "name": "name",
+                "type": "String",
+                "description": "Name of the role"
+            },
+            {
+                "name": "description",
+                "type": "String",
+                "description": "Description of the role"
+            },
+            {
+                "name": "authorities",
+                "type": "Set<String>",
+                "description": "Set of authorities/permissions associated with the role"
+            },
+            {
+                "name": "createdAt",
+                "type": "LocalDateTime",
+                "description": "Timestamp when the role was created"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Get the role ID"
+            },
+            {
+                "name": "setId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Set the role ID"
+            },
+            {
+                "name": "getName",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the role name"
+            },
+            {
+                "name": "setName",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set the role name"
+            },
+            {
+                "name": "getAuthorities",
+                "returnType": "Set<String>",
+                "parameters": [],
+                "description": "Get the authorities associated with the role"
+            },
+            {
+                "name": "setAuthorities",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "authorities",
+                        "type": "Set<String>"
+                    }
+                ],
+                "description": "Set the authorities for the role"
+            }
+        ]
+    },
+    {
+        "name": "UserProfile",
+        "package": "com.gradlemedium204.usermanagement.model",
+        "type": "model",
+        "description": "Entity containing detailed user profile information and preferences",
+        "dependencies": ["com.gradlemedium204.usermanagement.model.User"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Unique identifier for the user profile"
+            },
+            {
+                "name": "user",
+                "type": "User",
+                "description": "Associated user entity"
+            },
+            {
+                "name": "dateOfBirth",
+                "type": "LocalDate",
+                "description": "User's date of birth"
+            },
+            {
+                "name": "address",
+                "type": "String",
+                "description": "User's address"
+            },
+            {
+                "name": "city",
+                "type": "String",
+                "description": "User's city"
+            },
+            {
+                "name": "country",
+                "type": "String",
+                "description": "User's country"
+            },
+            {
+                "name": "zipCode",
+                "type": "String",
+                "description": "User's postal code"
+            },
+            {
+                "name": "profileImageUrl",
+                "type": "String",
+                "description": "URL to user's profile image"
+            },
+            {
+                "name": "bio",
+                "type": "String",
+                "description": "User's biographical information"
+            },
+            {
+                "name": "website",
+                "type": "String",
+                "description": "User's website URL"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Get the profile ID"
+            },
+            {
+                "name": "getUser",
+                "returnType": "User",
+                "parameters": [],
+                "description": "Get the associated user"
+            },
+            {
+                "name": "setUser",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "user",
+                        "type": "User"
+                    }
+                ],
+                "description": "Set the associated user"
+            },
+            {
+                "name": "getDateOfBirth",
+                "returnType": "LocalDate",
+                "parameters": [],
+                "description": "Get the date of birth"
+            },
+            {
+                "name": "getFullAddress",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the complete formatted address"
+            }
+        ]
+    },
+    {
+        "name": "UserSession",
+        "package": "com.gradlemedium204.usermanagement.model",
+        "type": "model",
+        "description": "Entity representing active user sessions for session management",
+        "dependencies": ["com.gradlemedium204.usermanagement.model.User"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Unique identifier for the session"
+            },
+            {
+                "name": "user",
+                "type": "User",
+                "description": "Associated user entity"
+            },
+            {
+                "name": "sessionToken",
+                "type": "String",
+                "description": "Unique session token"
+            },
+            {
+                "name": "ipAddress",
+                "type": "String",
+                "description": "IP address of the session"
+            },
+            {
+                "name": "userAgent",
+                "type": "String",
+                "description": "User agent string from the client"
+            },
+            {
+                "name": "createdAt",
+                "type": "LocalDateTime",
+                "description": "Timestamp when session was created"
+            },
+            {
+                "name": "expiresAt",
+                "type": "LocalDateTime",
+                "description": "Timestamp when session expires"
+            },
+            {
+                "name": "active",
+                "type": "boolean",
+                "description": "Flag indicating if session is active"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Get the session ID"
+            },
+            {
+                "name": "getSessionToken",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the session token"
+            },
+            {
+                "name": "isExpired",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if the session has expired"
+            },
+            {
+                "name": "isActive",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if the session is active"
+            },
+            {
+                "name": "invalidate",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Invalidate the session"
+            }
+        ]
+    },
+    {
+        "name": "PasswordResetToken",
+        "package": "com.gradlemedium204.usermanagement.model",
+        "type": "model",
+        "description": "Entity for managing password reset tokens and their expiration",
+        "dependencies": ["com.gradlemedium204.usermanagement.model.User"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Unique identifier for the token"
+            },
+            {
+                "name": "user",
+                "type": "User",
+                "description": "Associated user entity"
+            },
+            {
+                "name": "token",
+                "type": "String",
+                "description": "Password reset token"
+            },
+            {
+                "name": "createdAt",
+                "type": "LocalDateTime",
+                "description": "Timestamp when token was created"
+            },
+            {
+                "name": "expiresAt",
+                "type": "LocalDateTime",
+                "description": "Timestamp when token expires"
+            },
+            {
+                "name": "used",
+                "type": "boolean",
+                "description": "Flag indicating if token has been used"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Get the token ID"
+            },
+            {
+                "name": "getToken",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the reset token"
+            },
+            {
+                "name": "isExpired",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if the token has expired"
+            },
+            {
+                "name": "isUsed",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if the token has been used"
+            },
+            {
+                "name": "markAsUsed",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Mark the token as used"
+            }
+        ]
+    },
+    {
+        "name": "UserPreferences",
+        "package": "com.gradlemedium204.usermanagement.model",
+        "type": "model",
+        "description": "Entity storing user preferences and settings",
+        "dependencies": ["com.gradlemedium204.usermanagement.model.User"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Unique identifier for the preferences"
+            },
+            {
+                "name": "user",
+                "type": "User",
+                "description": "Associated user entity"
+            },
+            {
+                "name": "language",
+                "type": "String",
+                "description": "Preferred language"
+            },
+            {
+                "name": "timezone",
+                "type": "String",
+                "description": "User's timezone"
+            },
+            {
+                "name": "emailNotifications",
+                "type": "boolean",
+                "description": "Flag for email notification preferences"
+            },
+            {
+                "name": "smsNotifications",
+                "type": "boolean",
+                "description": "Flag for SMS notification preferences"
+            },
+            {
+                "name": "pushNotifications",
+                "type": "boolean",
+                "description": "Flag for push notification preferences"
+            },
+            {
+                "name": "theme",
+                "type": "String",
+                "description": "UI theme preference"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Get the preferences ID"
+            },
+            {
+                "name": "getUser",
+                "returnType": "User",
+                "parameters": [],
+                "description": "Get the associated user"
+            },
+            {
+                "name": "getLanguage",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the preferred language"
+            },
+            {
+                "name": "setLanguage",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "language",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set the preferred language"
+            },
+            {
+                "name": "isEmailNotificationsEnabled",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if email notifications are enabled"
+            }
+        ]
+    },
+    {
+        "name": "UserRegistrationDto",
+        "package": "com.gradlemedium204.usermanagement.dto",
+        "type": "dto",
+        "description": "Data transfer object for user registration requests",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "username",
+                "type": "String",
+                "description": "Username for registration"
+            },
+            {
+                "name": "email",
+                "type": "String",
+                "description": "Email address for registration"
+            },
+            {
+                "name": "password",
+                "type": "String",
+                "description": "Password for registration"
+            },
+            {
+                "name": "confirmPassword",
+                "type": "String",
+                "description": "Password confirmation"
+            },
+            {
+                "name": "firstName",
+                "type": "String",
+                "description": "User's first name"
+            },
+            {
+                "name": "lastName",
+                "type": "String",
+                "description": "User's last name"
+            },
+            {
+                "name": "phoneNumber",
+                "type": "String",
+                "description": "User's phone number"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getUsername",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the username"
+            },
+            {
+                "name": "setUsername",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "username",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set the username"
+            },
+            {
+                "name": "getEmail",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the email"
+            },
+            {
+                "name": "setEmail",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "email",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set the email"
+            },
+            {
+                "name": "isPasswordMatching",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if password and confirmation match"
+            }
+        ]
+    },
+    {
+        "name": "UserLoginDto",
+        "package": "com.gradlemedium204.usermanagement.dto",
+        "type": "dto",
+        "description": "Data transfer object for user login requests",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "username",
+                "type": "String",
+                "description": "Username for login"
+            },
+            {
+                "name": "password",
+                "type": "String",
+                "description": "Password for login"
+            },
+            {
+                "name": "rememberMe",
+                "type": "boolean",
+                "description": "Flag for remember me functionality"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getUsername",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the username"
+            },
+            {
+                "name": "setUsername",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "username",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set the username"
+            },
+            {
+                "name": "getPassword",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the password"
+            },
+            {
+                "name": "isRememberMe",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if remember me is enabled"
+            }
+        ]
+    },
+    {
+        "name": "UserResponseDto",
+        "package": "com.gradlemedium204.usermanagement.dto",
+        "type": "dto",
+        "description": "Data transfer object for user response data",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "User ID"
+            },
+            {
+                "name": "username",
+                "type": "String",
+                "description": "Username"
+            },
+            {
+                "name": "email",
+                "type": "String",
+                "description": "Email address"
+            },
+            {
+                "name": "firstName",
+                "type": "String",
+                "description": "First name"
+            },
+            {
+                "name": "lastName",
+                "type": "String",
+                "description": "Last name"
+            },
+            {
+                "name": "enabled",
+                "type": "boolean",
+                "description": "Account enabled status"
+            },
+            {
+                "name": "roles",
+                "type": "Set<String>",
+                "description": "User roles"
+            },
+            {
+                "name": "createdAt",
+                "type": "LocalDateTime",
+                "description": "Creation timestamp"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Get the user ID"
+            },
+            {
+                "name": "getUsername",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the username"
+            },
+            {
+                "name": "getFullName",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the full name (first + last)"
+            },
+            {
+                "name": "getRoles",
+                "returnType": "Set<String>",
+                "parameters": [],
+                "description": "Get the user roles"
+            }
+        ]
+    },
+    {
+        "name": "UserProfileDto",
+        "package": "com.gradlemedium204.usermanagement.dto",
+        "type": "dto",
+        "description": "Data transfer object for user profile information",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "dateOfBirth",
+                "type": "LocalDate",
+                "description": "Date of birth"
+            },
+            {
+                "name": "address",
+                "type": "String",
+                "description": "Address"
+            },
+            {
+                "name": "city",
+                "type": "String",
+                "description": "City"
+            },
+            {
+                "name": "country",
+                "type": "String",
+                "description": "Country"
+            },
+            {
+                "name": "zipCode",
+                "type": "String",
+                "description": "Postal code"
+            },
+            {
+                "name": "profileImageUrl",
+                "type": "String",
+                "description": "Profile image URL"
+            },
+            {
+                "name": "bio",
+                "type": "String",
+                "description": "Biography"
+            },
+            {
+                "name": "website",
+                "type": "String",
+                "description": "Website URL"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getDateOfBirth",
+                "returnType": "LocalDate",
+                "parameters": [],
+                "description": "Get the date of birth"
+            },
+            {
+                "name": "setDateOfBirth",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "dateOfBirth",
+                        "type": "LocalDate"
+                    }
+                ],
+                "description": "Set the date of birth"
+            },
+            {
+                "name": "getFullAddress",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the complete formatted address"
+            }
+        ]
+    }
+]

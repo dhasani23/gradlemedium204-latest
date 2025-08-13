@@ -1,0 +1,528 @@
+[
+    {
+        "name": "PasswordResetDto",
+        "package": "com.gradlemedium204.usermanagement.dto",
+        "type": "dto",
+        "description": "Data transfer object for password reset requests",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "email",
+                "type": "String",
+                "description": "Email address for password reset"
+            },
+            {
+                "name": "token",
+                "type": "String",
+                "description": "Password reset token"
+            },
+            {
+                "name": "newPassword",
+                "type": "String",
+                "description": "New password"
+            },
+            {
+                "name": "confirmPassword",
+                "type": "String",
+                "description": "Password confirmation"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getEmail",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the email address"
+            },
+            {
+                "name": "setEmail",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "email",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set the email address"
+            },
+            {
+                "name": "isPasswordMatching",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if new password and confirmation match"
+            }
+        ]
+    },
+    {
+        "name": "UserPreferencesDto",
+        "package": "com.gradlemedium204.usermanagement.dto",
+        "type": "dto",
+        "description": "Data transfer object for user preferences data",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "language",
+                "type": "String",
+                "description": "Preferred language"
+            },
+            {
+                "name": "timezone",
+                "type": "String",
+                "description": "User's timezone"
+            },
+            {
+                "name": "emailNotifications",
+                "type": "boolean",
+                "description": "Email notification preference"
+            },
+            {
+                "name": "smsNotifications",
+                "type": "boolean",
+                "description": "SMS notification preference"
+            },
+            {
+                "name": "pushNotifications",
+                "type": "boolean",
+                "description": "Push notification preference"
+            },
+            {
+                "name": "theme",
+                "type": "String",
+                "description": "UI theme preference"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getLanguage",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the preferred language"
+            },
+            {
+                "name": "setLanguage",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "language",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set the preferred language"
+            },
+            {
+                "name": "isEmailNotificationsEnabled",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if email notifications are enabled"
+            }
+        ]
+    },
+    {
+        "name": "UserRepository",
+        "package": "com.gradlemedium204.usermanagement.repository",
+        "type": "repository",
+        "description": "Repository interface for User entity data access operations",
+        "dependencies": ["com.gradlemedium204.usermanagement.model.User"],
+        "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByUsername",
+                "returnType": "Optional<User>",
+                "parameters": [
+                    {
+                        "name": "username",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find user by username"
+            },
+            {
+                "name": "findByEmail",
+                "returnType": "Optional<User>",
+                "parameters": [
+                    {
+                        "name": "email",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find user by email address"
+            },
+            {
+                "name": "existsByUsername",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "username",
+                        "type": "String"
+                    }
+                ],
+                "description": "Check if user exists by username"
+            },
+            {
+                "name": "existsByEmail",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "email",
+                        "type": "String"
+                    }
+                ],
+                "description": "Check if user exists by email"
+            },
+            {
+                "name": "findByEnabledTrue",
+                "returnType": "List<User>",
+                "parameters": [],
+                "description": "Find all enabled users"
+            },
+            {
+                "name": "findByAccountLockedFalse",
+                "returnType": "List<User>",
+                "parameters": [],
+                "description": "Find all non-locked users"
+            }
+        ]
+    },
+    {
+        "name": "RoleRepository",
+        "package": "com.gradlemedium204.usermanagement.repository",
+        "type": "repository",
+        "description": "Repository interface for Role entity data access operations",
+        "dependencies": ["com.gradlemedium204.usermanagement.model.Role"],
+        "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByName",
+                "returnType": "Optional<Role>",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find role by name"
+            },
+            {
+                "name": "existsByName",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Check if role exists by name"
+            },
+            {
+                "name": "findAllByOrderByNameAsc",
+                "returnType": "List<Role>",
+                "parameters": [],
+                "description": "Find all roles ordered by name"
+            }
+        ]
+    },
+    {
+        "name": "UserProfileRepository",
+        "package": "com.gradlemedium204.usermanagement.repository",
+        "type": "repository",
+        "description": "Repository interface for UserProfile entity data access operations",
+        "dependencies": ["com.gradlemedium204.usermanagement.model.UserProfile"],
+        "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByUserId",
+                "returnType": "Optional<UserProfile>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Find user profile by user ID"
+            },
+            {
+                "name": "findByUserUsername",
+                "returnType": "Optional<UserProfile>",
+                "parameters": [
+                    {
+                        "name": "username",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find user profile by username"
+            },
+            {
+                "name": "existsByUserId",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Check if profile exists for user ID"
+            }
+        ]
+    },
+    {
+        "name": "UserSessionRepository",
+        "package": "com.gradlemedium204.usermanagement.repository",
+        "type": "repository",
+        "description": "Repository interface for UserSession entity data access operations",
+        "dependencies": ["com.gradlemedium204.usermanagement.model.UserSession"],
+        "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findBySessionToken",
+                "returnType": "Optional<UserSession>",
+                "parameters": [
+                    {
+                        "name": "sessionToken",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find session by token"
+            },
+            {
+                "name": "findByUserIdAndActiveTrue",
+                "returnType": "List<UserSession>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Find active sessions for user"
+            },
+            {
+                "name": "findByExpiresAtBefore",
+                "returnType": "List<UserSession>",
+                "parameters": [
+                    {
+                        "name": "dateTime",
+                        "type": "LocalDateTime"
+                    }
+                ],
+                "description": "Find expired sessions"
+            },
+            {
+                "name": "deleteByExpiresAtBeforeAndActiveFalse",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "dateTime",
+                        "type": "LocalDateTime"
+                    }
+                ],
+                "description": "Delete inactive expired sessions"
+            }
+        ]
+    },
+    {
+        "name": "PasswordResetTokenRepository",
+        "package": "com.gradlemedium204.usermanagement.repository",
+        "type": "repository",
+        "description": "Repository interface for PasswordResetToken entity data access operations",
+        "dependencies": ["com.gradlemedium204.usermanagement.model.PasswordResetToken"],
+        "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByToken",
+                "returnType": "Optional<PasswordResetToken>",
+                "parameters": [
+                    {
+                        "name": "token",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find token by token string"
+            },
+            {
+                "name": "findByUserIdAndUsedFalse",
+                "returnType": "List<PasswordResetToken>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Find unused tokens for user"
+            },
+            {
+                "name": "deleteByExpiresAtBeforeAndUsedTrue",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "dateTime",
+                        "type": "LocalDateTime"
+                    }
+                ],
+                "description": "Delete expired used tokens"
+            }
+        ]
+    },
+    {
+        "name": "UserPreferencesRepository",
+        "package": "com.gradlemedium204.usermanagement.repository",
+        "type": "repository",
+        "description": "Repository interface for UserPreferences entity data access operations",
+        "dependencies": ["com.gradlemedium204.usermanagement.model.UserPreferences"],
+        "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByUserId",
+                "returnType": "Optional<UserPreferences>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Find preferences by user ID"
+            },
+            {
+                "name": "findByUserUsername",
+                "returnType": "Optional<UserPreferences>",
+                "parameters": [
+                    {
+                        "name": "username",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find preferences by username"
+            },
+            {
+                "name": "existsByUserId",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Check if preferences exist for user"
+            }
+        ]
+    },
+    {
+        "name": "CustomUserDetails",
+        "package": "com.gradlemedium204.usermanagement.security",
+        "type": "security",
+        "description": "Custom implementation of UserDetails for Spring Security integration",
+        "dependencies": ["com.gradlemedium204.usermanagement.model.User"],
+        "implements": ["org.springframework.security.core.userdetails.UserDetails"],
+        "extends": "",
+        "fields": [
+            {
+                "name": "user",
+                "type": "User",
+                "description": "Associated user entity"
+            },
+            {
+                "name": "authorities",
+                "type": "Collection<? extends GrantedAuthority>",
+                "description": "User authorities"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getAuthorities",
+                "returnType": "Collection<? extends GrantedAuthority>",
+                "parameters": [],
+                "description": "Get user authorities"
+            },
+            {
+                "name": "getPassword",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get user password"
+            },
+            {
+                "name": "getUsername",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get username"
+            },
+            {
+                "name": "isAccountNonExpired",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if account is not expired"
+            },
+            {
+                "name": "isAccountNonLocked",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if account is not locked"
+            },
+            {
+                "name": "isCredentialsNonExpired",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if credentials are not expired"
+            },
+            {
+                "name": "isEnabled",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if user is enabled"
+            }
+        ]
+    },
+    {
+        "name": "UserDetailsServiceImpl",
+        "package": "com.gradlemedium204.usermanagement.security",
+        "type": "service",
+        "description": "Implementation of Spring Security UserDetailsService for user authentication",
+        "dependencies": ["com.gradlemedium204.usermanagement.repository.UserRepository"],
+        "implements": ["org.springframework.security.core.userdetails.UserDetailsService"],
+        "extends": "",
+        "fields": [
+            {
+                "name": "userRepository",
+                "type": "UserRepository",
+                "description": "User repository for data access"
+            }
+        ],
+        "methods": [
+            {
+                "name": "loadUserByUsername",
+                "returnType": "UserDetails",
+                "parameters": [
+                    {
+                        "name": "username",
+                        "type": "String"
+                    }
+                ],
+                "description": "Load user details by username for authentication"
+            },
+            {
+                "name": "createUserDetails",
+                "returnType": "CustomUserDetails",
+                "parameters": [
+                    {
+                        "name": "user",
+                        "type": "User"
+                    }
+                ],
+                "description": "Create custom user details from user entity"
+            }
+        ]
+    }
+]

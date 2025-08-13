@@ -1,0 +1,513 @@
+[
+    {
+        "name": "DynamoDbConfig",
+        "package": "com.gradlemedium204.awsintegration.config",
+        "type": "configuration",
+        "description": "DynamoDB specific configuration for table access and operations setup",
+        "dependencies": ["com.amazonaws.services.dynamodbv2.AmazonDynamoDB"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "awsProperties",
+                "type": "AwsProperties",
+                "description": "AWS configuration properties"
+            }
+        ],
+        "methods": [
+            {
+                "name": "dynamoDbClient",
+                "returnType": "AmazonDynamoDB",
+                "parameters": [],
+                "description": "Configure DynamoDB client bean"
+            },
+            {
+                "name": "dynamoDbAsyncClient",
+                "returnType": "AmazonDynamoDBAsync",
+                "parameters": [],
+                "description": "Configure asynchronous DynamoDB client bean"
+            }
+        ]
+    },
+    {
+        "name": "RetryPolicy",
+        "package": "com.gradlemedium204.awsintegration.retry",
+        "type": "configuration",
+        "description": "Configuration class defining retry policies for AWS operations",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "maxRetries",
+                "type": "int",
+                "description": "Maximum number of retry attempts"
+            },
+            {
+                "name": "retryDelay",
+                "type": "long",
+                "description": "Delay between retries in milliseconds"
+            },
+            {
+                "name": "backoffMultiplier",
+                "type": "double",
+                "description": "Multiplier for exponential backoff"
+            }
+        ],
+        "methods": [
+            {
+                "name": "RetryPolicy",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Default constructor with default retry settings"
+            },
+            {
+                "name": "RetryPolicy",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "maxRetries",
+                        "type": "int"
+                    },
+                    {
+                        "name": "retryDelay",
+                        "type": "long"
+                    }
+                ],
+                "description": "Constructor with custom retry settings"
+            },
+            {
+                "name": "shouldRetry",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "exception",
+                        "type": "Exception"
+                    },
+                    {
+                        "name": "attemptNumber",
+                        "type": "int"
+                    }
+                ],
+                "description": "Determine if operation should be retried"
+            }
+        ]
+    },
+    {
+        "name": "RetryHandler",
+        "package": "com.gradlemedium204.awsintegration.retry",
+        "type": "handler",
+        "description": "Handler class implementing retry logic for failed AWS operations",
+        "dependencies": ["com.gradlemedium204.awsintegration.retry.RetryPolicy"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "retryPolicy",
+                "type": "RetryPolicy",
+                "description": "Retry policy configuration"
+            }
+        ],
+        "methods": [
+            {
+                "name": "executeWithRetry",
+                "returnType": "T",
+                "parameters": [
+                    {
+                        "name": "operation",
+                        "type": "Supplier<T>"
+                    }
+                ],
+                "description": "Execute operation with retry logic"
+            },
+            {
+                "name": "executeWithRetryAsync",
+                "returnType": "CompletableFuture<T>",
+                "parameters": [
+                    {
+                        "name": "operation",
+                        "type": "Supplier<T>"
+                    }
+                ],
+                "description": "Execute operation asynchronously with retry logic"
+            }
+        ]
+    },
+    {
+        "name": "SnsService",
+        "package": "com.gradlemedium204.awsintegration.service",
+        "type": "service",
+        "description": "Service class for SNS operations including topic publishing and subscription management",
+        "dependencies": ["com.amazonaws.services.sns.AmazonSNS", "com.gradlemedium204.awsintegration.config.AwsProperties"],
+        "implements": ["com.gradlemedium204.awsintegration.service.MessagePublisher"],
+        "extends": "",
+        "fields": [
+            {
+                "name": "snsClient",
+                "type": "AmazonSNS",
+                "description": "SNS client for AWS operations"
+            },
+            {
+                "name": "awsProperties",
+                "type": "AwsProperties",
+                "description": "AWS configuration properties"
+            }
+        ],
+        "methods": [
+            {
+                "name": "publish",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "topicArn",
+                        "type": "String"
+                    },
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Publish a message to SNS topic"
+            },
+            {
+                "name": "publishWithSubject",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "topicArn",
+                        "type": "String"
+                    },
+                    {
+                        "name": "subject",
+                        "type": "String"
+                    },
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Publish a message with subject to SNS topic"
+            },
+            {
+                "name": "createTopic",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "topicName",
+                        "type": "String"
+                    }
+                ],
+                "description": "Create a new SNS topic"
+            },
+            {
+                "name": "subscribe",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "topicArn",
+                        "type": "String"
+                    },
+                    {
+                        "name": "protocol",
+                        "type": "String"
+                    },
+                    {
+                        "name": "endpoint",
+                        "type": "String"
+                    }
+                ],
+                "description": "Subscribe to an SNS topic"
+            }
+        ]
+    },
+    {
+        "name": "SqsService",
+        "package": "com.gradlemedium204.awsintegration.service",
+        "type": "service",
+        "description": "Service class for SQS operations including message sending, receiving, and queue management",
+        "dependencies": ["com.amazonaws.services.sqs.AmazonSQS", "com.gradlemedium204.awsintegration.config.AwsProperties"],
+        "implements": ["com.gradlemedium204.awsintegration.service.MessageQueue"],
+        "extends": "",
+        "fields": [
+            {
+                "name": "sqsClient",
+                "type": "AmazonSQS",
+                "description": "SQS client for AWS operations"
+            },
+            {
+                "name": "awsProperties",
+                "type": "AwsProperties",
+                "description": "AWS configuration properties"
+            }
+        ],
+        "methods": [
+            {
+                "name": "sendMessage",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "queueUrl",
+                        "type": "String"
+                    },
+                    {
+                        "name": "messageBody",
+                        "type": "String"
+                    }
+                ],
+                "description": "Send a message to SQS queue"
+            },
+            {
+                "name": "receiveMessages",
+                "returnType": "List<SqsMessage>",
+                "parameters": [
+                    {
+                        "name": "queueUrl",
+                        "type": "String"
+                    }
+                ],
+                "description": "Receive messages from SQS queue"
+            },
+            {
+                "name": "deleteMessage",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "queueUrl",
+                        "type": "String"
+                    },
+                    {
+                        "name": "receiptHandle",
+                        "type": "String"
+                    }
+                ],
+                "description": "Delete a message from SQS queue"
+            },
+            {
+                "name": "createQueue",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "queueName",
+                        "type": "String"
+                    }
+                ],
+                "description": "Create a new SQS queue"
+            }
+        ]
+    },
+    {
+        "name": "DynamoDbService",
+        "package": "com.gradlemedium204.awsintegration.service",
+        "type": "service",
+        "description": "Service class for DynamoDB operations including CRUD operations and table management",
+        "dependencies": ["com.amazonaws.services.dynamodbv2.AmazonDynamoDB", "com.gradlemedium204.awsintegration.config.AwsProperties"],
+        "implements": ["com.gradlemedium204.awsintegration.service.NoSqlDatabase"],
+        "extends": "",
+        "fields": [
+            {
+                "name": "dynamoDbClient",
+                "type": "AmazonDynamoDB",
+                "description": "DynamoDB client for AWS operations"
+            },
+            {
+                "name": "awsProperties",
+                "type": "AwsProperties",
+                "description": "AWS configuration properties"
+            }
+        ],
+        "methods": [
+            {
+                "name": "putItem",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "item",
+                        "type": "DynamoDbItem"
+                    }
+                ],
+                "description": "Put an item into DynamoDB table"
+            },
+            {
+                "name": "getItem",
+                "returnType": "DynamoDbItem",
+                "parameters": [
+                    {
+                        "name": "tableName",
+                        "type": "String"
+                    },
+                    {
+                        "name": "partitionKey",
+                        "type": "String"
+                    },
+                    {
+                        "name": "sortKey",
+                        "type": "String"
+                    }
+                ],
+                "description": "Get an item from DynamoDB table"
+            },
+            {
+                "name": "updateItem",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "item",
+                        "type": "DynamoDbItem"
+                    }
+                ],
+                "description": "Update an item in DynamoDB table"
+            },
+            {
+                "name": "deleteItem",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "tableName",
+                        "type": "String"
+                    },
+                    {
+                        "name": "partitionKey",
+                        "type": "String"
+                    },
+                    {
+                        "name": "sortKey",
+                        "type": "String"
+                    }
+                ],
+                "description": "Delete an item from DynamoDB table"
+            }
+        ]
+    },
+    {
+        "name": "SnsMessageHandler",
+        "package": "com.gradlemedium204.awsintegration.handler",
+        "type": "handler",
+        "description": "Handler class for processing incoming SNS messages and notifications",
+        "dependencies": ["com.gradlemedium204.awsintegration.service.SnsService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "snsService",
+                "type": "SnsService",
+                "description": "SNS service for message operations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "handleMessage",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "SnsMessage"
+                    }
+                ],
+                "description": "Handle incoming SNS message"
+            },
+            {
+                "name": "handleNotification",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "notification",
+                        "type": "String"
+                    }
+                ],
+                "description": "Handle SNS notification payload"
+            }
+        ]
+    },
+    {
+        "name": "SqsMessageHandler",
+        "package": "com.gradlemedium204.awsintegration.handler",
+        "type": "handler",
+        "description": "Handler class for processing SQS messages and managing message lifecycle",
+        "dependencies": ["com.gradlemedium204.awsintegration.service.SqsService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "sqsService",
+                "type": "SqsService",
+                "description": "SQS service for message operations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "handleMessage",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "SqsMessage"
+                    }
+                ],
+                "description": "Handle incoming SQS message"
+            },
+            {
+                "name": "processMessage",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "SqsMessage"
+                    }
+                ],
+                "description": "Process SQS message and return success status"
+            }
+        ]
+    },
+    {
+        "name": "AwsMetrics",
+        "package": "com.gradlemedium204.awsintegration.metrics",
+        "type": "metrics",
+        "description": "Metrics collection class for AWS service operations and performance monitoring",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "snsMessageCount",
+                "type": "AtomicLong",
+                "description": "Counter for SNS messages published"
+            },
+            {
+                "name": "sqsMessageCount",
+                "type": "AtomicLong",
+                "description": "Counter for SQS messages processed"
+            },
+            {
+                "name": "dynamoDbOperationCount",
+                "type": "AtomicLong",
+                "description": "Counter for DynamoDB operations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "incrementSnsMessageCount",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Increment SNS message counter"
+            },
+            {
+                "name": "incrementSqsMessageCount",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Increment SQS message counter"
+            },
+            {
+                "name": "incrementDynamoDbOperationCount",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Increment DynamoDB operation counter"
+            },
+            {
+                "name": "getMetrics",
+                "returnType": "Map<String, Long>",
+                "parameters": [],
+                "description": "Get all metrics as a map"
+            }
+        ]
+    }
+]

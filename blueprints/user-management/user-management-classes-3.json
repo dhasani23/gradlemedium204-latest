@@ -1,0 +1,405 @@
+[
+    {
+        "name": "JwtAuthenticationFilter",
+        "package": "com.gradlemedium204.usermanagement.security",
+        "type": "security",
+        "description": "JWT authentication filter for request processing and token validation",
+        "dependencies": ["com.gradlemedium204.usermanagement.security.UserDetailsServiceImpl"],
+        "implements": [],
+        "extends": "org.springframework.web.filter.OncePerRequestFilter",
+        "fields": [
+            {
+                "name": "userDetailsService",
+                "type": "UserDetailsServiceImpl",
+                "description": "User details service for authentication"
+            },
+            {
+                "name": "jwtTokenUtil",
+                "type": "JwtTokenUtil",
+                "description": "JWT token utility"
+            }
+        ],
+        "methods": [
+            {
+                "name": "doFilterInternal",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "HttpServletRequest"
+                    },
+                    {
+                        "name": "response",
+                        "type": "HttpServletResponse"
+                    },
+                    {
+                        "name": "filterChain",
+                        "type": "FilterChain"
+                    }
+                ],
+                "description": "Process JWT authentication for incoming requests"
+            },
+            {
+                "name": "extractTokenFromRequest",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "HttpServletRequest"
+                    }
+                ],
+                "description": "Extract JWT token from request header"
+            },
+            {
+                "name": "validateTokenAndSetAuthentication",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "token",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validate token and set security context"
+            }
+        ]
+    },
+    {
+        "name": "UserController",
+        "package": "com.gradlemedium204.usermanagement.controller",
+        "type": "controller",
+        "description": "REST controller handling user management endpoints",
+        "dependencies": ["com.gradlemedium204.usermanagement.service.UserService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "userService",
+                "type": "UserService",
+                "description": "User service for business logic"
+            }
+        ],
+        "methods": [
+            {
+                "name": "createUser",
+                "returnType": "ResponseEntity<UserResponseDto>",
+                "parameters": [
+                    {
+                        "name": "userRegistrationDto",
+                        "type": "UserRegistrationDto"
+                    }
+                ],
+                "description": "Create new user account"
+            },
+            {
+                "name": "getUserById",
+                "returnType": "ResponseEntity<UserResponseDto>",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get user by ID"
+            },
+            {
+                "name": "updateUser",
+                "returnType": "ResponseEntity<UserResponseDto>",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "userDto",
+                        "type": "UserDto"
+                    }
+                ],
+                "description": "Update user information"
+            },
+            {
+                "name": "deleteUser",
+                "returnType": "ResponseEntity<Void>",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Delete user account"
+            },
+            {
+                "name": "getAllUsers",
+                "returnType": "ResponseEntity<List<UserResponseDto>>",
+                "parameters": [
+                    {
+                        "name": "pageable",
+                        "type": "Pageable"
+                    }
+                ],
+                "description": "Get all users with pagination"
+            }
+        ]
+    },
+    {
+        "name": "AuthenticationController",
+        "package": "com.gradlemedium204.usermanagement.controller",
+        "type": "controller",
+        "description": "REST controller handling authentication endpoints including login and logout",
+        "dependencies": ["com.gradlemedium204.usermanagement.service.AuthenticationService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "authenticationService",
+                "type": "AuthenticationService",
+                "description": "Authentication service for login/logout operations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "login",
+                "returnType": "ResponseEntity<AuthenticationResponseDto>",
+                "parameters": [
+                    {
+                        "name": "loginDto",
+                        "type": "UserLoginDto"
+                    },
+                    {
+                        "name": "request",
+                        "type": "HttpServletRequest"
+                    }
+                ],
+                "description": "Authenticate user and return JWT token"
+            },
+            {
+                "name": "logout",
+                "returnType": "ResponseEntity<Void>",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "HttpServletRequest"
+                    }
+                ],
+                "description": "Logout user and invalidate session"
+            },
+            {
+                "name": "refreshToken",
+                "returnType": "ResponseEntity<AuthenticationResponseDto>",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "HttpServletRequest"
+                    }
+                ],
+                "description": "Refresh JWT token"
+            },
+            {
+                "name": "validateToken",
+                "returnType": "ResponseEntity<Boolean>",
+                "parameters": [
+                    {
+                        "name": "token",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validate JWT token"
+            }
+        ]
+    },
+    {
+        "name": "PasswordController",
+        "package": "com.gradlemedium204.usermanagement.controller",
+        "type": "controller",
+        "description": "REST controller handling password-related endpoints including reset functionality",
+        "dependencies": ["com.gradlemedium204.usermanagement.service.PasswordService", "com.gradlemedium204.usermanagement.service.UserNotificationService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "passwordService",
+                "type": "PasswordService",
+                "description": "Password service for password operations"
+            },
+            {
+                "name": "userNotificationService",
+                "type": "UserNotificationService",
+                "description": "Notification service for password-related notifications"
+            }
+        ],
+        "methods": [
+            {
+                "name": "requestPasswordReset",
+                "returnType": "ResponseEntity<String>",
+                "parameters": [
+                    {
+                        "name": "email",
+                        "type": "String"
+                    }
+                ],
+                "description": "Request password reset token"
+            },
+            {
+                "name": "resetPassword",
+                "returnType": "ResponseEntity<String>",
+                "parameters": [
+                    {
+                        "name": "passwordResetDto",
+                        "type": "PasswordResetDto"
+                    }
+                ],
+                "description": "Reset password using token"
+            },
+            {
+                "name": "changePassword",
+                "returnType": "ResponseEntity<String>",
+                "parameters": [
+                    {
+                        "name": "changePasswordDto",
+                        "type": "ChangePasswordDto"
+                    },
+                    {
+                        "name": "principal",
+                        "type": "Principal"
+                    }
+                ],
+                "description": "Change user password"
+            },
+            {
+                "name": "validateResetToken",
+                "returnType": "ResponseEntity<Boolean>",
+                "parameters": [
+                    {
+                        "name": "token",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validate password reset token"
+            }
+        ]
+    },
+    {
+        "name": "UserProfileController",
+        "package": "com.gradlemedium204.usermanagement.controller",
+        "type": "controller",
+        "description": "REST controller handling user profile management endpoints",
+        "dependencies": ["com.gradlemedium204.usermanagement.service.UserProfileService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "userProfileService",
+                "type": "UserProfileService",
+                "description": "User profile service for profile operations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getProfile",
+                "returnType": "ResponseEntity<UserProfileDto>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get user profile by user ID"
+            },
+            {
+                "name": "updateProfile",
+                "returnType": "ResponseEntity<UserProfileDto>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "profileDto",
+                        "type": "UserProfileDto"
+                    }
+                ],
+                "description": "Update user profile"
+            },
+            {
+                "name": "uploadProfileImage",
+                "returnType": "ResponseEntity<String>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "imageFile",
+                        "type": "MultipartFile"
+                    }
+                ],
+                "description": "Upload profile image"
+            },
+            {
+                "name": "deleteProfile",
+                "returnType": "ResponseEntity<Void>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Delete user profile"
+            }
+        ]
+    },
+    {
+        "name": "UserPreferencesController",
+        "package": "com.gradlemedium204.usermanagement.controller",
+        "type": "controller",
+        "description": "REST controller handling user preferences and settings endpoints",
+        "dependencies": ["com.gradlemedium204.usermanagement.service.UserPreferencesService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "userPreferencesService",
+                "type": "UserPreferencesService",
+                "description": "User preferences service for preferences operations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getPreferences",
+                "returnType": "ResponseEntity<UserPreferencesDto>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get user preferences by user ID"
+            },
+            {
+                "name": "updatePreferences",
+                "returnType": "ResponseEntity<UserPreferencesDto>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "preferencesDto",
+                        "type": "UserPreferencesDto"
+                    }
+                ],
+                "description": "Update user preferences"
+            },
+            {
+                "name": "resetPreferences",
+                "returnType": "ResponseEntity<UserPreferencesDto>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Reset preferences to default values"
+            }
+        ]
+    }
+]

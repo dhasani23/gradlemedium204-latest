@@ -1,0 +1,353 @@
+[
+    {
+        "name": "OrderMessageListener",
+        "package": "com.gradlemedium204.orderprocessing.listener",
+        "type": "listener",
+        "description": "SQS message listener for processing asynchronous order processing messages",
+        "dependencies": ["com.gradlemedium204.orderprocessing.service.OrderWorkflowService", "com.gradlemedium204.awsintegration.service.SqsService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "orderWorkflowService",
+                "type": "OrderWorkflowService",
+                "description": "Order workflow service for processing"
+            },
+            {
+                "name": "sqsService",
+                "type": "SqsService",
+                "description": "SQS service for message handling"
+            }
+        ],
+        "methods": [
+            {
+                "name": "handleOrderMessage",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Handles incoming order processing messages"
+            },
+            {
+                "name": "processOrderCreated",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Processes order created event"
+            },
+            {
+                "name": "processOrderUpdated",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "status",
+                        "type": "String"
+                    }
+                ],
+                "description": "Processes order updated event"
+            }
+        ]
+    },
+    {
+        "name": "PaymentMessageListener",
+        "package": "com.gradlemedium204.orderprocessing.listener",
+        "type": "listener",
+        "description": "SQS message listener for processing payment confirmation messages",
+        "dependencies": ["com.gradlemedium204.orderprocessing.service.PaymentService", "com.gradlemedium204.awsintegration.service.SqsService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "paymentService",
+                "type": "PaymentService",
+                "description": "Payment service for processing"
+            },
+            {
+                "name": "sqsService",
+                "type": "SqsService",
+                "description": "SQS service for message handling"
+            }
+        ],
+        "methods": [
+            {
+                "name": "handlePaymentMessage",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Handles incoming payment messages"
+            },
+            {
+                "name": "processPaymentConfirmation",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "paymentReference",
+                        "type": "String"
+                    }
+                ],
+                "description": "Processes payment confirmation"
+            },
+            {
+                "name": "processPaymentFailure",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "paymentReference",
+                        "type": "String"
+                    },
+                    {
+                        "name": "errorMessage",
+                        "type": "String"
+                    }
+                ],
+                "description": "Processes payment failure"
+            }
+        ]
+    },
+    {
+        "name": "CartController",
+        "package": "com.gradlemedium204.orderprocessing.controller",
+        "type": "controller",
+        "description": "REST controller handling shopping cart operations and cart management endpoints",
+        "dependencies": ["com.gradlemedium204.orderprocessing.service.CartService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "cartService",
+                "type": "CartService",
+                "description": "Cart service for cart operations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "createCart",
+                "returnType": "ResponseEntity<CartDto>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Creates a new cart for user"
+            },
+            {
+                "name": "getCart",
+                "returnType": "ResponseEntity<CartDto>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Gets cart for user"
+            },
+            {
+                "name": "addItemToCart",
+                "returnType": "ResponseEntity<CartDto>",
+                "parameters": [
+                    {
+                        "name": "cartId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "quantity",
+                        "type": "int"
+                    }
+                ],
+                "description": "Adds item to cart"
+            },
+            {
+                "name": "removeItemFromCart",
+                "returnType": "ResponseEntity<CartDto>",
+                "parameters": [
+                    {
+                        "name": "cartId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Removes item from cart"
+            },
+            {
+                "name": "clearCart",
+                "returnType": "ResponseEntity<Void>",
+                "parameters": [
+                    {
+                        "name": "cartId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Clears all items from cart"
+            }
+        ]
+    },
+    {
+        "name": "PaymentController",
+        "package": "com.gradlemedium204.orderprocessing.controller",
+        "type": "controller",
+        "description": "REST controller handling payment processing requests and payment status inquiries",
+        "dependencies": ["com.gradlemedium204.orderprocessing.service.PaymentService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "paymentService",
+                "type": "PaymentService",
+                "description": "Payment service for payment operations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "processPayment",
+                "returnType": "ResponseEntity<PaymentDto>",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "paymentRequest",
+                        "type": "PaymentDto"
+                    }
+                ],
+                "description": "Processes payment for order"
+            },
+            {
+                "name": "getPaymentStatus",
+                "returnType": "ResponseEntity<PaymentDto>",
+                "parameters": [
+                    {
+                        "name": "paymentReference",
+                        "type": "String"
+                    }
+                ],
+                "description": "Gets payment status"
+            },
+            {
+                "name": "refundPayment",
+                "returnType": "ResponseEntity<PaymentDto>",
+                "parameters": [
+                    {
+                        "name": "paymentReference",
+                        "type": "String"
+                    },
+                    {
+                        "name": "amount",
+                        "type": "BigDecimal"
+                    }
+                ],
+                "description": "Processes payment refund"
+            }
+        ]
+    },
+    {
+        "name": "OrderController",
+        "package": "com.gradlemedium204.orderprocessing.controller",
+        "type": "controller",
+        "description": "REST controller handling order-related HTTP requests and responses",
+        "dependencies": ["com.gradlemedium204.orderprocessing.service.OrderService", "com.gradlemedium204.orderprocessing.service.OrderTrackingService", "com.gradlemedium204.orderprocessing.service.OrderHistoryService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "orderService",
+                "type": "OrderService",
+                "description": "Order service for order operations"
+            },
+            {
+                "name": "orderTrackingService",
+                "type": "OrderTrackingService",
+                "description": "Order tracking service for tracking operations"
+            },
+            {
+                "name": "orderHistoryService",
+                "type": "OrderHistoryService",
+                "description": "Order history service for history operations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "createOrder",
+                "returnType": "ResponseEntity<OrderDto>",
+                "parameters": [
+                    {
+                        "name": "cartId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "orderRequest",
+                        "type": "OrderDto"
+                    }
+                ],
+                "description": "Creates new order from cart"
+            },
+            {
+                "name": "getOrder",
+                "returnType": "ResponseEntity<OrderDto>",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Gets order by ID"
+            },
+            {
+                "name": "trackOrder",
+                "returnType": "ResponseEntity<OrderDto>",
+                "parameters": [
+                    {
+                        "name": "orderNumber",
+                        "type": "String"
+                    }
+                ],
+                "description": "Tracks order by order number"
+            },
+            {
+                "name": "cancelOrder",
+                "returnType": "ResponseEntity<Void>",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Cancels order"
+            },
+            {
+                "name": "getOrderHistory",
+                "returnType": "ResponseEntity<List<OrderDto>>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Gets order history for user"
+            }
+        ]
+    }
+]

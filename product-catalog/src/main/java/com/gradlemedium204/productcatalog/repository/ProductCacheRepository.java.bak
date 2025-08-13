@@ -1,0 +1,249 @@
+package com.gradlemedium204.productcatalog.repository;
+
+import com.gradlemedium204.awsintegration.service.DynamoDbService;
+import com.gradlemedium204.awsintegration.model.DynamoDbItem;
+import com.gradlemedium204.productcatalog.dto.ProductCacheDto;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Repository;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.stream.Collectors;
+
+/**
+ * DynamoDB repository for caching frequently accessed product data
+ * Implements caching mechanism for product data using AWS DynamoDB
+ */
+@Repository
+public class ProductCacheRepository {
+
+    /**
+     * DynamoDB service for performing database operations
+     */
+    private final DynamoDbService dynamoDbService;
+
+    /**
+     * DynamoDB table name for product cache
+     */
+    private final String tableName;
+
+    /**
+     * Constant for product ID attribute in DynamoDB
+     */
+    private static final String PRODUCT_ID_ATTR = "productId";
+    
+    /**
+     * Constant for popularity score attribute in DynamoDB
+     */
+    private static final String POPULARITY_SCORE_ATTR = "popularityScore";
+
+    /**
+     * Constructor for ProductCacheRepository
+     *
+     * @param dynamoDbService DynamoDbService for database operations
+     * @param tableName DynamoDB table name for product cache
+     */
+    @Autowired
+    public ProductCacheRepository(DynamoDbService dynamoDbService, 
+                                 @Value("${aws.dynamodb.product-cache.table-name}") String tableName) {
+        this.dynamoDbService = dynamoDbService;
+        this.tableName = tableName;
+    }
+
+    /**
+     * Saves a product to the cache
+     *
+     * @param productCache The product cache data to save
+     */
+    public void save(ProductCacheDto productCache) {
+        if (productCache == null || productCache.getProductId() == null) {
+            throw new IllegalArgumentException("Product cache or product ID cannot be null");
+        }
+
+        try {
+            Map<String, Object> item = convertToItem(productCache);
+            dynamoDBService.putItem(tableName, item);
+        } catch (Exception e) {
+            // Log error but don't fail the application as cache is non-critical
+            // TODO: Add proper logging
+            System.err.println("Failed to save product to cache: " + e.getMessage());
+        }
+    }
+
+    /**
+     * Finds a cached product by ID
+     *
+     * @param productId The product ID to search for
+     * @return Optional containing the product if found
+     */
+    public Optional<ProductCacheDto> findById(Long productId) {
+        if (productId == null) {
+            return Optional.empty();
+        }
+
+        try {
+            Map<String, Object> key = new HashMap<>();
+            key.put(PRODUCT_ID_ATTR, productId);
+            
+            Map<String, Object> item = dynamoDBService.getItem(tableName, key);
+            
+            if (item == null || item.isEmpty()) {
+                return Optional.empty();
+            }
+            
+            return Optional.of(convertToDto(item));
+        } catch (Exception e) {
+            // Log error but return empty as cache is non-critical
+            // TODO: Add proper logging
+            System.err.println("Failed to find product in cache: " + e.getMessage());
+            return Optional.empty();
+        }
+    }
+
+    /**
+     * Deletes a product from cache by ID
+     *
+     * @param productId The product ID to delete
+     */
+    public void deleteById(Long productId) {
+        if (productId == null) {
+            throw new IllegalArgumentException("Product ID cannot be null");
+        }
+
+        try {
+            Map<String, Object> key = new HashMap<>();
+            key.put(PRODUCT_ID_ATTR, productId);
+            
+            dynamoDBService.deleteItem(tableName, key);
+        } catch (Exception e) {
+            // Log error but don't fail the application as cache is non-critical
+            // TODO: Add proper logging
+            System.err.println("Failed to delete product from cache: " + e.getMessage());
+        }
+    }
+
+    /**
+     * Finds popular products from cache
+     * 
+     * @param limit Maximum number of products to return
+     * @return List of popular products sorted by popularity score
+     */
+    public List<ProductCacheDto> findPopularProducts(Integer limit) {
+        if (limit == null || limit <= 0) {
+            limit = 10; // Default limit if not specified or invalid
+        }
+
+        try {
+            // Using scan with a filter to find products based on popularity score
+            // FIXME: Replace with more efficient query when secondary index is implemented
+            Map<String, Object> scanResult = dynamoDBService.scan(tableName, new HashMap<>());
+            
+            if (scanResult == null || !scanResult.containsKey("Items")) {
+                return new ArrayList<>();
+            }
+            
+            @SuppressWarnings("unchecked")
+            List<Map<String, Object>> items = (List<Map<String, Object>>) scanResult.get("Items");
+            
+            if (items == null || items.isEmpty()) {
+                return new ArrayList<>();
+            }
+            
+            // Convert items to DTOs and sort by popularity score in descending order
+            return items.stream()
+                .map(this::convertToDto)
+                .filter(dto -> dto.getPopularityScore() != null)
+                .sorted((p1, p2) -> p2.getPopularityScore().compareTo(p1.getPopularityScore()))
+                .limit(limit)
+                .collect(Collectors.toList());
+        } catch (Exception e) {
+            // Log error but return empty list as cache is non-critical
+            // TODO: Add proper logging
+            System.err.println("Failed to find popular products in cache: " + e.getMessage());
+            return new ArrayList<>();
+        }
+    }
+    
+    /**
+     * Converts a ProductCacheDto to a DynamoDB item map
+     *
+     * @param productCache The product cache DTO to convert
+     * @return Map representing the DynamoDB item
+     */
+    private Map<String, Object> convertToItem(ProductCacheDto productCache) {
+        Map<String, Object> item = new HashMap<>();
+        
+        item.put(PRODUCT_ID_ATTR, productCache.getProductId());
+        
+        if (productCache.getName() != null) {
+            item.put("name", productCache.getName());
+        }
+        
+        if (productCache.getDescription() != null) {
+            item.put("description", productCache.getDescription());
+        }
+        
+        if (productCache.getPrice() != null) {
+            item.put("price", productCache.getPrice());
+        }
+        
+        if (productCache.getCategoryId() != null) {
+            item.put("categoryId", productCache.getCategoryId());
+        }
+        
+        if (productCache.getPopularityScore() != null) {
+            item.put(POPULARITY_SCORE_ATTR, productCache.getPopularityScore());
+        }
+        
+        if (productCache.getLastAccessedTime() != null) {
+            item.put("lastAccessedTime", productCache.getLastAccessedTime().getTime());
+        }
+        
+        return item;
+    }
+    
+    /**
+     * Converts a DynamoDB item map to a ProductCacheDto
+     *
+     * @param item The DynamoDB item map
+     * @return Converted ProductCacheDto
+     */
+    private ProductCacheDto convertToDto(Map<String, Object> item) {
+        ProductCacheDto dto = new ProductCacheDto();
+        
+        if (item.containsKey(PRODUCT_ID_ATTR)) {
+            dto.setProductId(Long.valueOf(item.get(PRODUCT_ID_ATTR).toString()));
+        }
+        
+        if (item.containsKey("name")) {
+            dto.setName(item.get("name").toString());
+        }
+        
+        if (item.containsKey("description")) {
+            dto.setDescription(item.get("description").toString());
+        }
+        
+        if (item.containsKey("price")) {
+            dto.setPrice(Double.valueOf(item.get("price").toString()));
+        }
+        
+        if (item.containsKey("categoryId")) {
+            dto.setCategoryId(Long.valueOf(item.get("categoryId").toString()));
+        }
+        
+        if (item.containsKey(POPULARITY_SCORE_ATTR)) {
+            dto.setPopularityScore(Integer.valueOf(item.get(POPULARITY_SCORE_ATTR).toString()));
+        }
+        
+        if (item.containsKey("lastAccessedTime")) {
+            dto.setLastAccessedTime(new java.util.Date(Long.valueOf(item.get("lastAccessedTime").toString())));
+        }
+        
+        return dto;
+    }
+}

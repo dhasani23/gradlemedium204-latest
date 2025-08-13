@@ -1,0 +1,283 @@
+{
+    "module": "notification-service",
+    "description": "Notification service module providing centralized notification management for email, SMS, and push notifications across the platform. This module includes notification templates, delivery services, notification history tracking, subscription management, notification preferences, retry mechanisms for failed deliveries, and comprehensive integration with AWS SNS for reliable message delivery and AWS SQS for notification queue management and batch processing.",
+    "file_count": 25,
+    "module_path": "notification-service",
+    "internal_dependencies": ["common", "aws-integration"],
+    "external_dependencies": {
+        "spring-boot-starter-web": "2.0.0.RELEASE",
+        "lombok": "1.16.20"
+    },
+    "classes": [
+        {
+            "name": "NotificationStatus",
+            "package": "com.gradlemedium204.notification.enums",
+            "type": "enum",
+            "description": "Enumeration defining the possible states of a notification throughout its lifecycle",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "NotificationChannel",
+            "package": "com.gradlemedium204.notification.enums",
+            "type": "enum",
+            "description": "Enumeration defining the available notification delivery channels",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "NotificationPriority",
+            "package": "com.gradlemedium204.notification.enums",
+            "type": "enum",
+            "description": "Enumeration defining notification priority levels for queue processing",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "NotificationType",
+            "package": "com.gradlemedium204.notification.enums",
+            "type": "enum",
+            "description": "Enumeration defining different types of notifications for categorization and preference management",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "TemplateType",
+            "package": "com.gradlemedium204.notification.enums",
+            "type": "enum",
+            "description": "Enumeration defining different template types for notification content formatting",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "RetryStatus",
+            "package": "com.gradlemedium204.notification.enums",
+            "type": "enum",
+            "description": "Enumeration defining the status of retry attempts for failed notifications",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "NotificationRequest",
+            "package": "com.gradlemedium204.notification.dto",
+            "type": "dto",
+            "description": "Data transfer object for incoming notification requests containing recipient, content, and delivery preferences",
+            "dependencies": ["com.gradlemedium204.notification.enums.NotificationChannel", "com.gradlemedium204.notification.enums.NotificationPriority"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "NotificationResponse",
+            "package": "com.gradlemedium204.notification.dto",
+            "type": "dto",
+            "description": "Data transfer object for notification operation responses including status, tracking information, and error details",
+            "dependencies": ["com.gradlemedium204.notification.enums.NotificationStatus"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "EmailNotificationRequest",
+            "package": "com.gradlemedium204.notification.dto",
+            "type": "dto",
+            "description": "Specialized data transfer object for email notification requests with email-specific fields",
+            "dependencies": [],
+            "implements": [],
+            "extends": "com.gradlemedium204.notification.dto.NotificationRequest"
+        },
+        {
+            "name": "SmsNotificationRequest",
+            "package": "com.gradlemedium204.notification.dto",
+            "type": "dto",
+            "description": "Specialized data transfer object for SMS notification requests with SMS-specific fields",
+            "dependencies": [],
+            "implements": [],
+            "extends": "com.gradlemedium204.notification.dto.NotificationRequest"
+        },
+        {
+            "name": "PushNotificationRequest",
+            "package": "com.gradlemedium204.notification.dto",
+            "type": "dto",
+            "description": "Specialized data transfer object for push notification requests with mobile platform-specific fields",
+            "dependencies": [],
+            "implements": [],
+            "extends": "com.gradlemedium204.notification.dto.NotificationRequest"
+        },
+        {
+            "name": "TemplateRenderRequest",
+            "package": "com.gradlemedium204.notification.dto",
+            "type": "dto",
+            "description": "Data transfer object for template rendering requests containing template identifier and variable values",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "PreferenceUpdateRequest",
+            "package": "com.gradlemedium204.notification.dto",
+            "type": "dto",
+            "description": "Data transfer object for updating user notification preferences",
+            "dependencies": ["com.gradlemedium204.notification.enums.NotificationChannel", "com.gradlemedium204.notification.enums.NotificationType"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "NotificationHistory",
+            "package": "com.gradlemedium204.notification.entity",
+            "type": "entity",
+            "description": "Entity representing the history of sent notifications including delivery status, timestamps, and recipient information",
+            "dependencies": ["com.gradlemedium204.notification.enums.NotificationStatus", "com.gradlemedium204.notification.enums.NotificationChannel"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "NotificationTemplate",
+            "package": "com.gradlemedium204.notification.entity",
+            "type": "entity",
+            "description": "Entity representing notification templates with content, variables, and formatting information for different channels",
+            "dependencies": ["com.gradlemedium204.notification.enums.NotificationChannel", "com.gradlemedium204.notification.enums.TemplateType"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "NotificationPreference",
+            "package": "com.gradlemedium204.notification.entity",
+            "type": "entity",
+            "description": "Entity representing user notification preferences including enabled channels and subscription settings",
+            "dependencies": ["com.gradlemedium204.notification.enums.NotificationChannel", "com.gradlemedium204.notification.enums.NotificationType"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "NotificationQueue",
+            "package": "com.gradlemedium204.notification.entity",
+            "type": "entity",
+            "description": "Entity representing queued notifications awaiting processing with priority and scheduling information",
+            "dependencies": ["com.gradlemedium204.notification.enums.NotificationStatus", "com.gradlemedium204.notification.enums.NotificationPriority"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "NotificationRetry",
+            "package": "com.gradlemedium204.notification.entity",
+            "type": "entity",
+            "description": "Entity representing failed notification attempts with retry count, next attempt time, and failure reasons",
+            "dependencies": ["com.gradlemedium204.notification.enums.NotificationStatus", "com.gradlemedium204.notification.enums.RetryStatus"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "NotificationHistoryRepository",
+            "package": "com.gradlemedium204.notification.repository",
+            "type": "repository",
+            "description": "Repository interface for managing notification history records with query methods for tracking and reporting",
+            "dependencies": ["com.gradlemedium204.notification.entity.NotificationHistory"],
+            "implements": [],
+            "extends": "org.springframework.data.jpa.repository.JpaRepository"
+        },
+        {
+            "name": "NotificationTemplateRepository",
+            "package": "com.gradlemedium204.notification.repository",
+            "type": "repository",
+            "description": "Repository interface for managing notification templates with custom query methods for template retrieval",
+            "dependencies": ["com.gradlemedium204.notification.entity.NotificationTemplate"],
+            "implements": [],
+            "extends": "org.springframework.data.jpa.repository.JpaRepository"
+        },
+        {
+            "name": "NotificationPreferenceRepository",
+            "package": "com.gradlemedium204.notification.repository",
+            "type": "repository",
+            "description": "Repository interface for managing user notification preferences with user-specific query methods",
+            "dependencies": ["com.gradlemedium204.notification.entity.NotificationPreference"],
+            "implements": [],
+            "extends": "org.springframework.data.jpa.repository.JpaRepository"
+        },
+        {
+            "name": "NotificationRetryRepository",
+            "package": "com.gradlemedium204.notification.repository",
+            "type": "repository",
+            "description": "Repository interface for managing notification retry records with status and timing based queries",
+            "dependencies": ["com.gradlemedium204.notification.entity.NotificationRetry"],
+            "implements": [],
+            "extends": "org.springframework.data.jpa.repository.JpaRepository"
+        },
+        {
+            "name": "RetryConfiguration",
+            "package": "com.gradlemedium204.notification.config",
+            "type": "configuration",
+            "description": "Configuration class for notification retry policies including backoff strategies and limits",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "NotificationChannelService",
+            "package": "com.gradlemedium204.notification.service",
+            "type": "interface",
+            "description": "Interface defining common operations for all notification channel services",
+            "dependencies": ["com.gradlemedium204.notification.dto.NotificationRequest", "com.gradlemedium204.notification.dto.NotificationResponse"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "NotificationTemplateService",
+            "package": "com.gradlemedium204.notification.service",
+            "type": "service",
+            "description": "Service for managing notification templates including creation, updating, and content rendering with variable substitution",
+            "dependencies": ["com.gradlemedium204.notification.repository.NotificationTemplateRepository", "com.gradlemedium204.notification.entity.NotificationTemplate", "com.gradlemedium204.notification.dto.TemplateRenderRequest"],
+            "implements": [],
+            "extends": ""
+        }
+    ],
+    "configFiles": [
+        {
+            "path": "notification-service/build.gradle",
+            "description": "Gradle build file for the notification-service module with dependencies and build configuration"
+        },
+        {
+            "path": "notification-service/src/main/resources/application-notification.yml",
+            "description": "Configuration properties for the notification-service module including AWS settings and notification preferences"
+        }
+    ],
+    "generationOrder": [
+        "com.gradlemedium204.notification.enums.NotificationStatus",
+        "com.gradlemedium204.notification.enums.NotificationChannel",
+        "com.gradlemedium204.notification.enums.NotificationPriority",
+        "com.gradlemedium204.notification.enums.NotificationType",
+        "com.gradlemedium204.notification.enums.TemplateType",
+        "com.gradlemedium204.notification.enums.RetryStatus",
+        "com.gradlemedium204.notification.dto.NotificationRequest",
+        "com.gradlemedium204.notification.dto.NotificationResponse",
+        "com.gradlemedium204.notification.dto.EmailNotificationRequest",
+        "com.gradlemedium204.notification.dto.SmsNotificationRequest",
+        "com.gradlemedium204.notification.dto.PushNotificationRequest",
+        "com.gradlemedium204.notification.dto.TemplateRenderRequest",
+        "com.gradlemedium204.notification.dto.PreferenceUpdateRequest",
+        "com.gradlemedium204.notification.entity.NotificationHistory",
+        "com.gradlemedium204.notification.entity.NotificationTemplate",
+        "com.gradlemedium204.notification.entity.NotificationPreference",
+        "com.gradlemedium204.notification.entity.NotificationQueue",
+        "com.gradlemedium204.notification.entity.NotificationRetry",
+        "com.gradlemedium204.notification.repository.NotificationHistoryRepository",
+        "com.gradlemedium204.notification.repository.NotificationTemplateRepository",
+        "com.gradlemedium204.notification.repository.NotificationPreferenceRepository",
+        "com.gradlemedium204.notification.repository.NotificationRetryRepository",
+        "com.gradlemedium204.notification.config.RetryConfiguration",
+        "com.gradlemedium204.notification.service.NotificationChannelService",
+        "com.gradlemedium204.notification.service.NotificationTemplateService",
+        "com.gradlemedium204.notification.service.NotificationRetryService",
+        "com.gradlemedium204.notification.service.EmailNotificationService",
+        "com.gradlemedium204.notification.service.SmsNotificationService",
+        "com.gradlemedium204.notification.service.PushNotificationService",
+        "com.gradlemedium204.notification.service.NotificationPreferenceService",
+        "com.gradlemedium204.notification.service.NotificationQueueService",
+        "com.gradlemedium204.notification.service.NotificationService",
+        "com.gradlemedium204.notification.controller.NotificationController"
+    ]
+}

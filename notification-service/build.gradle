@@ -1,0 +1,91 @@
+/*
+ * Gradle build file for notification-service module
+ * This module provides centralized notification management for email, SMS, and push notifications.
+ */
+
+apply plugin: 'java'
+apply plugin: 'io.spring.dependency-management'
+
+description = 'Notification Service Module'
+sourceCompatibility = 1.8
+targetCompatibility = 1.8
+
+dependencyManagement {
+    imports {
+        mavenBom "org.springframework.boot:spring-boot-dependencies:${springBootVersion}"
+    }
+}
+
+repositories {
+    mavenCentral()
+    jcenter()
+}
+
+dependencies {
+    // Module dependencies
+    implementation project(':common')
+    implementation project(':aws-integration')
+    
+    // Spring Boot dependencies
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    
+    // AWS dependencies
+    implementation 'com.amazonaws:aws-java-sdk-sns:1.11.300'
+    implementation 'com.amazonaws:aws-java-sdk-sqs:1.11.300'
+    implementation 'com.amazonaws:aws-java-sdk-dynamodb:1.11.300'
+    
+    // JSON processing
+    implementation 'org.json:json:20180130'
+    
+    // Lombok
+    compileOnly 'org.projectlombok:lombok:1.16.20'
+    annotationProcessor 'org.projectlombok:lombok:1.16.20'
+    
+    // Database
+    runtimeOnly 'com.h2database:h2:1.4.197'
+    
+    // Testing
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'junit:junit:4.12'
+    testImplementation 'org.mockito:mockito-core:2.18.0'
+}
+
+bootJar {
+    enabled = false
+}
+
+jar {
+    enabled = true
+    archiveBaseName = 'notification-service'
+    archiveVersion = '0.1.0'
+}
+
+// Task to run tests and generate reports
+test {
+    useJUnit()
+    testLogging {
+        events "passed", "skipped", "failed"
+        exceptionFormat = 'full'
+    }
+}
+
+// Ensure Java 8 compatibility
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+    options.compilerArgs << '-Xlint:unchecked' << '-Xlint:deprecation'
+}
+
+// Create directories for sources if they don't exist
+task createDirs {
+    doLast {
+        sourceSets*.java.srcDirs*.each { it.mkdirs() }
+        sourceSets*.resources.srcDirs*.each { it.mkdirs() }
+    }
+}
+
+// TODO: Configure JaCoCo for test coverage reporting
+// TODO: Configure Checkstyle for code quality checking
+
+// FIXME: Add proper versioning strategy for module dependencies

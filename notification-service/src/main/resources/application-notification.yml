@@ -1,0 +1,124 @@
+# Application configuration for notification-service
+# Includes AWS settings and notification preferences
+
+spring:
+  application:
+    name: notification-service
+  datasource:
+    url: jdbc:mysql://localhost:3306/notification_db
+    username: notificationuser
+    password: notificationpass
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL5InnoDBDialect
+        format_sql: true
+    show-sql: false
+
+server:
+  port: 8083
+  servlet:
+    context-path: /notification-api
+
+# AWS Integration Settings
+aws:
+  region: us-east-1
+  credentials:
+    access-key: ${AWS_ACCESS_KEY:}
+    secret-key: ${AWS_SECRET_KEY:}
+  sns:
+    enabled: true
+    endpoint: https://sns.us-east-1.amazonaws.com
+    topics:
+      email-notifications: notification-email-topic
+      sms-notifications: notification-sms-topic
+      push-notifications: notification-push-topic
+      alerts: notification-alerts-topic
+  sqs:
+    enabled: true
+    endpoint: https://sqs.us-east-1.amazonaws.com
+    queues:
+      email-queue: notification-email-queue
+      sms-queue: notification-sms-queue
+      push-queue: notification-push-queue
+      retry-queue: notification-retry-queue
+    batch-size: 10
+    visibility-timeout: 30
+    wait-time-seconds: 20
+  dynamodb:
+    enabled: true
+    endpoint: https://dynamodb.us-east-1.amazonaws.com
+    tables:
+      notification-templates: notification_templates
+      notification-preferences: notification_preferences
+      notification-history: notification_history
+
+# Notification Service Configuration
+notification:
+  default-sender: noreply@gradlemedium204.com
+  template:
+    default-locale: en_US
+    cache:
+      enabled: true
+      max-size: 100
+      ttl-minutes: 30
+  channels:
+    email:
+      enabled: true
+      daily-limit: 1000
+      throttle-rate: 100  # per minute
+    sms:
+      enabled: true
+      daily-limit: 500
+      throttle-rate: 50   # per minute
+    push:
+      enabled: true
+      daily-limit: 2000
+      throttle-rate: 200  # per minute
+  retry:
+    max-attempts: 3
+    initial-delay: 60000  # 1 minute in milliseconds
+    multiplier: 2.0       # exponential backoff multiplier
+    max-delay: 3600000    # 1 hour in milliseconds
+  preference:
+    default-opt-in: false
+    categories:
+      - MARKETING
+      - TRANSACTIONAL
+      - SYSTEM
+      - SECURITY
+  throttling:
+    enabled: true
+    max-requests-per-second: 100
+  history:
+    retention-days: 90
+    cleanup-cron: "0 0 1 * * ?"  # Run at 1 AM every day
+  monitoring:
+    enabled: true
+    metrics-enabled: true
+    health-check-interval: 60  # seconds
+
+# Actuator Endpoints
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+      probes:
+        enabled: true
+  health:
+    db:
+      enabled: true
+
+# Logging Configuration
+logging:
+  level:
+    com.gradlemedium204.notification: INFO
+    com.gradlemedium204.awsintegration: INFO
+    org.springframework: WARN

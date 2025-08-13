@@ -1,0 +1,328 @@
+{
+    "module": "aws-integration",
+    "description": "AWS services integration module providing abstraction layers for AWS SNS topic publishing, AWS SQS queue management, and AWS DynamoDB operations. This module includes configuration classes for AWS clients, service classes for SNS message publishing, SQS message consumption and processing, DynamoDB table operations, retry mechanisms, error handling, and monitoring components for AWS service interactions.",
+    "file_count": 30,
+    "module_path": "aws-integration",
+    "internal_dependencies": ["common"],
+    "external_dependencies": {
+        "aws-java-sdk-sns": "1.11.300",
+        "aws-java-sdk-sqs": "1.11.300",
+        "aws-java-sdk-dynamodb": "1.11.300",
+        "spring-boot-starter": "2.0.0.RELEASE",
+        "lombok": "1.16.20"
+    },
+    "classes": [
+        {
+            "name": "AwsConfig",
+            "package": "com.gradlemedium204.awsintegration.config",
+            "type": "configuration",
+            "description": "Main AWS configuration class that sets up AWS clients and credentials",
+            "dependencies": [],
+            "implements": [],
+            "extends": "BaseException"
+        },
+        {
+            "name": "SnsConfig",
+            "package": "com.gradlemedium204.awsintegration.config",
+            "type": "configuration",
+            "description": "SNS specific configuration for topics and message publishing setup",
+            "dependencies": ["com.amazonaws.services.sns.AmazonSNS"],
+            "implements": [],
+            "extends": "BaseException"
+        },
+        {
+            "name": "SqsConfig",
+            "package": "com.gradlemedium204.awsintegration.config",
+            "type": "configuration",
+            "description": "SQS specific configuration for queues and message consumption setup",
+            "dependencies": ["com.amazonaws.services.sqs.AmazonSQS"],
+            "implements": [],
+            "extends": "BaseException"
+        },
+        {
+            "name": "DynamoDbConfig",
+            "package": "com.gradlemedium204.awsintegration.config",
+            "type": "configuration",
+            "description": "DynamoDB specific configuration for table access and operations setup",
+            "dependencies": ["com.amazonaws.services.dynamodbv2.AmazonDynamoDB"],
+            "implements": [],
+            "extends": "BaseException"
+        },
+        {
+            "name": "AwsProperties",
+            "package": "com.gradlemedium204.awsintegration.config",
+            "type": "configuration",
+            "description": "Configuration properties class for AWS service endpoints and settings",
+            "dependencies": [],
+            "implements": [],
+            "extends": "BaseException"
+        },
+        {
+            "name": "SnsService",
+            "package": "com.gradlemedium204.awsintegration.service",
+            "type": "service",
+            "description": "Service class for SNS operations including topic publishing and subscription management",
+            "dependencies": ["com.amazonaws.services.sns.AmazonSNS", "com.gradlemedium204.awsintegration.config.AwsProperties"],
+            "implements": ["com.gradlemedium204.awsintegration.service.MessagePublisher"],
+            "extends": "BaseException"
+        },
+        {
+            "name": "SqsService",
+            "package": "com.gradlemedium204.awsintegration.service",
+            "type": "service",
+            "description": "Service class for SQS operations including message sending, receiving, and queue management",
+            "dependencies": ["com.amazonaws.services.sqs.AmazonSQS", "com.gradlemedium204.awsintegration.config.AwsProperties"],
+            "implements": ["com.gradlemedium204.awsintegration.service.MessageQueue"],
+            "extends": "BaseException"
+        },
+        {
+            "name": "DynamoDbService",
+            "package": "com.gradlemedium204.awsintegration.service",
+            "type": "service",
+            "description": "Service class for DynamoDB operations including CRUD operations and table management",
+            "dependencies": ["com.amazonaws.services.dynamodbv2.AmazonDynamoDB", "com.gradlemedium204.awsintegration.config.AwsProperties"],
+            "implements": ["com.gradlemedium204.awsintegration.service.NoSqlDatabase"],
+            "extends": "BaseException"
+        },
+        {
+            "name": "MessagePublisher",
+            "package": "com.gradlemedium204.awsintegration.service",
+            "type": "interface",
+            "description": "Interface defining contract for message publishing operations",
+            "dependencies": [],
+            "implements": [],
+            "extends": "BaseException"
+        },
+        {
+            "name": "MessageQueue",
+            "package": "com.gradlemedium204.awsintegration.service",
+            "type": "interface",
+            "description": "Interface defining contract for queue-based message operations",
+            "dependencies": [],
+            "implements": [],
+            "extends": "BaseException"
+        },
+        {
+            "name": "NoSqlDatabase",
+            "package": "com.gradlemedium204.awsintegration.service",
+            "type": "interface",
+            "description": "Interface defining contract for NoSQL database operations",
+            "dependencies": [],
+            "implements": [],
+            "extends": "BaseException"
+        },
+        {
+            "name": "SnsMessageHandler",
+            "package": "com.gradlemedium204.awsintegration.handler",
+            "type": "handler",
+            "description": "Handler class for processing incoming SNS messages and notifications",
+            "dependencies": ["com.gradlemedium204.awsintegration.service.SnsService"],
+            "implements": [],
+            "extends": "BaseException"
+        },
+        {
+            "name": "SqsMessageHandler",
+            "package": "com.gradlemedium204.awsintegration.handler",
+            "type": "handler",
+            "description": "Handler class for processing SQS messages and managing message lifecycle",
+            "dependencies": ["com.gradlemedium204.awsintegration.service.SqsService"],
+            "implements": [],
+            "extends": "BaseException"
+        },
+        {
+            "name": "AwsException",
+            "package": "com.gradlemedium204.awsintegration.exception",
+            "type": "exception",
+            "description": "Custom exception class for AWS service related errors",
+            "dependencies": [],
+            "implements": [],
+            "extends": "BaseException"
+        },
+        {
+            "name": "SnsException",
+            "package": "com.gradlemedium204.awsintegration.exception",
+            "type": "exception",
+            "description": "Custom exception class for SNS specific errors",
+            "dependencies": [],
+            "implements": [],
+            "extends": "com.gradlemedium204.awsintegration.exception.AwsException"
+        },
+        {
+            "name": "SqsException",
+            "package": "com.gradlemedium204.awsintegration.exception",
+            "type": "exception",
+            "description": "Custom exception class for SQS specific errors",
+            "dependencies": [],
+            "implements": [],
+            "extends": "com.gradlemedium204.awsintegration.exception.AwsException"
+        },
+        {
+            "name": "DynamoDbException",
+            "package": "com.gradlemedium204.awsintegration.exception",
+            "type": "exception",
+            "description": "Custom exception class for DynamoDB specific errors",
+            "dependencies": [],
+            "implements": [],
+            "extends": "com.gradlemedium204.awsintegration.exception.AwsException"
+        },
+        {
+            "name": "SnsMessage",
+            "package": "com.gradlemedium204.awsintegration.model",
+            "type": "model",
+            "description": "Data model representing an SNS message with metadata",
+            "dependencies": [],
+            "implements": [],
+            "extends": "BaseException"
+        },
+        {
+            "name": "SqsMessage",
+            "package": "com.gradlemedium204.awsintegration.model",
+            "type": "model",
+            "description": "Data model representing an SQS message with attributes and content",
+            "dependencies": [],
+            "implements": [],
+            "extends": "BaseException"
+        },
+        {
+            "name": "DynamoDbItem",
+            "package": "com.gradlemedium204.awsintegration.model",
+            "type": "model",
+            "description": "Data model representing a DynamoDB item with key-value attributes",
+            "dependencies": [],
+            "implements": [],
+            "extends": "BaseException"
+        },
+        {
+            "name": "RetryPolicy",
+            "package": "com.gradlemedium204.awsintegration.retry",
+            "type": "configuration",
+            "description": "Configuration class defining retry policies for AWS operations",
+            "dependencies": [],
+            "implements": [],
+            "extends": "BaseException"
+        },
+        {
+            "name": "RetryHandler",
+            "package": "com.gradlemedium204.awsintegration.retry",
+            "type": "handler",
+            "description": "Handler class implementing retry logic for failed AWS operations",
+            "dependencies": ["com.gradlemedium204.awsintegration.retry.RetryPolicy"],
+            "implements": [],
+            "extends": "BaseException"
+        },
+        {
+            "name": "AwsHealthIndicator",
+            "package": "com.gradlemedium204.awsintegration.health",
+            "type": "health",
+            "description": "Health indicator for monitoring AWS service connectivity and status",
+            "dependencies": ["com.gradlemedium204.awsintegration.service.SnsService", "com.gradlemedium204.awsintegration.service.SqsService", "com.gradlemedium204.awsintegration.service.DynamoDbService"],
+            "implements": ["org.springframework.boot.actuator.health.HealthIndicator"],
+            "extends": "BaseException"
+        },
+        {
+            "name": "AwsMetrics",
+            "package": "com.gradlemedium204.awsintegration.metrics",
+            "type": "metrics",
+            "description": "Metrics collection class for AWS service operations and performance monitoring",
+            "dependencies": [],
+            "implements": [],
+            "extends": "BaseException"
+        },
+        {
+            "name": "SnsEventListener",
+            "package": "com.gradlemedium204.awsintegration.listener",
+            "type": "listener",
+            "description": "Event listener for SNS notifications and message processing",
+            "dependencies": ["com.gradlemedium204.awsintegration.handler.SnsMessageHandler"],
+            "implements": [],
+            "extends": "BaseException"
+        },
+        {
+            "name": "SqsEventListener",
+            "package": "com.gradlemedium204.awsintegration.listener",
+            "type": "listener",
+            "description": "Event listener for SQS message consumption and processing",
+            "dependencies": ["com.gradlemedium204.awsintegration.handler.SqsMessageHandler"],
+            "implements": [],
+            "extends": "BaseException"
+        },
+        {
+            "name": "AwsUtils",
+            "package": "com.gradlemedium204.awsintegration.util",
+            "type": "utility",
+            "description": "Utility class providing common AWS operations and helper methods",
+            "dependencies": [],
+            "implements": [],
+            "extends": "BaseException"
+        },
+        {
+            "name": "MessageValidator",
+            "package": "com.gradlemedium204.awsintegration.validator",
+            "type": "validator",
+            "description": "Validator class for AWS message format and content validation",
+            "dependencies": [],
+            "implements": [],
+            "extends": "BaseException"
+        },
+        {
+            "name": "AwsClientFactory",
+            "package": "com.gradlemedium204.awsintegration.factory",
+            "type": "factory",
+            "description": "Factory class for creating and configuring AWS service clients",
+            "dependencies": ["com.gradlemedium204.awsintegration.config.AwsProperties"],
+            "implements": [],
+            "extends": "BaseException"
+        },
+        {
+            "name": "AwsConnectionPool",
+            "package": "com.gradlemedium204.awsintegration.pool",
+            "type": "pool",
+            "description": "Connection pool management for AWS service connections and resources",
+            "dependencies": ["com.gradlemedium204.awsintegration.factory.AwsClientFactory"],
+            "implements": [],
+            "extends": "BaseException"
+        }
+    ],
+    "configFiles": [
+        {
+            "path": "aws-integration/build.gradle",
+            "description": "Gradle build file for the aws-integration module"
+        },
+        {
+            "path": "aws-integration/src/main/resources/application-aws.properties",
+            "description": "AWS specific configuration properties"
+        }
+    ],
+    "generationOrder": [
+        "com.gradlemedium204.awsintegration.exception.AwsException",
+        "com.gradlemedium204.awsintegration.exception.SnsException",
+        "com.gradlemedium204.awsintegration.exception.SqsException",
+        "com.gradlemedium204.awsintegration.exception.DynamoDbException",
+        "com.gradlemedium204.awsintegration.model.SnsMessage",
+        "com.gradlemedium204.awsintegration.model.SqsMessage",
+        "com.gradlemedium204.awsintegration.model.DynamoDbItem",
+        "com.gradlemedium204.awsintegration.config.AwsProperties",
+        "com.gradlemedium204.awsintegration.util.AwsUtils",
+        "com.gradlemedium204.awsintegration.validator.MessageValidator",
+        "com.gradlemedium204.awsintegration.service.MessagePublisher",
+        "com.gradlemedium204.awsintegration.service.MessageQueue",
+        "com.gradlemedium204.awsintegration.service.NoSqlDatabase",
+        "com.gradlemedium204.awsintegration.factory.AwsClientFactory",
+        "com.gradlemedium204.awsintegration.pool.AwsConnectionPool",
+        "com.gradlemedium204.awsintegration.config.AwsConfig",
+        "com.gradlemedium204.awsintegration.config.SnsConfig",
+        "com.gradlemedium204.awsintegration.config.SqsConfig",
+        "com.gradlemedium204.awsintegration.config.DynamoDbConfig",
+        "com.gradlemedium204.awsintegration.retry.RetryPolicy",
+        "com.gradlemedium204.awsintegration.retry.RetryHandler",
+        "com.gradlemedium204.awsintegration.service.SnsService",
+        "com.gradlemedium204.awsintegration.service.SqsService",
+        "com.gradlemedium204.awsintegration.service.DynamoDbService",
+        "com.gradlemedium204.awsintegration.handler.SnsMessageHandler",
+        "com.gradlemedium204.awsintegration.handler.SqsMessageHandler",
+        "com.gradlemedium204.awsintegration.metrics.AwsMetrics",
+        "com.gradlemedium204.awsintegration.health.AwsHealthIndicator",
+        "com.gradlemedium204.awsintegration.listener.SnsEventListener",
+        "com.gradlemedium204.awsintegration.listener.SqsEventListener"
+    ]
+}

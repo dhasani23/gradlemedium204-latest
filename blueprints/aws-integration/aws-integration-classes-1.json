@@ -1,0 +1,479 @@
+[
+    {
+        "name": "MessageValidator",
+        "package": "com.gradlemedium204.awsintegration.validator",
+        "type": "validator",
+        "description": "Validator class for AWS message format and content validation",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "maxMessageSize",
+                "type": "int",
+                "description": "Maximum allowed message size"
+            }
+        ],
+        "methods": [
+            {
+                "name": "validateSnsMessage",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "SnsMessage"
+                    }
+                ],
+                "description": "Validate SNS message format and content"
+            },
+            {
+                "name": "validateSqsMessage",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "SqsMessage"
+                    }
+                ],
+                "description": "Validate SQS message format and content"
+            },
+            {
+                "name": "validateDynamoDbItem",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "item",
+                        "type": "DynamoDbItem"
+                    }
+                ],
+                "description": "Validate DynamoDB item structure"
+            }
+        ]
+    },
+    {
+        "name": "MessagePublisher",
+        "package": "com.gradlemedium204.awsintegration.service",
+        "type": "interface",
+        "description": "Interface defining contract for message publishing operations",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "publish",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "topicArn",
+                        "type": "String"
+                    },
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Publish a message to a topic"
+            },
+            {
+                "name": "publishWithSubject",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "topicArn",
+                        "type": "String"
+                    },
+                    {
+                        "name": "subject",
+                        "type": "String"
+                    },
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Publish a message with subject to a topic"
+            },
+            {
+                "name": "publishWithAttributes",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "topicArn",
+                        "type": "String"
+                    },
+                    {
+                        "name": "message",
+                        "type": "String"
+                    },
+                    {
+                        "name": "attributes",
+                        "type": "Map<String, Object>"
+                    }
+                ],
+                "description": "Publish a message with attributes to a topic"
+            }
+        ]
+    },
+    {
+        "name": "MessageQueue",
+        "package": "com.gradlemedium204.awsintegration.service",
+        "type": "interface",
+        "description": "Interface defining contract for queue-based message operations",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "sendMessage",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "queueUrl",
+                        "type": "String"
+                    },
+                    {
+                        "name": "messageBody",
+                        "type": "String"
+                    }
+                ],
+                "description": "Send a message to a queue"
+            },
+            {
+                "name": "receiveMessages",
+                "returnType": "List<SqsMessage>",
+                "parameters": [
+                    {
+                        "name": "queueUrl",
+                        "type": "String"
+                    }
+                ],
+                "description": "Receive messages from a queue"
+            },
+            {
+                "name": "deleteMessage",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "queueUrl",
+                        "type": "String"
+                    },
+                    {
+                        "name": "receiptHandle",
+                        "type": "String"
+                    }
+                ],
+                "description": "Delete a message from a queue"
+            },
+            {
+                "name": "getQueueAttributes",
+                "returnType": "Map<String, String>",
+                "parameters": [
+                    {
+                        "name": "queueUrl",
+                        "type": "String"
+                    }
+                ],
+                "description": "Get queue attributes"
+            }
+        ]
+    },
+    {
+        "name": "NoSqlDatabase",
+        "package": "com.gradlemedium204.awsintegration.service",
+        "type": "interface",
+        "description": "Interface defining contract for NoSQL database operations",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "putItem",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "item",
+                        "type": "DynamoDbItem"
+                    }
+                ],
+                "description": "Put an item into the database"
+            },
+            {
+                "name": "getItem",
+                "returnType": "DynamoDbItem",
+                "parameters": [
+                    {
+                        "name": "tableName",
+                        "type": "String"
+                    },
+                    {
+                        "name": "partitionKey",
+                        "type": "String"
+                    },
+                    {
+                        "name": "sortKey",
+                        "type": "String"
+                    }
+                ],
+                "description": "Get an item from the database"
+            },
+            {
+                "name": "updateItem",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "item",
+                        "type": "DynamoDbItem"
+                    }
+                ],
+                "description": "Update an existing item in the database"
+            },
+            {
+                "name": "deleteItem",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "tableName",
+                        "type": "String"
+                    },
+                    {
+                        "name": "partitionKey",
+                        "type": "String"
+                    },
+                    {
+                        "name": "sortKey",
+                        "type": "String"
+                    }
+                ],
+                "description": "Delete an item from the database"
+            },
+            {
+                "name": "query",
+                "returnType": "List<DynamoDbItem>",
+                "parameters": [
+                    {
+                        "name": "tableName",
+                        "type": "String"
+                    },
+                    {
+                        "name": "partitionKey",
+                        "type": "String"
+                    }
+                ],
+                "description": "Query items by partition key"
+            }
+        ]
+    },
+    {
+        "name": "AwsClientFactory",
+        "package": "com.gradlemedium204.awsintegration.factory",
+        "type": "factory",
+        "description": "Factory class for creating and configuring AWS service clients",
+        "dependencies": ["com.gradlemedium204.awsintegration.config.AwsProperties"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "awsProperties",
+                "type": "AwsProperties",
+                "description": "AWS configuration properties"
+            }
+        ],
+        "methods": [
+            {
+                "name": "createSnsClient",
+                "returnType": "AmazonSNS",
+                "parameters": [],
+                "description": "Create and configure SNS client"
+            },
+            {
+                "name": "createSqsClient",
+                "returnType": "AmazonSQS",
+                "parameters": [],
+                "description": "Create and configure SQS client"
+            },
+            {
+                "name": "createDynamoDbClient",
+                "returnType": "AmazonDynamoDB",
+                "parameters": [],
+                "description": "Create and configure DynamoDB client"
+            },
+            {
+                "name": "createCredentials",
+                "returnType": "AWSCredentials",
+                "parameters": [],
+                "description": "Create AWS credentials"
+            }
+        ]
+    },
+    {
+        "name": "AwsConnectionPool",
+        "package": "com.gradlemedium204.awsintegration.pool",
+        "type": "pool",
+        "description": "Connection pool management for AWS service connections and resources",
+        "dependencies": ["com.gradlemedium204.awsintegration.factory.AwsClientFactory"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "clientFactory",
+                "type": "AwsClientFactory",
+                "description": "Factory for creating AWS clients"
+            },
+            {
+                "name": "snsClients",
+                "type": "Map<String, AmazonSNS>",
+                "description": "Pool of SNS clients"
+            },
+            {
+                "name": "sqsClients",
+                "type": "Map<String, AmazonSQS>",
+                "description": "Pool of SQS clients"
+            },
+            {
+                "name": "dynamoDbClients",
+                "type": "Map<String, AmazonDynamoDB>",
+                "description": "Pool of DynamoDB clients"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getSnsClient",
+                "returnType": "AmazonSNS",
+                "parameters": [
+                    {
+                        "name": "region",
+                        "type": "String"
+                    }
+                ],
+                "description": "Get SNS client for region"
+            },
+            {
+                "name": "getSqsClient",
+                "returnType": "AmazonSQS",
+                "parameters": [
+                    {
+                        "name": "region",
+                        "type": "String"
+                    }
+                ],
+                "description": "Get SQS client for region"
+            },
+            {
+                "name": "getDynamoDbClient",
+                "returnType": "AmazonDynamoDB",
+                "parameters": [
+                    {
+                        "name": "region",
+                        "type": "String"
+                    }
+                ],
+                "description": "Get DynamoDB client for region"
+            },
+            {
+                "name": "closeAll",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Close all pooled connections"
+            }
+        ]
+    },
+    {
+        "name": "AwsConfig",
+        "package": "com.gradlemedium204.awsintegration.config",
+        "type": "configuration",
+        "description": "Main AWS configuration class that sets up AWS clients and credentials",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "awsProperties",
+                "type": "AwsProperties",
+                "description": "AWS configuration properties"
+            }
+        ],
+        "methods": [
+            {
+                "name": "awsCredentials",
+                "returnType": "AWSCredentials",
+                "parameters": [],
+                "description": "Configure AWS credentials bean"
+            },
+            {
+                "name": "awsCredentialsProvider",
+                "returnType": "AWSCredentialsProvider",
+                "parameters": [],
+                "description": "Configure AWS credentials provider bean"
+            },
+            {
+                "name": "clientConfiguration",
+                "returnType": "ClientConfiguration",
+                "parameters": [],
+                "description": "Configure client configuration bean"
+            }
+        ]
+    },
+    {
+        "name": "SnsConfig",
+        "package": "com.gradlemedium204.awsintegration.config",
+        "type": "configuration",
+        "description": "SNS specific configuration for topics and message publishing setup",
+        "dependencies": ["com.amazonaws.services.sns.AmazonSNS"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "awsProperties",
+                "type": "AwsProperties",
+                "description": "AWS configuration properties"
+            }
+        ],
+        "methods": [
+            {
+                "name": "snsClient",
+                "returnType": "AmazonSNS",
+                "parameters": [],
+                "description": "Configure SNS client bean"
+            },
+            {
+                "name": "snsAsyncClient",
+                "returnType": "AmazonSNSAsync",
+                "parameters": [],
+                "description": "Configure asynchronous SNS client bean"
+            }
+        ]
+    },
+    {
+        "name": "SqsConfig",
+        "package": "com.gradlemedium204.awsintegration.config",
+        "type": "configuration",
+        "description": "SQS specific configuration for queues and message consumption setup",
+        "dependencies": ["com.amazonaws.services.sqs.AmazonSQS"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "awsProperties",
+                "type": "AwsProperties",
+                "description": "AWS configuration properties"
+            }
+        ],
+        "methods": [
+            {
+                "name": "sqsClient",
+                "returnType": "AmazonSQS",
+                "parameters": [],
+                "description": "Configure SQS client bean"
+            },
+            {
+                "name": "sqsAsyncClient",
+                "returnType": "AmazonSQSAsync",
+                "parameters": [],
+                "description": "Configure asynchronous SQS client bean"
+            }
+        ]
+    }
+]

@@ -1,0 +1,542 @@
+[
+    {
+        "name": "NotificationStatus",
+        "package": "com.gradlemedium204.notification.enums",
+        "type": "enum",
+        "description": "Enumeration defining the possible states of a notification throughout its lifecycle",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "PENDING",
+                "type": "NotificationStatus",
+                "description": "Notification is queued and awaiting processing"
+            },
+            {
+                "name": "PROCESSING",
+                "type": "NotificationStatus",
+                "description": "Notification is currently being processed for delivery"
+            },
+            {
+                "name": "SENT",
+                "type": "NotificationStatus",
+                "description": "Notification has been successfully sent to the delivery service"
+            },
+            {
+                "name": "DELIVERED",
+                "type": "NotificationStatus",
+                "description": "Notification has been successfully delivered to the recipient"
+            },
+            {
+                "name": "FAILED",
+                "type": "NotificationStatus",
+                "description": "Notification delivery failed and requires retry or manual intervention"
+            },
+            {
+                "name": "CANCELLED",
+                "type": "NotificationStatus",
+                "description": "Notification was cancelled before delivery"
+            }
+        ],
+        "methods": [
+            {
+                "name": "isTerminalState",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if the notification status represents a final state"
+            },
+            {
+                "name": "canRetry",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if the notification can be retried based on current status"
+            }
+        ]
+    },
+    {
+        "name": "NotificationChannel",
+        "package": "com.gradlemedium204.notification.enums",
+        "type": "enum",
+        "description": "Enumeration defining the available notification delivery channels",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "EMAIL",
+                "type": "NotificationChannel",
+                "description": "Email notification channel"
+            },
+            {
+                "name": "SMS",
+                "type": "NotificationChannel",
+                "description": "SMS notification channel"
+            },
+            {
+                "name": "PUSH",
+                "type": "NotificationChannel",
+                "description": "Push notification channel for mobile applications"
+            },
+            {
+                "name": "IN_APP",
+                "type": "NotificationChannel",
+                "description": "In-application notification channel"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getDisplayName",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the human-readable display name for the channel"
+            },
+            {
+                "name": "isRealTime",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if the channel supports real-time delivery"
+            }
+        ]
+    },
+    {
+        "name": "NotificationPriority",
+        "package": "com.gradlemedium204.notification.enums",
+        "type": "enum",
+        "description": "Enumeration defining notification priority levels for queue processing",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "LOW",
+                "type": "NotificationPriority",
+                "description": "Low priority notifications processed during off-peak hours"
+            },
+            {
+                "name": "NORMAL",
+                "type": "NotificationPriority",
+                "description": "Standard priority notifications processed in regular queue"
+            },
+            {
+                "name": "HIGH",
+                "type": "NotificationPriority",
+                "description": "High priority notifications processed with expedited handling"
+            },
+            {
+                "name": "URGENT",
+                "type": "NotificationPriority",
+                "description": "Urgent notifications requiring immediate processing"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getQueueWeight",
+                "returnType": "int",
+                "parameters": [],
+                "description": "Get the numerical weight for queue processing priority"
+            },
+            {
+                "name": "getMaxRetryAttempts",
+                "returnType": "int",
+                "parameters": [],
+                "description": "Get the maximum retry attempts allowed for this priority level"
+            }
+        ]
+    },
+    {
+        "name": "NotificationType",
+        "package": "com.gradlemedium204.notification.enums",
+        "type": "enum",
+        "description": "Enumeration defining different types of notifications for categorization and preference management",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "WELCOME",
+                "type": "NotificationType",
+                "description": "Welcome notifications for new users"
+            },
+            {
+                "name": "ORDER_CONFIRMATION",
+                "type": "NotificationType",
+                "description": "Order confirmation notifications"
+            },
+            {
+                "name": "SHIPPING_UPDATE",
+                "type": "NotificationType",
+                "description": "Shipping and delivery status updates"
+            },
+            {
+                "name": "PAYMENT_REMINDER",
+                "type": "NotificationType",
+                "description": "Payment due and reminder notifications"
+            },
+            {
+                "name": "PROMOTIONAL",
+                "type": "NotificationType",
+                "description": "Marketing and promotional notifications"
+            },
+            {
+                "name": "SECURITY_ALERT",
+                "type": "NotificationType",
+                "description": "Security and account safety alerts"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getDefaultChannel",
+                "returnType": "NotificationChannel",
+                "parameters": [],
+                "description": "Get the default delivery channel for this notification type"
+            },
+            {
+                "name": "isOptional",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if users can opt out of this notification type"
+            }
+        ]
+    },
+    {
+        "name": "TemplateType",
+        "package": "com.gradlemedium204.notification.enums",
+        "type": "enum",
+        "description": "Enumeration defining different template types for notification content formatting",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "PLAIN_TEXT",
+                "type": "TemplateType",
+                "description": "Plain text template without formatting"
+            },
+            {
+                "name": "HTML",
+                "type": "TemplateType",
+                "description": "HTML formatted template for rich content"
+            },
+            {
+                "name": "MARKDOWN",
+                "type": "TemplateType",
+                "description": "Markdown formatted template"
+            },
+            {
+                "name": "JSON",
+                "type": "TemplateType",
+                "description": "JSON structured template for push notifications"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getSupportedChannels",
+                "returnType": "Set<NotificationChannel>",
+                "parameters": [],
+                "description": "Get the notification channels that support this template type"
+            },
+            {
+                "name": "requiresProcessing",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if the template type requires special processing"
+            }
+        ]
+    },
+    {
+        "name": "RetryStatus",
+        "package": "com.gradlemedium204.notification.enums",
+        "type": "enum",
+        "description": "Enumeration defining the status of retry attempts for failed notifications",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "SCHEDULED",
+                "type": "RetryStatus",
+                "description": "Retry is scheduled for future execution"
+            },
+            {
+                "name": "IN_PROGRESS",
+                "type": "RetryStatus",
+                "description": "Retry attempt is currently in progress"
+            },
+            {
+                "name": "SUCCEEDED",
+                "type": "RetryStatus",
+                "description": "Retry attempt succeeded"
+            },
+            {
+                "name": "FAILED",
+                "type": "RetryStatus",
+                "description": "Retry attempt failed"
+            },
+            {
+                "name": "EXHAUSTED",
+                "type": "RetryStatus",
+                "description": "Maximum retry attempts reached"
+            },
+            {
+                "name": "CANCELLED",
+                "type": "RetryStatus",
+                "description": "Retry was cancelled"
+            }
+        ],
+        "methods": [
+            {
+                "name": "isFinalState",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if the retry status represents a final state"
+            },
+            {
+                "name": "canScheduleNext",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if next retry can be scheduled from this status"
+            }
+        ]
+    },
+    {
+        "name": "NotificationRequest",
+        "package": "com.gradlemedium204.notification.dto",
+        "type": "dto",
+        "description": "Data transfer object for incoming notification requests containing recipient, content, and delivery preferences",
+        "dependencies": ["com.gradlemedium204.notification.enums.NotificationChannel", "com.gradlemedium204.notification.enums.NotificationPriority"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "recipientId",
+                "type": "String",
+                "description": "Unique identifier of the notification recipient"
+            },
+            {
+                "name": "recipientEmail",
+                "type": "String",
+                "description": "Email address of the recipient"
+            },
+            {
+                "name": "recipientPhone",
+                "type": "String",
+                "description": "Phone number of the recipient for SMS notifications"
+            },
+            {
+                "name": "subject",
+                "type": "String",
+                "description": "Subject line or title of the notification"
+            },
+            {
+                "name": "content",
+                "type": "String",
+                "description": "Main content body of the notification"
+            },
+            {
+                "name": "templateId",
+                "type": "String",
+                "description": "Template identifier for formatted notifications"
+            },
+            {
+                "name": "templateVariables",
+                "type": "Map<String, Object>",
+                "description": "Variables to be substituted in the template"
+            },
+            {
+                "name": "channel",
+                "type": "NotificationChannel",
+                "description": "Preferred delivery channel for the notification"
+            },
+            {
+                "name": "priority",
+                "type": "NotificationPriority",
+                "description": "Priority level of the notification"
+            },
+            {
+                "name": "scheduledTime",
+                "type": "LocalDateTime",
+                "description": "Scheduled delivery time for the notification"
+            }
+        ],
+        "methods": [
+            {
+                "name": "validate",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Validate the notification request for required fields and constraints"
+            },
+            {
+                "name": "hasTemplate",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if the request uses a template for content generation"
+            }
+        ]
+    },
+    {
+        "name": "NotificationResponse",
+        "package": "com.gradlemedium204.notification.dto",
+        "type": "dto",
+        "description": "Data transfer object for notification operation responses including status, tracking information, and error details",
+        "dependencies": ["com.gradlemedium204.notification.enums.NotificationStatus"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "notificationId",
+                "type": "String",
+                "description": "Unique identifier of the processed notification"
+            },
+            {
+                "name": "status",
+                "type": "NotificationStatus",
+                "description": "Current status of the notification"
+            },
+            {
+                "name": "message",
+                "type": "String",
+                "description": "Status message or description"
+            },
+            {
+                "name": "trackingId",
+                "type": "String",
+                "description": "External tracking identifier from delivery service"
+            },
+            {
+                "name": "timestamp",
+                "type": "LocalDateTime",
+                "description": "Timestamp of the response generation"
+            },
+            {
+                "name": "errorCode",
+                "type": "String",
+                "description": "Error code if the notification failed"
+            },
+            {
+                "name": "errorMessage",
+                "type": "String",
+                "description": "Detailed error message if the notification failed"
+            }
+        ],
+        "methods": [
+            {
+                "name": "isSuccess",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if the notification operation was successful"
+            },
+            {
+                "name": "hasError",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if the response contains error information"
+            }
+        ]
+    },
+    {
+        "name": "EmailNotificationRequest",
+        "package": "com.gradlemedium204.notification.dto",
+        "type": "dto",
+        "description": "Specialized data transfer object for email notification requests with email-specific fields",
+        "dependencies": [],
+        "implements": [],
+        "extends": "com.gradlemedium204.notification.dto.NotificationRequest",
+        "fields": [
+            {
+                "name": "fromAddress",
+                "type": "String",
+                "description": "Sender email address"
+            },
+            {
+                "name": "replyToAddress",
+                "type": "String",
+                "description": "Reply-to email address"
+            },
+            {
+                "name": "ccRecipients",
+                "type": "List<String>",
+                "description": "Carbon copy recipients"
+            },
+            {
+                "name": "bccRecipients",
+                "type": "List<String>",
+                "description": "Blind carbon copy recipients"
+            },
+            {
+                "name": "attachments",
+                "type": "List<String>",
+                "description": "File paths or URLs of email attachments"
+            },
+            {
+                "name": "isHtml",
+                "type": "boolean",
+                "description": "Flag indicating if content is HTML formatted"
+            }
+        ],
+        "methods": [
+            {
+                "name": "hasAttachments",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if the email has attachments"
+            },
+            {
+                "name": "validateEmailAddresses",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Validate all email addresses in the request"
+            }
+        ]
+    },
+    {
+        "name": "SmsNotificationRequest",
+        "package": "com.gradlemedium204.notification.dto",
+        "type": "dto",
+        "description": "Specialized data transfer object for SMS notification requests with SMS-specific fields",
+        "dependencies": [],
+        "implements": [],
+        "extends": "com.gradlemedium204.notification.dto.NotificationRequest",
+        "fields": [
+            {
+                "name": "fromNumber",
+                "type": "String",
+                "description": "Sender phone number or short code"
+            },
+            {
+                "name": "countryCode",
+                "type": "String",
+                "description": "Country code for international SMS"
+            },
+            {
+                "name": "messageType",
+                "type": "String",
+                "description": "Type of SMS message (promotional, transactional, etc.)"
+            },
+            {
+                "name": "deliveryReceiptRequested",
+                "type": "boolean",
+                "description": "Flag to request delivery receipt"
+            },
+            {
+                "name": "validityPeriod",
+                "type": "Integer",
+                "description": "Message validity period in minutes"
+            }
+        ],
+        "methods": [
+            {
+                "name": "formatPhoneNumber",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Format the phone number according to international standards"
+            },
+            {
+                "name": "calculateMessageParts",
+                "returnType": "int",
+                "parameters": [],
+                "description": "Calculate the number of SMS parts required for the message"
+            }
+        ]
+    }
+]

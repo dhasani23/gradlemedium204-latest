@@ -1,0 +1,104 @@
+/*
+ * AWS Integration Module Build Configuration
+ *
+ * This module provides integration with various AWS services including:
+ * - SNS for topic publishing and subscription management
+ * - SQS for message queuing and processing
+ * - DynamoDB for NoSQL database operations
+ */
+
+apply plugin: 'java'
+apply plugin: 'io.spring.dependency-management'
+
+group = 'com.gradlemedium204'
+version = '1.0.0-SNAPSHOT'
+sourceCompatibility = JavaVersion.VERSION_1_8
+targetCompatibility = JavaVersion.VERSION_1_8
+
+dependencyManagement {
+    imports {
+        mavenBom "org.springframework.boot:spring-boot-dependencies:${springBootVersion}"
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Project dependencies
+    implementation project(':common')
+    
+    // Spring Boot
+    implementation 'org.springframework.boot:spring-boot-starter'
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+    implementation 'org.springframework.boot:spring-boot-starter-aop'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    implementation 'org.springframework.boot:spring-boot-configuration-processor'
+    
+    // AWS SDK
+    implementation 'com.amazonaws:aws-java-sdk-sns:1.11.300'
+    implementation 'com.amazonaws:aws-java-sdk-sqs:1.11.300'
+    implementation 'com.amazonaws:aws-java-sdk-dynamodb:1.11.300'
+    
+    // Lombok
+    compileOnly 'org.projectlombok:lombok:1.16.20'
+    annotationProcessor 'org.projectlombok:lombok:1.16.20'
+    
+    // JSON Processing
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.9.0'
+    
+    // Logging
+    implementation 'org.slf4j:slf4j-api:1.7.25'
+    
+    // Spring JPA support - assuming we'll need it for repositories
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    
+    // Testing
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'junit:junit:4.12'
+    testImplementation 'org.mockito:mockito-core:2.15.0'
+}
+
+// Don't build a fat jar for this library module
+bootJar {
+    enabled = false
+}
+
+jar {
+    enabled = true
+    // Include manifest information
+    manifest {
+        attributes(
+            'Implementation-Title': project.name,
+            'Implementation-Version': project.version,
+            'Built-By': System.getProperty('user.name'),
+            'Built-Date': new Date(),
+            'Built-JDK': System.getProperty('java.version')
+        )
+    }
+}
+
+// Custom tasks
+task listClasses(description: 'List all classes in the module') {
+    doLast {
+        println "AWS Integration Module Classes:"
+        println "-------------------------------"
+        println "- Configuration classes (com.gradlemedium204.awsintegration.config)"
+        println "- Service interfaces and implementations (com.gradlemedium204.awsintegration.service)"
+        println "- Message handlers (com.gradlemedium204.awsintegration.handler)"
+        println "- AWS exceptions (com.gradlemedium204.awsintegration.exception)"
+        println "- AWS data models (com.gradlemedium204.awsintegration.model)"
+        println "- Retry mechanisms (com.gradlemedium204.awsintegration.retry)"
+        println "- Health indicators (com.gradlemedium204.awsintegration.health)"
+        println "- AWS metrics (com.gradlemedium204.awsintegration.metrics)"
+        println "- Event listeners (com.gradlemedium204.awsintegration.listener)"
+        println "- Utility classes (com.gradlemedium204.awsintegration.util)"
+        println "- Validators (com.gradlemedium204.awsintegration.validator)"
+        println "- AWS client factories (com.gradlemedium204.awsintegration.factory)"
+        println "- Connection pools (com.gradlemedium204.awsintegration.pool)"
+    }
+}
+
+// TODO: Consider adding AWS SDK version properties to a central properties file for better maintenance
+// FIXME: Need to ensure proper test coverage for AWS integration components

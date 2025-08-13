@@ -1,0 +1,145 @@
+# Main application configuration file for gradlemedium204
+# Contains Spring Boot properties, database configurations, AWS settings, and monitoring configurations
+
+# Server configuration
+server:
+  port: 8080
+  servlet:
+    context-path: /gradlemedium204
+  compression:
+    enabled: true
+    mime-types: application/json,application/xml,text/html,text/xml,text/plain
+
+# Spring configuration
+spring:
+  application:
+    name: gradlemedium204
+  profiles:
+    active: dev
+  # Database configuration
+  datasource:
+    url: jdbc:h2:mem:gradlemedium204db
+    username: sa
+    password: 
+    driver-class-name: org.h2.Driver
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+      settings:
+        web-allow-others: false
+  # JSON configuration
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    default-property-inclusion: non_null
+
+# AWS Configuration
+aws:
+  credentials:
+    access-key: ${AWS_ACCESS_KEY:your-access-key}
+    secret-key: ${AWS_SECRET_KEY:your-secret-key}
+  region: ${AWS_REGION:us-east-1}
+  # SNS configuration
+  sns:
+    endpoint: ${AWS_SNS_ENDPOINT:http://localhost:4566}
+    topics:
+      product-updates: product-updates-topic
+      inventory-alerts: inventory-alerts-topic
+      order-notifications: order-notifications-topic
+  # SQS configuration
+  sqs:
+    endpoint: ${AWS_SQS_ENDPOINT:http://localhost:4566}
+    queues:
+      order-processing: order-processing-queue
+      inventory-updates: inventory-updates-queue
+      notification-queue: notification-queue
+  # DynamoDB configuration
+  dynamodb:
+    endpoint: ${AWS_DYNAMODB_ENDPOINT:http://localhost:4566}
+    tables:
+      product-cache: product-cache-table
+      user-sessions: user-sessions-table
+
+# Management and Monitoring
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+      base-path: /actuator
+      cors:
+        allowed-origins: "*"
+        allowed-methods: GET
+  endpoint:
+    health:
+      show-details: always
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+    tags:
+      application: ${spring.application.name}
+
+# Logging configuration
+logging:
+  level:
+    root: INFO
+    com.gradlemedium204: DEBUG
+    org.springframework: INFO
+    org.hibernate: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+  file:
+    name: logs/gradlemedium204.log
+    max-size: 10MB
+    max-history: 30
+
+# Module specific configurations
+product-catalog:
+  cache:
+    enabled: true
+    ttl-seconds: 3600
+  image:
+    storage-path: /tmp/product-images
+    max-size: 5MB
+    allowed-types: jpg,jpeg,png
+
+user-management:
+  security:
+    jwt:
+      secret: ${JWT_SECRET:secret-key-for-jwt-should-be-changed-in-production}
+      expiration: 86400 # 24 hours in seconds
+  registration:
+    require-email-verification: true
+    verification-expiry-hours: 24
+
+order-processing:
+  payment:
+    gateway-url: ${PAYMENT_GATEWAY_URL:https://example.com/payments}
+    timeout-seconds: 30
+  shipping:
+    default-provider: standard
+    tracking-enabled: true
+
+notification-service:
+  email:
+    enabled: true
+    from-address: no-reply@gradlemedium204.com
+  sms:
+    enabled: true
+  push:
+    enabled: false
+
+# TODO: Configure connection pooling settings for production environment
+# TODO: Add rate limiting configuration
+# FIXME: Secure credentials storage for production deployment

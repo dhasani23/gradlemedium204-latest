@@ -1,0 +1,40 @@
+{
+    "module": "root",
+    "description": "Root module serving as the main application entry point and orchestrator for the entire e-commerce platform. This module contains the main Spring Boot application class, global configuration classes, application properties, build configuration files, and integration tests that verify the interaction between all modules. It provides health checks, metrics collection, and monitoring endpoints for the complete system.",
+    "file_count": 0,
+    "module_path": ".",
+    "internal_dependencies": ["common", "aws-integration", "user-management", "product-catalog", "order-processing", "notification-service"],
+    "external_dependencies": {
+        "spring-boot-starter-web": "2.0.0.RELEASE",
+        "spring-boot-starter-actuator": "2.0.0.RELEASE",
+        "micrometer-registry-prometheus": "1.0.0"
+    },
+    "classes": [],
+    "configFiles": [
+        {
+            "path": "./build.gradle",
+            "description": "Gradle build configuration file for the root module defining dependencies, plugins, and build settings for the entire multi-module project"
+        },
+        {
+            "path": "./gradle.properties",
+            "description": "Gradle properties file containing version definitions and build configuration properties"
+        },
+        {
+            "path": "./settings.gradle",
+            "description": "Gradle settings file defining the multi-module project structure and module inclusions"
+        },
+        {
+            "path": "./src/main/resources/application.yml",
+            "description": "Main application configuration file containing Spring Boot properties, database configurations, AWS settings, and monitoring configurations"
+        },
+        {
+            "path": "./src/main/resources/application-dev.yml",
+            "description": "Development environment specific configuration properties"
+        },
+        {
+            "path": "./src/main/resources/application-prod.yml",
+            "description": "Production environment specific configuration properties"
+        }
+    ],
+    "generationOrder": []
+}

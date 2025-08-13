@@ -1,0 +1,142 @@
+[
+    {
+        "name": "NotificationTemplateRepository",
+        "package": "com.gradlemedium204.notification.repository",
+        "type": "repository",
+        "description": "Repository interface for managing notification templates with custom query methods for template retrieval",
+        "dependencies": ["com.gradlemedium204.notification.entity.NotificationTemplate"],
+        "implements": [],
+        "extends": "org.springframework.data.jpa.repository.JpaRepository",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByTemplateId",
+                "returnType": "Optional<NotificationTemplate>",
+                "parameters": [
+                    {
+                        "name": "templateId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find template by unique template ID"
+            },
+            {
+                "name": "findByChannelAndIsActive",
+                "returnType": "List<NotificationTemplate>",
+                "parameters": [
+                    {
+                        "name": "channel",
+                        "type": "NotificationChannel"
+                    },
+                    {
+                        "name": "isActive",
+                        "type": "boolean"
+                    }
+                ],
+                "description": "Find active templates for specific channel"
+            }
+        ]
+    },
+    {
+        "name": "NotificationPreferenceRepository",
+        "package": "com.gradlemedium204.notification.repository",
+        "type": "repository",
+        "description": "Repository interface for managing user notification preferences with user-specific query methods",
+        "dependencies": ["com.gradlemedium204.notification.entity.NotificationPreference"],
+        "implements": [],
+        "extends": "org.springframework.data.jpa.repository.JpaRepository",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByUserId",
+                "returnType": "List<NotificationPreference>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find all preferences for a specific user"
+            }
+        ]
+    },
+    {
+        "name": "NotificationRetryRepository",
+        "package": "com.gradlemedium204.notification.repository",
+        "type": "repository",
+        "description": "Repository interface for managing notification retry records with status and timing based queries",
+        "dependencies": ["com.gradlemedium204.notification.entity.NotificationRetry"],
+        "implements": [],
+        "extends": "org.springframework.data.jpa.repository.JpaRepository",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByRetryStatusAndNextAttemptTimeBefore",
+                "returnType": "List<NotificationRetry>",
+                "parameters": [
+                    {
+                        "name": "retryStatus",
+                        "type": "RetryStatus"
+                    },
+                    {
+                        "name": "time",
+                        "type": "LocalDateTime"
+                    }
+                ],
+                "description": "Find retries scheduled for processing before specified time"
+            }
+        ]
+    },
+    {
+        "name": "RetryConfiguration",
+        "package": "com.gradlemedium204.notification.config",
+        "type": "configuration",
+        "description": "Configuration class for notification retry policies including backoff strategies and limits",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "maxRetryAttempts",
+                "type": "int",
+                "description": "Maximum number of retry attempts"
+            }
+        ],
+        "methods": [
+            {
+                "name": "calculateDelay",
+                "returnType": "long",
+                "parameters": [
+                    {
+                        "name": "attemptNumber",
+                        "type": "int"
+                    }
+                ],
+                "description": "Calculate delay for specific retry attempt"
+            }
+        ]
+    },
+    {
+        "name": "NotificationChannelService",
+        "package": "com.gradlemedium204.notification.service",
+        "type": "interface",
+        "description": "Interface defining common operations for all notification channel services",
+        "dependencies": ["com.gradlemedium204.notification.dto.NotificationRequest", "com.gradlemedium204.notification.dto.NotificationResponse"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "sendNotification",
+                "returnType": "NotificationResponse",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "NotificationRequest"
+                    }
+                ],
+                "description": "Send notification through this channel"
+            }
+        ]
+    }
+]

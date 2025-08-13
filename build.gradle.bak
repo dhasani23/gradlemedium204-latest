@@ -1,0 +1,141 @@
+buildscript {
+    ext {
+        springBootVersion = '2.7.0' // Updated to a version compatible with Gradle 8.x
+    }
+    repositories {
+        mavenCentral()
+        jcenter()
+    }
+    dependencies {
+        classpath("org.springframework.boot:spring-boot-gradle-plugin:${springBootVersion}")
+    }
+}
+
+// Apply to all projects
+allprojects {
+    group = 'com.example.gradlemedium204'
+    version = '0.1.0-SNAPSHOT'
+}
+
+// Apply to all subprojects
+subprojects {
+    apply plugin: 'java'
+    apply plugin: 'org.springframework.boot'
+    apply plugin: 'io.spring.dependency-management'
+
+    sourceCompatibility = 1.8
+    targetCompatibility = 1.8
+
+    repositories {
+        mavenCentral()
+        jcenter()
+    }
+
+    dependencies {
+        // Common testing dependencies for all modules
+        testImplementation('org.springframework.boot:spring-boot-starter-test')
+    }
+}
+
+// Root project configuration
+apply plugin: 'java'
+apply plugin: 'org.springframework.boot'
+apply plugin: 'io.spring.dependency-management'
+
+repositories {
+    mavenCentral()
+    jcenter()
+}
+
+// Use jar configuration that's compatible with newer Gradle
+jar {
+    enabled = true
+    archiveBaseName = 'gradlemedium204'
+    archiveVersion = version
+}
+
+dependencies {
+    // Include all modules as dependencies
+    implementation project(':common')
+    implementation project(':aws-integration')
+    implementation project(':user-management')
+    implementation project(':product-catalog')
+    implementation project(':order-processing')
+    implementation project(':notification-service')
+    
+    // Spring Boot dependencies
+    implementation("org.springframework.boot:spring-boot-starter-web")
+    implementation("org.springframework.boot:spring-boot-starter-actuator")
+    implementation('io.micrometer:micrometer-registry-prometheus:1.9.0')
+    
+    // Testing dependencies
+    testImplementation('org.springframework.boot:spring-boot-starter-test')
+    
+    // Lombok for reducing boilerplate code
+    compileOnly('org.projectlombok:lombok:1.16.20')
+    annotationProcessor('org.projectlombok:lombok:1.16.20')
+    
+    // JPA dependencies
+    implementation('org.springframework.boot:spring-boot-starter-data-jpa')
+    
+    // AWS dependencies
+    implementation('com.amazonaws:aws-java-sdk-sns:1.11.300')
+    implementation('com.amazonaws:aws-java-sdk-sqs:1.11.300')
+    implementation('com.amazonaws:aws-java-sdk-dynamodb:1.11.300')
+}
+
+// Task for executing integration tests
+task integrationTest(type: Test) {
+    description = 'Executes integration tests.'
+    group = 'verification'
+    
+    useJUnit {
+        includeCategories 'com.example.gradlemedium204.test.IntegrationTest'
+    }
+    
+    testLogging {
+        events "passed", "skipped", "failed"
+    }
+    
+    // Set system properties for the test JVM
+    systemProperty 'spring.profiles.active', 'test'
+}
+
+// Make sure tests run before integration tests
+integrationTest.mustRunAfter test
+
+// Configuration to run the healthcheck
+task healthCheck(type: JavaExec) {
+    description = 'Runs application health check'
+    group = 'Application'
+    
+    classpath = sourceSets.main.runtimeClasspath
+    main = 'com.example.gradlemedium204.util.HealthCheckUtil'
+    
+    // Set application arguments
+    args 'http://localhost:8080/actuator/health'
+}
+
+// TODO: Add tasks for building Docker containers
+// TODO: Add support for continuous integration workflows
+
+// FIXME: Update AWS dependencies to use variables for version management
+
+// Configuration for Jacoco test coverage reporting
+apply plugin: 'jacoco'
+
+jacoco {
+    toolVersion = "0.8.1"
+}
+
+jacocoTestReport {
+    reports {
+        xml.required = true
+        csv.required = false
+        html.outputLocation = file("${buildDir}/jacocoHtml")
+    }
+}
+
+test {
+    finalizedBy jacocoTestReport
+}

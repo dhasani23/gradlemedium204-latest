@@ -1,0 +1,520 @@
+[
+    {
+        "name": "ValidationException",
+        "package": "com.gradlemedium204.common.exception",
+        "type": "exception",
+        "description": "Exception thrown for validation errors with detailed field-level error information",
+        "dependencies": ["lombok.Getter", "java.util.List"],
+        "implements": [],
+        "extends": "com.gradlemedium204.common.exception.BusinessException",
+        "fields": [
+            {
+                "name": "validationErrors",
+                "type": "List<ValidationError>",
+                "description": "List of validation errors with field-specific details"
+            }
+        ],
+        "methods": [
+            {
+                "name": "ValidationException",
+                "returnType": "",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    },
+                    {
+                        "name": "validationErrors",
+                        "type": "List<ValidationError>"
+                    }
+                ],
+                "description": "Constructor with message and validation errors"
+            },
+            {
+                "name": "addValidationError",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "field",
+                        "type": "String"
+                    },
+                    {
+                        "name": "rejectedValue",
+                        "type": "Object"
+                    },
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Adds a validation error to the exception"
+            }
+        ]
+    },
+    {
+        "name": "ResourceNotFoundException",
+        "package": "com.gradlemedium204.common.exception",
+        "type": "exception",
+        "description": "Exception thrown when a requested resource is not found in the system",
+        "dependencies": ["lombok.Getter"],
+        "implements": [],
+        "extends": "com.gradlemedium204.common.exception.BusinessException",
+        "fields": [
+            {
+                "name": "resourceType",
+                "type": "String",
+                "description": "Type of resource that was not found"
+            },
+            {
+                "name": "resourceId",
+                "type": "String",
+                "description": "Identifier of the resource that was not found"
+            }
+        ],
+        "methods": [
+            {
+                "name": "ResourceNotFoundException",
+                "returnType": "",
+                "parameters": [
+                    {
+                        "name": "resourceType",
+                        "type": "String"
+                    },
+                    {
+                        "name": "resourceId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Constructor with resource type and ID"
+            },
+            {
+                "name": "ResourceNotFoundException",
+                "returnType": "",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    },
+                    {
+                        "name": "resourceType",
+                        "type": "String"
+                    },
+                    {
+                        "name": "resourceId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Constructor with custom message, resource type and ID"
+            }
+        ]
+    },
+    {
+        "name": "UnauthorizedException",
+        "package": "com.gradlemedium204.common.exception",
+        "type": "exception",
+        "description": "Exception thrown for unauthorized access attempts with detailed context information",
+        "dependencies": ["lombok.Getter"],
+        "implements": [],
+        "extends": "com.gradlemedium204.common.exception.BusinessException",
+        "fields": [
+            {
+                "name": "userId",
+                "type": "String",
+                "description": "ID of the user attempting unauthorized access"
+            },
+            {
+                "name": "resource",
+                "type": "String",
+                "description": "Resource that the user tried to access"
+            },
+            {
+                "name": "action",
+                "type": "String",
+                "description": "Action that the user tried to perform"
+            }
+        ],
+        "methods": [
+            {
+                "name": "UnauthorizedException",
+                "returnType": "",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Constructor with message"
+            },
+            {
+                "name": "UnauthorizedException",
+                "returnType": "",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "String"
+                    },
+                    {
+                        "name": "resource",
+                        "type": "String"
+                    },
+                    {
+                        "name": "action",
+                        "type": "String"
+                    }
+                ],
+                "description": "Constructor with user ID, resource, and action"
+            }
+        ]
+    },
+    {
+        "name": "SystemConstants",
+        "package": "com.gradlemedium204.common.constants",
+        "type": "constants",
+        "description": "System-wide constants including default values, configuration keys, and common strings",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "DEFAULT_PAGE_SIZE",
+                "type": "int",
+                "description": "Default page size for pagination"
+            },
+            {
+                "name": "MAX_PAGE_SIZE",
+                "type": "int",
+                "description": "Maximum allowed page size for pagination"
+            },
+            {
+                "name": "DEFAULT_SORT_DIRECTION",
+                "type": "String",
+                "description": "Default sort direction for queries"
+            },
+            {
+                "name": "SYSTEM_USER_ID",
+                "type": "String",
+                "description": "System user identifier for automated operations"
+            },
+            {
+                "name": "CACHE_PREFIX",
+                "type": "String",
+                "description": "Common prefix for cache keys"
+            }
+        ],
+        "methods": []
+    },
+    {
+        "name": "DateTimeConstants",
+        "package": "com.gradlemedium204.common.constants",
+        "type": "constants",
+        "description": "Date and time related constants including formats, patterns, and timezone information",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "ISO_DATE_FORMAT",
+                "type": "String",
+                "description": "ISO 8601 date format pattern"
+            },
+            {
+                "name": "ISO_DATETIME_FORMAT",
+                "type": "String",
+                "description": "ISO 8601 datetime format pattern"
+            },
+            {
+                "name": "DISPLAY_DATE_FORMAT",
+                "type": "String",
+                "description": "User-friendly date format pattern"
+            },
+            {
+                "name": "DISPLAY_DATETIME_FORMAT",
+                "type": "String",
+                "description": "User-friendly datetime format pattern"
+            },
+            {
+                "name": "DEFAULT_TIMEZONE",
+                "type": "String",
+                "description": "Default timezone for the application"
+            }
+        ],
+        "methods": []
+    },
+    {
+        "name": "ValidationConstants",
+        "package": "com.gradlemedium204.common.constants",
+        "type": "constants",
+        "description": "Validation constants including regex patterns, length limits, and validation messages",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "EMAIL_PATTERN",
+                "type": "String",
+                "description": "Regular expression pattern for email validation"
+            },
+            {
+                "name": "PHONE_PATTERN",
+                "type": "String",
+                "description": "Regular expression pattern for phone number validation"
+            },
+            {
+                "name": "MIN_PASSWORD_LENGTH",
+                "type": "int",
+                "description": "Minimum password length requirement"
+            },
+            {
+                "name": "MAX_NAME_LENGTH",
+                "type": "int",
+                "description": "Maximum length for name fields"
+            },
+            {
+                "name": "MAX_DESCRIPTION_LENGTH",
+                "type": "int",
+                "description": "Maximum length for description fields"
+            }
+        ],
+        "methods": []
+    },
+    {
+        "name": "DateTimeUtil",
+        "package": "com.gradlemedium204.common.util",
+        "type": "utility",
+        "description": "Utility class for date and time operations including formatting, parsing, and timezone conversions",
+        "dependencies": ["java.time.LocalDateTime", "java.time.format.DateTimeFormatter"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "now",
+                "returnType": "LocalDateTime",
+                "parameters": [],
+                "description": "Returns current date and time"
+            },
+            {
+                "name": "formatDate",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "dateTime",
+                        "type": "LocalDateTime"
+                    },
+                    {
+                        "name": "pattern",
+                        "type": "String"
+                    }
+                ],
+                "description": "Formats date time using specified pattern"
+            },
+            {
+                "name": "parseDate",
+                "returnType": "LocalDateTime",
+                "parameters": [
+                    {
+                        "name": "dateString",
+                        "type": "String"
+                    },
+                    {
+                        "name": "pattern",
+                        "type": "String"
+                    }
+                ],
+                "description": "Parses date string using specified pattern"
+            },
+            {
+                "name": "isValidDate",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "dateString",
+                        "type": "String"
+                    },
+                    {
+                        "name": "pattern",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validates if date string matches the pattern"
+            },
+            {
+                "name": "addDays",
+                "returnType": "LocalDateTime",
+                "parameters": [
+                    {
+                        "name": "dateTime",
+                        "type": "LocalDateTime"
+                    },
+                    {
+                        "name": "days",
+                        "type": "long"
+                    }
+                ],
+                "description": "Adds specified number of days to the date"
+            }
+        ]
+    },
+    {
+        "name": "StringUtil",
+        "package": "com.gradlemedium204.common.util",
+        "type": "utility",
+        "description": "String manipulation utilities including validation, formatting, and encoding operations",
+        "dependencies": ["java.util.regex.Pattern"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "isNullOrEmpty",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "str",
+                        "type": "String"
+                    }
+                ],
+                "description": "Checks if string is null or empty"
+            },
+            {
+                "name": "isNotEmpty",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "str",
+                        "type": "String"
+                    }
+                ],
+                "description": "Checks if string is not null and not empty"
+            },
+            {
+                "name": "truncate",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "str",
+                        "type": "String"
+                    },
+                    {
+                        "name": "maxLength",
+                        "type": "int"
+                    }
+                ],
+                "description": "Truncates string to specified maximum length"
+            },
+            {
+                "name": "mask",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "str",
+                        "type": "String"
+                    },
+                    {
+                        "name": "startVisible",
+                        "type": "int"
+                    },
+                    {
+                        "name": "endVisible",
+                        "type": "int"
+                    }
+                ],
+                "description": "Masks string showing only specified characters at start and end"
+            },
+            {
+                "name": "generateRandomString",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "length",
+                        "type": "int"
+                    }
+                ],
+                "description": "Generates random alphanumeric string of specified length"
+            }
+        ]
+    },
+    {
+        "name": "ValidationUtil",
+        "package": "com.gradlemedium204.common.util",
+        "type": "utility",
+        "description": "Validation utility methods for common validation patterns including email, phone, and business rules",
+        "dependencies": ["java.util.List", "java.util.regex.Pattern"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "isValidEmail",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "email",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validates email address format"
+            },
+            {
+                "name": "isValidPhone",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "phone",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validates phone number format"
+            },
+            {
+                "name": "isValidPassword",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "password",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validates password strength requirements"
+            },
+            {
+                "name": "validateRequired",
+                "returnType": "List<ValidationError>",
+                "parameters": [
+                    {
+                        "name": "value",
+                        "type": "Object"
+                    },
+                    {
+                        "name": "fieldName",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validates that required field is not null or empty"
+            },
+            {
+                "name": "validateLength",
+                "returnType": "List<ValidationError>",
+                "parameters": [
+                    {
+                        "name": "value",
+                        "type": "String"
+                    },
+                    {
+                        "name": "fieldName",
+                        "type": "String"
+                    },
+                    {
+                        "name": "minLength",
+                        "type": "int"
+                    },
+                    {
+                        "name": "maxLength",
+                        "type": "int"
+                    }
+                ],
+                "description": "Validates string length against minimum and maximum limits"
+            }
+        ]
+    }
+]

@@ -1,0 +1,277 @@
+{
+    "module": "common",
+    "description": "Common utilities and shared components module containing base entities, DTOs, enums, exceptions, utility classes, constants, and shared configuration classes used across all other modules. This module provides foundational data structures, validation utilities, date/time helpers, string processing utilities, and common response wrapper classes that ensure consistency across the entire application.",
+    "file_count": 25,
+    "module_path": "common",
+    "internal_dependencies": [],
+    "external_dependencies": {
+        "spring-boot-starter": "2.0.0.RELEASE",
+        "lombok": "1.16.20",
+        "jackson-core": "2.9.0",
+        "slf4j-api": "1.7.25"
+    },
+    "classes": [
+        {
+            "name": "BaseEntity",
+            "package": "com.gradlemedium204.common.entity",
+            "type": "model",
+            "description": "Base entity class providing common fields like id, createdAt, updatedAt, and version for all domain entities",
+            "dependencies": ["javax.persistence.Id", "javax.persistence.GeneratedValue", "lombok.Data"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ApiResponse",
+            "package": "com.gradlemedium204.common.dto",
+            "type": "dto",
+            "description": "Generic API response wrapper class to provide consistent response structure across all REST endpoints",
+            "dependencies": ["com.fasterxml.jackson.annotation.JsonInclude", "lombok.Data"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "PaginationRequest",
+            "package": "com.gradlemedium204.common.dto",
+            "type": "dto",
+            "description": "Standard pagination request object containing page number, page size, and sorting information",
+            "dependencies": ["lombok.Data", "lombok.Builder"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "PaginationResponse",
+            "package": "com.gradlemedium204.common.dto",
+            "type": "dto",
+            "description": "Pagination response wrapper containing paginated data and metadata like total elements, total pages",
+            "dependencies": ["lombok.Data", "lombok.Builder"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ErrorResponse",
+            "package": "com.gradlemedium204.common.dto",
+            "type": "dto",
+            "description": "Standard error response object containing error code, message, timestamp, and validation details",
+            "dependencies": ["lombok.Data", "lombok.Builder"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ValidationError",
+            "package": "com.gradlemedium204.common.dto",
+            "type": "dto",
+            "description": "Validation error detail object containing field name, rejected value, and error message",
+            "dependencies": ["lombok.Data"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "Status",
+            "package": "com.gradlemedium204.common.enums",
+            "type": "enum",
+            "description": "Generic status enumeration for entities with ACTIVE, INACTIVE, DELETED states",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "EntityType",
+            "package": "com.gradlemedium204.common.enums",
+            "type": "enum",
+            "description": "Enumeration defining different entity types in the system like USER, PRODUCT, ORDER, etc.",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "Priority",
+            "package": "com.gradlemedium204.common.enums",
+            "type": "enum",
+            "description": "Priority levels enumeration with LOW, MEDIUM, HIGH, CRITICAL values",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "BusinessException",
+            "package": "com.gradlemedium204.common.exception",
+            "type": "exception",
+            "description": "Base business exception class for domain-specific exceptions with error codes and messages",
+            "dependencies": ["lombok.Getter"],
+            "implements": [],
+            "extends": "RuntimeException"
+        },
+        {
+            "name": "ValidationException",
+            "package": "com.gradlemedium204.common.exception",
+            "type": "exception",
+            "description": "Exception thrown for validation errors with detailed field-level error information",
+            "dependencies": ["lombok.Getter", "java.util.List"],
+            "implements": [],
+            "extends": "com.gradlemedium204.common.exception.BusinessException"
+        },
+        {
+            "name": "ResourceNotFoundException",
+            "package": "com.gradlemedium204.common.exception",
+            "type": "exception",
+            "description": "Exception thrown when a requested resource is not found in the system",
+            "dependencies": ["lombok.Getter"],
+            "implements": [],
+            "extends": "com.gradlemedium204.common.exception.BusinessException"
+        },
+        {
+            "name": "UnauthorizedException",
+            "package": "com.gradlemedium204.common.exception",
+            "type": "exception",
+            "description": "Exception thrown for unauthorized access attempts with detailed context information",
+            "dependencies": ["lombok.Getter"],
+            "implements": [],
+            "extends": "com.gradlemedium204.common.exception.BusinessException"
+        },
+        {
+            "name": "SystemConstants",
+            "package": "com.gradlemedium204.common.constants",
+            "type": "constants",
+            "description": "System-wide constants including default values, configuration keys, and common strings",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "DateTimeConstants",
+            "package": "com.gradlemedium204.common.constants",
+            "type": "constants",
+            "description": "Date and time related constants including formats, patterns, and timezone information",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ValidationConstants",
+            "package": "com.gradlemedium204.common.constants",
+            "type": "constants",
+            "description": "Validation constants including regex patterns, length limits, and validation messages",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "DateTimeUtil",
+            "package": "com.gradlemedium204.common.util",
+            "type": "utility",
+            "description": "Utility class for date and time operations including formatting, parsing, and timezone conversions",
+            "dependencies": ["java.time.LocalDateTime", "java.time.format.DateTimeFormatter"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "StringUtil",
+            "package": "com.gradlemedium204.common.util",
+            "type": "utility",
+            "description": "String manipulation utilities including validation, formatting, and encoding operations",
+            "dependencies": ["java.util.regex.Pattern"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ValidationUtil",
+            "package": "com.gradlemedium204.common.util",
+            "type": "utility",
+            "description": "Validation utility methods for common validation patterns including email, phone, and business rules",
+            "dependencies": ["java.util.List", "java.util.regex.Pattern"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "JsonUtil",
+            "package": "com.gradlemedium204.common.util",
+            "type": "utility",
+            "description": "JSON serialization and deserialization utilities using Jackson ObjectMapper",
+            "dependencies": ["com.fasterxml.jackson.databind.ObjectMapper", "com.fasterxml.jackson.core.JsonProcessingException"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "CollectionUtil",
+            "package": "com.gradlemedium204.common.util",
+            "type": "utility",
+            "description": "Collection manipulation utilities including null-safe operations, filtering, and transformations",
+            "dependencies": ["java.util.List", "java.util.Collection", "java.util.Optional"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "LoggingUtil",
+            "package": "com.gradlemedium204.common.util",
+            "type": "utility",
+            "description": "Logging utility methods for structured logging, performance tracking, and audit logging",
+            "dependencies": ["org.slf4j.Logger", "org.slf4j.LoggerFactory"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "GlobalExceptionHandler",
+            "package": "com.gradlemedium204.common.config",
+            "type": "configuration",
+            "description": "Global exception handler to catch and handle all exceptions across the application with consistent error responses",
+            "dependencies": ["org.springframework.web.bind.annotation.ControllerAdvice", "org.springframework.http.ResponseEntity"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "JacksonConfig",
+            "package": "com.gradlemedium204.common.config",
+            "type": "configuration",
+            "description": "Jackson ObjectMapper configuration for JSON serialization/deserialization with custom settings",
+            "dependencies": ["org.springframework.context.annotation.Configuration", "com.fasterxml.jackson.databind.ObjectMapper"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "CommonProperties",
+            "package": "com.gradlemedium204.common.config",
+            "type": "configuration",
+            "description": "Configuration properties class for common module settings and feature toggles",
+            "dependencies": ["org.springframework.boot.context.properties.ConfigurationProperties", "lombok.Data"],
+            "implements": [],
+            "extends": ""
+        }
+    ],
+    "configFiles": [
+        {
+            "path": "common/build.gradle",
+            "description": "Gradle build file for the common module with dependencies and build configuration"
+        },
+        {
+            "path": "common/src/main/resources/application-common.yml",
+            "description": "Application configuration properties specific to the common module"
+        }
+    ],
+    "generationOrder": [
+        "com.gradlemedium204.common.enums.Status",
+        "com.gradlemedium204.common.enums.EntityType",
+        "com.gradlemedium204.common.enums.Priority",
+        "com.gradlemedium204.common.constants.SystemConstants",
+        "com.gradlemedium204.common.constants.DateTimeConstants",
+        "com.gradlemedium204.common.constants.ValidationConstants",
+        "com.gradlemedium204.common.entity.BaseEntity",
+        "com.gradlemedium204.common.dto.ValidationError",
+        "com.gradlemedium204.common.dto.ErrorResponse",
+        "com.gradlemedium204.common.dto.ApiResponse",
+        "com.gradlemedium204.common.dto.PaginationRequest",
+        "com.gradlemedium204.common.dto.PaginationResponse",
+        "com.gradlemedium204.common.exception.BusinessException",
+        "com.gradlemedium204.common.exception.ValidationException",
+        "com.gradlemedium204.common.exception.ResourceNotFoundException",
+        "com.gradlemedium204.common.exception.UnauthorizedException",
+        "com.gradlemedium204.common.util.DateTimeUtil",
+        "com.gradlemedium204.common.util.StringUtil",
+        "com.gradlemedium204.common.util.ValidationUtil",
+        "com.gradlemedium204.common.util.JsonUtil",
+        "com.gradlemedium204.common.util.CollectionUtil",
+        "com.gradlemedium204.common.util.LoggingUtil",
+        "com.gradlemedium204.common.config.CommonProperties",
+        "com.gradlemedium204.common.config.JacksonConfig",
+        "com.gradlemedium204.common.config.GlobalExceptionHandler"
+    ]
+}

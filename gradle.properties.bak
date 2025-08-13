@@ -1,0 +1,55 @@
+# Gradle Properties for gradlemedium204 E-commerce Platform
+
+# Project Information
+projectName=gradlemedium204
+group=com.example
+version=1.0.0-SNAPSHOT
+
+# Java Version
+javaVersion=1.8
+sourceCompatibility=1.8
+targetCompatibility=1.8
+
+# Gradle Build Performance
+org.gradle.jvmargs=-Xmx2048m -XX:MaxPermSize=512m -XX:+HeapDumpOnOutOfMemoryError
+org.gradle.parallel=true
+org.gradle.configureondemand=true
+org.gradle.caching=true
+org.gradle.daemon=true
+
+# Library Versions
+# Spring Boot and related dependencies
+springBootVersion=2.0.0.RELEASE
+springCloudVersion=Finchley.SR1
+micrometerVersion=1.0.0
+
+# AWS SDK Versions
+awsSdkVersion=1.11.300
+
+# Database
+h2Version=1.4.196
+
+# Lombok
+lombokVersion=1.16.20
+
+# Jackson
+jacksonVersion=2.9.0
+
+# Logging
+slf4jVersion=1.7.25
+
+# Testing
+junitVersion=4.12
+mockitoVersion=2.15.0
+
+# Build options
+# TODO: Configure test reporting options when tests are implemented
+testFailFast=false
+
+# AWS region for deployment
+# FIXME: Replace with appropriate region for production deployment
+awsDefaultRegion=us-east-1
+
+# Deployment environment settings
+# Set environment-specific properties in appropriate application-{env}.yml files
+defaultEnvironment=dev

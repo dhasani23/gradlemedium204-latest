@@ -1,0 +1,110 @@
+/**
+ * Build file for the product-catalog module.
+ * 
+ * This module is responsible for product information management, category organization,
+ * inventory tracking, pricing management, and product search capabilities.
+ */
+
+// Apply plugins
+apply plugin: 'java'
+apply plugin: 'io.spring.dependency-management'
+apply plugin: 'jacoco'
+
+// Set source compatibility for Java 8
+sourceCompatibility = 1.8
+targetCompatibility = 1.8
+
+dependencyManagement {
+    imports {
+        mavenBom "org.springframework.boot:spring-boot-dependencies:${springBootVersion}"
+    }
+}
+
+// Set the main class for the module
+bootJar {
+    enabled = false
+}
+
+jar {
+    enabled = true
+}
+
+// Configure dependencies
+dependencies {
+    // Internal module dependencies
+    implementation project(':common')
+    implementation project(':aws-integration')
+    
+    // Spring Boot dependencies
+    implementation('org.springframework.boot:spring-boot-starter-web')
+    implementation('org.springframework.boot:spring-boot-starter-data-jpa')
+    implementation('org.springframework.boot:spring-boot-starter-validation')
+    implementation('org.springframework.boot:spring-boot-starter-actuator')
+    
+    // Lombok for reducing boilerplate code
+    compileOnly('org.projectlombok:lombok:1.16.20')
+    annotationProcessor('org.projectlombok:lombok:1.16.20')
+    
+    // Database dependencies
+    runtimeOnly('com.h2database:h2:1.4.196')
+    
+    // AWS SDK dependencies - used via aws-integration module
+    // For direct access to AWS services when needed
+    implementation('com.amazonaws:aws-java-sdk-sns:1.11.300')
+    implementation('com.amazonaws:aws-java-sdk-sqs:1.11.300')
+    implementation('com.amazonaws:aws-java-sdk-dynamodb:1.11.300')
+    
+    // Testing dependencies
+    testImplementation('org.springframework.boot:spring-boot-starter-test')
+    testImplementation('com.h2database:h2:1.4.196')
+    testImplementation('org.mockito:mockito-core:2.15.0')
+}
+
+// Configure test task
+test {
+    useJUnit()
+    
+    testLogging {
+        events "passed", "skipped", "failed"
+    }
+    
+    // Set system properties for test environment
+    systemProperty 'spring.profiles.active', 'test'
+}
+
+// Task for executing integration tests
+task integrationTest(type: Test) {
+    description = 'Executes product-catalog module integration tests.'
+    group = 'verification'
+    
+    useJUnit {
+        includeCategories 'com.gradlemedium204.productcatalog.test.IntegrationTest'
+    }
+    
+    testLogging {
+        events "passed", "skipped", "failed"
+    }
+    
+    systemProperty 'spring.profiles.active', 'test'
+}
+
+// Make sure tests run before integration tests
+integrationTest.mustRunAfter test
+
+// Configuration for Jacoco test coverage reporting
+jacocoTestReport {
+    reports {
+        xml.required = true
+        csv.required = false
+        html.outputLocation = file("${buildDir}/jacocoHtml")
+    }
+}
+
+// Run Jacoco after tests
+test.finalizedBy jacocoTestReport
+
+// TODO: Add specific tasks for product data initialization
+// TODO: Add task for product catalog API documentation generation
+
+// FIXME: Refactor AWS dependencies to use shared version variables
+// FIXME: Optimize test data loading for faster integration tests

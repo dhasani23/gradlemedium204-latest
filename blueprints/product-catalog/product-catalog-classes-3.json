@@ -1,0 +1,686 @@
+[
+    {
+        "name": "ProductSearchDto",
+        "package": "com.gradlemedium204.productcatalog.dto",
+        "type": "dto",
+        "description": "Data transfer object for product search requests and responses",
+        "dependencies": ["com.gradlemedium204.common.dto.BaseDto"],
+        "implements": [],
+        "extends": "com.gradlemedium204.common.dto.BaseDto",
+        "fields": [
+            {
+                "name": "keyword",
+                "type": "String",
+                "description": "Search keyword"
+            },
+            {
+                "name": "categoryId",
+                "type": "Long",
+                "description": "Category filter"
+            },
+            {
+                "name": "minPrice",
+                "type": "BigDecimal",
+                "description": "Minimum price filter"
+            },
+            {
+                "name": "maxPrice",
+                "type": "BigDecimal",
+                "description": "Maximum price filter"
+            },
+            {
+                "name": "brand",
+                "type": "String",
+                "description": "Brand filter"
+            },
+            {
+                "name": "tags",
+                "type": "Set<String>",
+                "description": "Tag filters"
+            },
+            {
+                "name": "sortBy",
+                "type": "String",
+                "description": "Sort field"
+            },
+            {
+                "name": "sortOrder",
+                "type": "String",
+                "description": "Sort order (ASC/DESC)"
+            },
+            {
+                "name": "page",
+                "type": "Integer",
+                "description": "Page number"
+            },
+            {
+                "name": "size",
+                "type": "Integer",
+                "description": "Page size"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getKeyword",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get search keyword"
+            },
+            {
+                "name": "setKeyword",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "keyword",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set search keyword"
+            },
+            {
+                "name": "hasFilters",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if filters are applied"
+            },
+            {
+                "name": "isValidPriceRange",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Validate price range"
+            }
+        ]
+    },
+    {
+        "name": "ProductCacheDto",
+        "package": "com.gradlemedium204.productcatalog.dto",
+        "type": "dto",
+        "description": "Data transfer object for cached product data in DynamoDB",
+        "dependencies": ["com.gradlemedium204.common.dto.BaseDto"],
+        "implements": [],
+        "extends": "com.gradlemedium204.common.dto.BaseDto",
+        "fields": [
+            {
+                "name": "productId",
+                "type": "Long",
+                "description": "Product identifier"
+            },
+            {
+                "name": "name",
+                "type": "String",
+                "description": "Product name"
+            },
+            {
+                "name": "sku",
+                "type": "String",
+                "description": "Stock keeping unit"
+            },
+            {
+                "name": "price",
+                "type": "BigDecimal",
+                "description": "Current price"
+            },
+            {
+                "name": "availability",
+                "type": "Boolean",
+                "description": "Availability status"
+            },
+            {
+                "name": "categoryName",
+                "type": "String",
+                "description": "Category name"
+            },
+            {
+                "name": "brand",
+                "type": "String",
+                "description": "Product brand"
+            },
+            {
+                "name": "popularityScore",
+                "type": "Integer",
+                "description": "Popularity score for ranking"
+            },
+            {
+                "name": "lastUpdated",
+                "type": "LocalDateTime",
+                "description": "Last cache update timestamp"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getProductId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Get product ID"
+            },
+            {
+                "name": "setProductId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Set product ID"
+            },
+            {
+                "name": "isAvailable",
+                "returnType": "Boolean",
+                "parameters": [],
+                "description": "Check availability"
+            },
+            {
+                "name": "isCacheExpired",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if cache is expired"
+            }
+        ]
+    },
+    {
+        "name": "ProductMapper",
+        "package": "com.gradlemedium204.productcatalog.mapper",
+        "type": "mapper",
+        "description": "Mapper class for converting between Product entity and ProductDto",
+        "dependencies": ["com.gradlemedium204.productcatalog.model.Product", "com.gradlemedium204.productcatalog.dto.ProductDto"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "toDto",
+                "returnType": "ProductDto",
+                "parameters": [
+                    {
+                        "name": "product",
+                        "type": "Product"
+                    }
+                ],
+                "description": "Convert Product entity to ProductDto"
+            },
+            {
+                "name": "toEntity",
+                "returnType": "Product",
+                "parameters": [
+                    {
+                        "name": "productDto",
+                        "type": "ProductDto"
+                    }
+                ],
+                "description": "Convert ProductDto to Product entity"
+            },
+            {
+                "name": "toDtoList",
+                "returnType": "List<ProductDto>",
+                "parameters": [
+                    {
+                        "name": "products",
+                        "type": "List<Product>"
+                    }
+                ],
+                "description": "Convert list of Product entities to ProductDto list"
+            },
+            {
+                "name": "updateEntityFromDto",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "productDto",
+                        "type": "ProductDto"
+                    },
+                    {
+                        "name": "product",
+                        "type": "Product"
+                    }
+                ],
+                "description": "Update Product entity from ProductDto"
+            }
+        ]
+    },
+    {
+        "name": "CategoryMapper",
+        "package": "com.gradlemedium204.productcatalog.mapper",
+        "type": "mapper",
+        "description": "Mapper class for converting between Category entity and CategoryDto",
+        "dependencies": ["com.gradlemedium204.productcatalog.model.Category", "com.gradlemedium204.productcatalog.dto.CategoryDto"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "toDto",
+                "returnType": "CategoryDto",
+                "parameters": [
+                    {
+                        "name": "category",
+                        "type": "Category"
+                    }
+                ],
+                "description": "Convert Category entity to CategoryDto"
+            },
+            {
+                "name": "toEntity",
+                "returnType": "Category",
+                "parameters": [
+                    {
+                        "name": "categoryDto",
+                        "type": "CategoryDto"
+                    }
+                ],
+                "description": "Convert CategoryDto to Category entity"
+            },
+            {
+                "name": "toDtoList",
+                "returnType": "List<CategoryDto>",
+                "parameters": [
+                    {
+                        "name": "categories",
+                        "type": "List<Category>"
+                    }
+                ],
+                "description": "Convert list of Category entities to CategoryDto list"
+            },
+            {
+                "name": "toDtoWithHierarchy",
+                "returnType": "CategoryDto",
+                "parameters": [
+                    {
+                        "name": "category",
+                        "type": "Category"
+                    }
+                ],
+                "description": "Convert Category entity to CategoryDto with hierarchy"
+            }
+        ]
+    },
+    {
+        "name": "InventoryMapper",
+        "package": "com.gradlemedium204.productcatalog.mapper",
+        "type": "mapper",
+        "description": "Mapper class for converting between Inventory entity and InventoryDto",
+        "dependencies": ["com.gradlemedium204.productcatalog.model.Inventory", "com.gradlemedium204.productcatalog.dto.InventoryDto"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "toDto",
+                "returnType": "InventoryDto",
+                "parameters": [
+                    {
+                        "name": "inventory",
+                        "type": "Inventory"
+                    }
+                ],
+                "description": "Convert Inventory entity to InventoryDto"
+            },
+            {
+                "name": "toEntity",
+                "returnType": "Inventory",
+                "parameters": [
+                    {
+                        "name": "inventoryDto",
+                        "type": "InventoryDto"
+                    }
+                ],
+                "description": "Convert InventoryDto to Inventory entity"
+            },
+            {
+                "name": "toDtoList",
+                "returnType": "List<InventoryDto>",
+                "parameters": [
+                    {
+                        "name": "inventories",
+                        "type": "List<Inventory>"
+                    }
+                ],
+                "description": "Convert list of Inventory entities to InventoryDto list"
+            },
+            {
+                "name": "updateEntityFromDto",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "inventoryDto",
+                        "type": "InventoryDto"
+                    },
+                    {
+                        "name": "inventory",
+                        "type": "Inventory"
+                    }
+                ],
+                "description": "Update Inventory entity from InventoryDto"
+            }
+        ]
+    },
+    {
+        "name": "PriceMapper",
+        "package": "com.gradlemedium204.productcatalog.mapper",
+        "type": "mapper",
+        "description": "Mapper class for converting between Price entity and PriceDto",
+        "dependencies": ["com.gradlemedium204.productcatalog.model.Price", "com.gradlemedium204.productcatalog.dto.PriceDto"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "toDto",
+                "returnType": "PriceDto",
+                "parameters": [
+                    {
+                        "name": "price",
+                        "type": "Price"
+                    }
+                ],
+                "description": "Convert Price entity to PriceDto"
+            },
+            {
+                "name": "toEntity",
+                "returnType": "Price",
+                "parameters": [
+                    {
+                        "name": "priceDto",
+                        "type": "PriceDto"
+                    }
+                ],
+                "description": "Convert PriceDto to Price entity"
+            },
+            {
+                "name": "toDtoList",
+                "returnType": "List<PriceDto>",
+                "parameters": [
+                    {
+                        "name": "prices",
+                        "type": "List<Price>"
+                    }
+                ],
+                "description": "Convert list of Price entities to PriceDto list"
+            },
+            {
+                "name": "updateEntityFromDto",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "priceDto",
+                        "type": "PriceDto"
+                    },
+                    {
+                        "name": "price",
+                        "type": "Price"
+                    }
+                ],
+                "description": "Update Price entity from PriceDto"
+            }
+        ]
+    },
+    {
+        "name": "ProductImageMapper",
+        "package": "com.gradlemedium204.productcatalog.mapper",
+        "type": "mapper",
+        "description": "Mapper class for converting between ProductImage entity and ProductImageDto",
+        "dependencies": ["com.gradlemedium204.productcatalog.model.ProductImage", "com.gradlemedium204.productcatalog.dto.ProductImageDto"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "toDto",
+                "returnType": "ProductImageDto",
+                "parameters": [
+                    {
+                        "name": "productImage",
+                        "type": "ProductImage"
+                    }
+                ],
+                "description": "Convert ProductImage entity to ProductImageDto"
+            },
+            {
+                "name": "toEntity",
+                "returnType": "ProductImage",
+                "parameters": [
+                    {
+                        "name": "productImageDto",
+                        "type": "ProductImageDto"
+                    }
+                ],
+                "description": "Convert ProductImageDto to ProductImage entity"
+            },
+            {
+                "name": "toDtoList",
+                "returnType": "List<ProductImageDto>",
+                "parameters": [
+                    {
+                        "name": "productImages",
+                        "type": "List<ProductImage>"
+                    }
+                ],
+                "description": "Convert list of ProductImage entities to ProductImageDto list"
+            },
+            {
+                "name": "updateEntityFromDto",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "productImageDto",
+                        "type": "ProductImageDto"
+                    },
+                    {
+                        "name": "productImage",
+                        "type": "ProductImage"
+                    }
+                ],
+                "description": "Update ProductImage entity from ProductImageDto"
+            }
+        ]
+    },
+    {
+        "name": "ProductValidator",
+        "package": "com.gradlemedium204.productcatalog.validator",
+        "type": "validator",
+        "description": "Validator class for product data validation",
+        "dependencies": ["com.gradlemedium204.productcatalog.dto.ProductDto", "com.gradlemedium204.common.exception.ValidationException"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "validateProduct",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "productDto",
+                        "type": "ProductDto"
+                    }
+                ],
+                "description": "Validate product data"
+            },
+            {
+                "name": "validateProductName",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validate product name"
+            },
+            {
+                "name": "validateSku",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "sku",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validate SKU format"
+            },
+            {
+                "name": "validatePrice",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "price",
+                        "type": "BigDecimal"
+                    }
+                ],
+                "description": "Validate price value"
+            },
+            {
+                "name": "validateCategory",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "categoryId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Validate category exists"
+            }
+        ]
+    },
+    {
+        "name": "CategoryValidator",
+        "package": "com.gradlemedium204.productcatalog.validator",
+        "type": "validator",
+        "description": "Validator class for category data validation",
+        "dependencies": ["com.gradlemedium204.productcatalog.dto.CategoryDto", "com.gradlemedium204.common.exception.ValidationException"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "validateCategory",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "categoryDto",
+                        "type": "CategoryDto"
+                    }
+                ],
+                "description": "Validate category data"
+            },
+            {
+                "name": "validateCategoryName",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validate category name"
+            },
+            {
+                "name": "validateParentCategory",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "parentCategoryId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Validate parent category exists"
+            },
+            {
+                "name": "validateCategoryLevel",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "level",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Validate category level"
+            },
+            {
+                "name": "validateCircularDependency",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "categoryId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "parentCategoryId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Validate no circular dependency in hierarchy"
+            }
+        ]
+    },
+    {
+        "name": "InventoryValidator",
+        "package": "com.gradlemedium204.productcatalog.validator",
+        "type": "validator",
+        "description": "Validator class for inventory data validation",
+        "dependencies": ["com.gradlemedium204.productcatalog.dto.InventoryDto", "com.gradlemedium204.common.exception.ValidationException"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "validateInventory",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "inventoryDto",
+                        "type": "InventoryDto"
+                    }
+                ],
+                "description": "Validate inventory data"
+            },
+            {
+                "name": "validateQuantity",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "quantity",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Validate quantity value"
+            },
+            {
+                "name": "validateReorderLevel",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "reorderLevel",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Validate reorder level"
+            },
+            {
+                "name": "validateWarehouseLocation",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "warehouseLocation",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validate warehouse location"
+            },
+            {
+                "name": "validateStockReservation",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "availableQuantity",
+                        "type": "Integer"
+                    },
+                    {
+                        "name": "requestedQuantity",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Validate stock reservation request"
+            }
+        ]
+    }
+]

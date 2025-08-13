@@ -1,0 +1,26 @@
+package com.gradlemedium205.awsintegration.exception;
+
+/**
+ * Exception thrown when a DynamoDB operation fails.
+ */
+public class DynamoDbException extends RuntimeException {
+
+    /**
+     * Creates a new DynamoDbException with the specified detail message.
+     *
+     * @param message the detail message
+     */
+    public DynamoDbException(String message) {
+        super(message);
+    }
+
+    /**
+     * Creates a new DynamoDbException with the specified detail message and cause.
+     *
+     * @param message the detail message
+     * @param cause   the cause
+     */
+    public DynamoDbException(String message, Throwable cause) {
+        super(message, cause);
+    }
+}

@@ -1,0 +1,83 @@
+/**
+ * Build configuration file for the common module containing shared utilities and components.
+ * This module provides foundational structures, utilities, and configuration classes
+ * used across all other modules in the application.
+ */
+
+plugins {
+    id 'java'
+    id 'java-library'
+    id 'org.springframework.boot' version '2.7.0' apply false
+    id 'io.spring.dependency-management' version '1.0.11.RELEASE'
+}
+
+description = 'Common utilities and shared components module'
+
+sourceCompatibility = 1.8
+targetCompatibility = 1.8
+
+dependencyManagement {
+    imports {
+        mavenBom org.springframework.boot.gradle.plugin.SpringBootPlugin.BOM_COORDINATES
+    }
+}
+
+// This module shouldn't create an executable jar
+bootJar {
+    enabled = false
+}
+
+jar {
+    enabled = true
+    archiveBaseName = 'gradlemedium204-common'
+    archiveVersion = '0.1.0'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Spring Boot dependencies
+    implementation 'org.springframework.boot:spring-boot-starter:2.0.0.RELEASE'
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    
+    // Jackson for JSON processing
+    implementation 'com.fasterxml.jackson.core:jackson-core:2.9.0'
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.9.0'
+    implementation 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.9.0'
+    
+    // Lombok for boilerplate reduction
+    compileOnly 'org.projectlombok:lombok:1.16.20'
+    annotationProcessor 'org.projectlombok:lombok:1.16.20'
+    
+    // Logging
+    implementation 'org.slf4j:slf4j-api:1.7.25'
+    
+    // AWS SDK dependencies for integration with AWS services
+    implementation 'com.amazonaws:aws-java-sdk-sns:1.11.300'
+    implementation 'com.amazonaws:aws-java-sdk-sqs:1.11.300'
+    implementation 'com.amazonaws:aws-java-sdk-dynamodb:1.11.300'
+    
+    // Test dependencies
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'junit:junit:4.12'
+    testImplementation 'org.mockito:mockito-core:2.15.0'
+}
+
+// FIXME: Add coverage reporting with JaCoCo once testing framework is established
+// TODO: Consider adding SpotBugs/FindBugs for static code analysis
+
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+    options.compilerArgs << '-Xlint:unchecked' << '-Xlint:deprecation'
+}
+
+test {
+    useJUnit()
+    testLogging {
+        events "passed", "skipped", "failed"
+    }
+}

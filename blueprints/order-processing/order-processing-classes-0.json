@@ -1,0 +1,479 @@
+[
+    {
+        "name": "OrderStatus",
+        "package": "com.gradlemedium204.orderprocessing.enums",
+        "type": "enum",
+        "description": "Enumeration defining various order statuses throughout the order lifecycle",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "PENDING",
+                "type": "OrderStatus",
+                "description": "Order is pending processing"
+            },
+            {
+                "name": "CONFIRMED",
+                "type": "OrderStatus",
+                "description": "Order has been confirmed"
+            },
+            {
+                "name": "PROCESSING",
+                "type": "OrderStatus",
+                "description": "Order is being processed"
+            },
+            {
+                "name": "SHIPPED",
+                "type": "OrderStatus",
+                "description": "Order has been shipped"
+            },
+            {
+                "name": "DELIVERED",
+                "type": "OrderStatus",
+                "description": "Order has been delivered"
+            },
+            {
+                "name": "CANCELLED",
+                "type": "OrderStatus",
+                "description": "Order has been cancelled"
+            }
+        ],
+        "methods": [
+            {
+                "name": "values",
+                "returnType": "OrderStatus[]",
+                "parameters": [],
+                "description": "Returns an array of all enum values"
+            },
+            {
+                "name": "valueOf",
+                "returnType": "OrderStatus",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Returns the enum constant with the specified name"
+            }
+        ]
+    },
+    {
+        "name": "PaymentStatus",
+        "package": "com.gradlemedium204.orderprocessing.enums",
+        "type": "enum",
+        "description": "Enumeration defining payment status for order payments",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "PENDING",
+                "type": "PaymentStatus",
+                "description": "Payment is pending"
+            },
+            {
+                "name": "PROCESSING",
+                "type": "PaymentStatus",
+                "description": "Payment is being processed"
+            },
+            {
+                "name": "COMPLETED",
+                "type": "PaymentStatus",
+                "description": "Payment has been completed"
+            },
+            {
+                "name": "FAILED",
+                "type": "PaymentStatus",
+                "description": "Payment has failed"
+            },
+            {
+                "name": "REFUNDED",
+                "type": "PaymentStatus",
+                "description": "Payment has been refunded"
+            }
+        ],
+        "methods": [
+            {
+                "name": "values",
+                "returnType": "PaymentStatus[]",
+                "parameters": [],
+                "description": "Returns an array of all enum values"
+            },
+            {
+                "name": "valueOf",
+                "returnType": "PaymentStatus",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Returns the enum constant with the specified name"
+            }
+        ]
+    },
+    {
+        "name": "ShipmentStatus",
+        "package": "com.gradlemedium204.orderprocessing.enums",
+        "type": "enum",
+        "description": "Enumeration defining shipment status for order deliveries",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "PENDING",
+                "type": "ShipmentStatus",
+                "description": "Shipment is pending"
+            },
+            {
+                "name": "PICKED_UP",
+                "type": "ShipmentStatus",
+                "description": "Shipment has been picked up"
+            },
+            {
+                "name": "IN_TRANSIT",
+                "type": "ShipmentStatus",
+                "description": "Shipment is in transit"
+            },
+            {
+                "name": "OUT_FOR_DELIVERY",
+                "type": "ShipmentStatus",
+                "description": "Shipment is out for delivery"
+            },
+            {
+                "name": "DELIVERED",
+                "type": "ShipmentStatus",
+                "description": "Shipment has been delivered"
+            },
+            {
+                "name": "FAILED",
+                "type": "ShipmentStatus",
+                "description": "Shipment delivery failed"
+            }
+        ],
+        "methods": [
+            {
+                "name": "values",
+                "returnType": "ShipmentStatus[]",
+                "parameters": [],
+                "description": "Returns an array of all enum values"
+            },
+            {
+                "name": "valueOf",
+                "returnType": "ShipmentStatus",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Returns the enum constant with the specified name"
+            }
+        ]
+    },
+    {
+        "name": "OrderProcessingConstants",
+        "package": "com.gradlemedium204.orderprocessing.constants",
+        "type": "constants",
+        "description": "Constants class containing order processing related constant values and configurations",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "ORDER_CREATED_TOPIC",
+                "type": "String",
+                "description": "SNS topic for order creation notifications"
+            },
+            {
+                "name": "ORDER_UPDATED_TOPIC",
+                "type": "String",
+                "description": "SNS topic for order update notifications"
+            },
+            {
+                "name": "PAYMENT_PROCESSED_TOPIC",
+                "type": "String",
+                "description": "SNS topic for payment processing notifications"
+            },
+            {
+                "name": "SHIPMENT_CREATED_TOPIC",
+                "type": "String",
+                "description": "SNS topic for shipment creation notifications"
+            },
+            {
+                "name": "ORDER_PROCESSING_QUEUE",
+                "type": "String",
+                "description": "SQS queue for order processing messages"
+            },
+            {
+                "name": "PAYMENT_PROCESSING_QUEUE",
+                "type": "String",
+                "description": "SQS queue for payment processing messages"
+            },
+            {
+                "name": "MAX_CART_ITEMS",
+                "type": "int",
+                "description": "Maximum number of items allowed in cart"
+            },
+            {
+                "name": "ORDER_TIMEOUT_MINUTES",
+                "type": "int",
+                "description": "Order processing timeout in minutes"
+            }
+        ],
+        "methods": []
+    },
+    {
+        "name": "OrderProcessingException",
+        "package": "com.gradlemedium204.orderprocessing.exception",
+        "type": "exception",
+        "description": "Custom exception for order processing related errors",
+        "dependencies": ["com.gradlemedium204.common.exception.BaseException"],
+        "implements": [],
+        "extends": "com.gradlemedium204.common.exception.BaseException",
+        "fields": [
+            {
+                "name": "serialVersionUID",
+                "type": "long",
+                "description": "Serial version UID for serialization"
+            }
+        ],
+        "methods": [
+            {
+                "name": "OrderProcessingException",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Constructor with message"
+            },
+            {
+                "name": "OrderProcessingException",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    },
+                    {
+                        "name": "cause",
+                        "type": "Throwable"
+                    }
+                ],
+                "description": "Constructor with message and cause"
+            }
+        ]
+    },
+    {
+        "name": "PaymentException",
+        "package": "com.gradlemedium204.orderprocessing.exception",
+        "type": "exception",
+        "description": "Custom exception for payment processing related errors",
+        "dependencies": ["com.gradlemedium204.common.exception.BaseException"],
+        "implements": [],
+        "extends": "com.gradlemedium204.common.exception.BaseException",
+        "fields": [
+            {
+                "name": "serialVersionUID",
+                "type": "long",
+                "description": "Serial version UID for serialization"
+            }
+        ],
+        "methods": [
+            {
+                "name": "PaymentException",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Constructor with message"
+            },
+            {
+                "name": "PaymentException",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    },
+                    {
+                        "name": "cause",
+                        "type": "Throwable"
+                    }
+                ],
+                "description": "Constructor with message and cause"
+            }
+        ]
+    },
+    {
+        "name": "InventoryException",
+        "package": "com.gradlemedium204.orderprocessing.exception",
+        "type": "exception",
+        "description": "Custom exception for inventory related errors during order processing",
+        "dependencies": ["com.gradlemedium204.common.exception.BaseException"],
+        "implements": [],
+        "extends": "com.gradlemedium204.common.exception.BaseException",
+        "fields": [
+            {
+                "name": "serialVersionUID",
+                "type": "long",
+                "description": "Serial version UID for serialization"
+            }
+        ],
+        "methods": [
+            {
+                "name": "InventoryException",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Constructor with message"
+            },
+            {
+                "name": "InventoryException",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    },
+                    {
+                        "name": "cause",
+                        "type": "Throwable"
+                    }
+                ],
+                "description": "Constructor with message and cause"
+            }
+        ]
+    },
+    {
+        "name": "OrderUtils",
+        "package": "com.gradlemedium204.orderprocessing.util",
+        "type": "utility",
+        "description": "Utility class containing helper methods for order processing operations",
+        "dependencies": ["com.gradlemedium204.orderprocessing.entity.Order"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "calculateOrderTotal",
+                "returnType": "BigDecimal",
+                "parameters": [
+                    {
+                        "name": "order",
+                        "type": "Order"
+                    }
+                ],
+                "description": "Calculates the total amount for an order including taxes and shipping"
+            },
+            {
+                "name": "generateOrderNumber",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Generates a unique order number"
+            },
+            {
+                "name": "validateOrderData",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "order",
+                        "type": "Order"
+                    }
+                ],
+                "description": "Validates order data for completeness and correctness"
+            },
+            {
+                "name": "formatOrderDate",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "orderDate",
+                        "type": "LocalDateTime"
+                    }
+                ],
+                "description": "Formats order date for display purposes"
+            }
+        ]
+    },
+    {
+        "name": "ShippingUtils",
+        "package": "com.gradlemedium204.orderprocessing.util",
+        "type": "utility",
+        "description": "Utility class containing helper methods for shipping calculations and operations",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "calculateShippingCost",
+                "returnType": "BigDecimal",
+                "parameters": [
+                    {
+                        "name": "weight",
+                        "type": "double"
+                    },
+                    {
+                        "name": "distance",
+                        "type": "double"
+                    },
+                    {
+                        "name": "shippingMethod",
+                        "type": "String"
+                    }
+                ],
+                "description": "Calculates shipping cost based on weight, distance, and shipping method"
+            },
+            {
+                "name": "estimateDeliveryDate",
+                "returnType": "LocalDate",
+                "parameters": [
+                    {
+                        "name": "shippingMethod",
+                        "type": "String"
+                    },
+                    {
+                        "name": "sourceLocation",
+                        "type": "String"
+                    },
+                    {
+                        "name": "destinationLocation",
+                        "type": "String"
+                    }
+                ],
+                "description": "Estimates delivery date based on shipping method and locations"
+            },
+            {
+                "name": "generateTrackingNumber",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Generates a unique tracking number for shipment"
+            },
+            {
+                "name": "validateShippingAddress",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "address",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validates shipping address format and completeness"
+            }
+        ]
+    }
+]

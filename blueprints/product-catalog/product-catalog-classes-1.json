@@ -1,0 +1,711 @@
+[
+    {
+        "name": "ProductImageRepository",
+        "package": "com.gradlemedium204.productcatalog.repository",
+        "type": "repository",
+        "description": "JPA repository for product image data access operations",
+        "dependencies": ["org.springframework.data.jpa.repository.JpaRepository", "com.gradlemedium204.productcatalog.model.ProductImage"],
+        "implements": ["org.springframework.data.jpa.repository.JpaRepository<ProductImage, Long>"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByProduct",
+                "returnType": "List<ProductImage>",
+                "parameters": [
+                    {
+                        "name": "product",
+                        "type": "Product"
+                    }
+                ],
+                "description": "Find images by product"
+            },
+            {
+                "name": "findByProductAndIsPrimaryTrue",
+                "returnType": "Optional<ProductImage>",
+                "parameters": [
+                    {
+                        "name": "product",
+                        "type": "Product"
+                    }
+                ],
+                "description": "Find primary image for product"
+            },
+            {
+                "name": "findByImageType",
+                "returnType": "List<ProductImage>",
+                "parameters": [
+                    {
+                        "name": "imageType",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find images by type"
+            }
+        ]
+    },
+    {
+        "name": "ProductAttributeRepository",
+        "package": "com.gradlemedium204.productcatalog.repository",
+        "type": "repository",
+        "description": "JPA repository for product attribute data access operations",
+        "dependencies": ["org.springframework.data.jpa.repository.JpaRepository", "com.gradlemedium204.productcatalog.model.ProductAttribute"],
+        "implements": ["org.springframework.data.jpa.repository.JpaRepository<ProductAttribute, Long>"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByProduct",
+                "returnType": "List<ProductAttribute>",
+                "parameters": [
+                    {
+                        "name": "product",
+                        "type": "Product"
+                    }
+                ],
+                "description": "Find attributes by product"
+            },
+            {
+                "name": "findByAttributeName",
+                "returnType": "List<ProductAttribute>",
+                "parameters": [
+                    {
+                        "name": "attributeName",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find attributes by name"
+            },
+            {
+                "name": "findByIsSearchableTrue",
+                "returnType": "List<ProductAttribute>",
+                "parameters": [],
+                "description": "Find searchable attributes"
+            },
+            {
+                "name": "findByIsFilterableTrue",
+                "returnType": "List<ProductAttribute>",
+                "parameters": [],
+                "description": "Find filterable attributes"
+            }
+        ]
+    },
+    {
+        "name": "ProductCacheRepository",
+        "package": "com.gradlemedium204.productcatalog.repository",
+        "type": "repository",
+        "description": "DynamoDB repository for caching frequently accessed product data",
+        "dependencies": ["com.gradlemedium204.awsintegration.service.DynamoDBService", "com.gradlemedium204.productcatalog.dto.ProductCacheDto"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "dynamoDBService",
+                "type": "DynamoDBService",
+                "description": "DynamoDB service for operations"
+            },
+            {
+                "name": "tableName",
+                "type": "String",
+                "description": "DynamoDB table name for product cache"
+            }
+        ],
+        "methods": [
+            {
+                "name": "save",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "productCache",
+                        "type": "ProductCacheDto"
+                    }
+                ],
+                "description": "Save product to cache"
+            },
+            {
+                "name": "findById",
+                "returnType": "Optional<ProductCacheDto>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Find cached product by ID"
+            },
+            {
+                "name": "deleteById",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Delete product from cache"
+            },
+            {
+                "name": "findPopularProducts",
+                "returnType": "List<ProductCacheDto>",
+                "parameters": [
+                    {
+                        "name": "limit",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Find popular products from cache"
+            }
+        ]
+    },
+    {
+        "name": "ProductService",
+        "package": "com.gradlemedium204.productcatalog.service",
+        "type": "service",
+        "description": "Service class for product business logic and operations",
+        "dependencies": ["com.gradlemedium204.productcatalog.repository.ProductRepository", "com.gradlemedium204.productcatalog.repository.ProductCacheRepository", "com.gradlemedium204.productcatalog.dto.ProductDto"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "productRepository",
+                "type": "ProductRepository",
+                "description": "Product repository for database operations"
+            },
+            {
+                "name": "productCacheRepository",
+                "type": "ProductCacheRepository",
+                "description": "Product cache repository for DynamoDB operations"
+            },
+            {
+                "name": "productMapper",
+                "type": "ProductMapper",
+                "description": "Mapper for product entity to DTO conversion"
+            }
+        ],
+        "methods": [
+            {
+                "name": "createProduct",
+                "returnType": "ProductDto",
+                "parameters": [
+                    {
+                        "name": "productDto",
+                        "type": "ProductDto"
+                    }
+                ],
+                "description": "Create new product"
+            },
+            {
+                "name": "updateProduct",
+                "returnType": "ProductDto",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "productDto",
+                        "type": "ProductDto"
+                    }
+                ],
+                "description": "Update existing product"
+            },
+            {
+                "name": "getProductById",
+                "returnType": "ProductDto",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get product by ID with caching"
+            },
+            {
+                "name": "deleteProduct",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Delete product and clear cache"
+            },
+            {
+                "name": "getAllProducts",
+                "returnType": "List<ProductDto>",
+                "parameters": [],
+                "description": "Get all products"
+            },
+            {
+                "name": "getProductsBySku",
+                "returnType": "ProductDto",
+                "parameters": [
+                    {
+                        "name": "sku",
+                        "type": "String"
+                    }
+                ],
+                "description": "Get product by SKU"
+            }
+        ]
+    },
+    {
+        "name": "CategoryService",
+        "package": "com.gradlemedium204.productcatalog.service",
+        "type": "service",
+        "description": "Service class for category management and hierarchical operations",
+        "dependencies": ["com.gradlemedium204.productcatalog.repository.CategoryRepository", "com.gradlemedium204.productcatalog.dto.CategoryDto"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "categoryRepository",
+                "type": "CategoryRepository",
+                "description": "Category repository for database operations"
+            },
+            {
+                "name": "categoryMapper",
+                "type": "CategoryMapper",
+                "description": "Mapper for category entity to DTO conversion"
+            }
+        ],
+        "methods": [
+            {
+                "name": "createCategory",
+                "returnType": "CategoryDto",
+                "parameters": [
+                    {
+                        "name": "categoryDto",
+                        "type": "CategoryDto"
+                    }
+                ],
+                "description": "Create new category"
+            },
+            {
+                "name": "updateCategory",
+                "returnType": "CategoryDto",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "categoryDto",
+                        "type": "CategoryDto"
+                    }
+                ],
+                "description": "Update existing category"
+            },
+            {
+                "name": "getCategoryById",
+                "returnType": "CategoryDto",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get category by ID"
+            },
+            {
+                "name": "getRootCategories",
+                "returnType": "List<CategoryDto>",
+                "parameters": [],
+                "description": "Get root categories"
+            },
+            {
+                "name": "getSubCategories",
+                "returnType": "List<CategoryDto>",
+                "parameters": [
+                    {
+                        "name": "parentId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get subcategories for parent"
+            },
+            {
+                "name": "getCategoryHierarchy",
+                "returnType": "List<CategoryDto>",
+                "parameters": [
+                    {
+                        "name": "categoryId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get full category hierarchy"
+            }
+        ]
+    },
+    {
+        "name": "InventoryService",
+        "package": "com.gradlemedium204.productcatalog.service",
+        "type": "service",
+        "description": "Service class for inventory management and stock tracking",
+        "dependencies": ["com.gradlemedium204.productcatalog.repository.InventoryRepository", "com.gradlemedium204.productcatalog.dto.InventoryDto", "com.gradlemedium204.awsintegration.service.SnsService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "inventoryRepository",
+                "type": "InventoryRepository",
+                "description": "Inventory repository for database operations"
+            },
+            {
+                "name": "inventoryMapper",
+                "type": "InventoryMapper",
+                "description": "Mapper for inventory entity to DTO conversion"
+            },
+            {
+                "name": "snsService",
+                "type": "SnsService",
+                "description": "SNS service for inventory notifications"
+            }
+        ],
+        "methods": [
+            {
+                "name": "updateInventory",
+                "returnType": "InventoryDto",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "inventoryDto",
+                        "type": "InventoryDto"
+                    }
+                ],
+                "description": "Update inventory levels"
+            },
+            {
+                "name": "getInventoryByProduct",
+                "returnType": "InventoryDto",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get inventory by product ID"
+            },
+            {
+                "name": "reserveStock",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "quantity",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Reserve stock for order"
+            },
+            {
+                "name": "releaseStock",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "quantity",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Release reserved stock"
+            },
+            {
+                "name": "getLowStockItems",
+                "returnType": "List<InventoryDto>",
+                "parameters": [],
+                "description": "Get items with low stock"
+            },
+            {
+                "name": "sendLowStockAlert",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "inventoryDto",
+                        "type": "InventoryDto"
+                    }
+                ],
+                "description": "Send low stock alert via SNS"
+            }
+        ]
+    },
+    {
+        "name": "PriceService",
+        "package": "com.gradlemedium204.productcatalog.service",
+        "type": "service",
+        "description": "Service class for price calculation and management",
+        "dependencies": ["com.gradlemedium204.productcatalog.repository.PriceRepository", "com.gradlemedium204.productcatalog.dto.PriceDto"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "priceRepository",
+                "type": "PriceRepository",
+                "description": "Price repository for database operations"
+            },
+            {
+                "name": "priceMapper",
+                "type": "PriceMapper",
+                "description": "Mapper for price entity to DTO conversion"
+            }
+        ],
+        "methods": [
+            {
+                "name": "createPrice",
+                "returnType": "PriceDto",
+                "parameters": [
+                    {
+                        "name": "priceDto",
+                        "type": "PriceDto"
+                    }
+                ],
+                "description": "Create new price"
+            },
+            {
+                "name": "updatePrice",
+                "returnType": "PriceDto",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "priceDto",
+                        "type": "PriceDto"
+                    }
+                ],
+                "description": "Update existing price"
+            },
+            {
+                "name": "getCurrentPrice",
+                "returnType": "PriceDto",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get current price for product"
+            },
+            {
+                "name": "getPriceHistory",
+                "returnType": "List<PriceDto>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get price history for product"
+            },
+            {
+                "name": "calculateFinalPrice",
+                "returnType": "BigDecimal",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "quantity",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Calculate final price with discounts"
+            }
+        ]
+    },
+    {
+        "name": "ProductSearchService",
+        "package": "com.gradlemedium204.productcatalog.service",
+        "type": "service",
+        "description": "Service class for product search and filtering operations",
+        "dependencies": ["com.gradlemedium204.productcatalog.repository.ProductRepository", "com.gradlemedium204.productcatalog.dto.ProductSearchDto"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "productRepository",
+                "type": "ProductRepository",
+                "description": "Product repository for search operations"
+            },
+            {
+                "name": "productMapper",
+                "type": "ProductMapper",
+                "description": "Mapper for product entity to DTO conversion"
+            }
+        ],
+        "methods": [
+            {
+                "name": "searchProducts",
+                "returnType": "List<ProductDto>",
+                "parameters": [
+                    {
+                        "name": "searchDto",
+                        "type": "ProductSearchDto"
+                    }
+                ],
+                "description": "Search products with filters"
+            },
+            {
+                "name": "searchByKeyword",
+                "returnType": "List<ProductDto>",
+                "parameters": [
+                    {
+                        "name": "keyword",
+                        "type": "String"
+                    }
+                ],
+                "description": "Search products by keyword"
+            },
+            {
+                "name": "searchByCategory",
+                "returnType": "List<ProductDto>",
+                "parameters": [
+                    {
+                        "name": "categoryId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Search products by category"
+            },
+            {
+                "name": "searchByPriceRange",
+                "returnType": "List<ProductDto>",
+                "parameters": [
+                    {
+                        "name": "minPrice",
+                        "type": "BigDecimal"
+                    },
+                    {
+                        "name": "maxPrice",
+                        "type": "BigDecimal"
+                    }
+                ],
+                "description": "Search products by price range"
+            },
+            {
+                "name": "getPopularProducts",
+                "returnType": "List<ProductDto>",
+                "parameters": [
+                    {
+                        "name": "limit",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Get popular products"
+            }
+        ]
+    },
+    {
+        "name": "ProductImageService",
+        "package": "com.gradlemedium204.productcatalog.service",
+        "type": "service",
+        "description": "Service class for product image management and processing",
+        "dependencies": ["com.gradlemedium204.productcatalog.repository.ProductImageRepository", "com.gradlemedium204.productcatalog.dto.ProductImageDto"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "productImageRepository",
+                "type": "ProductImageRepository",
+                "description": "Product image repository for database operations"
+            },
+            {
+                "name": "productImageMapper",
+                "type": "ProductImageMapper",
+                "description": "Mapper for product image entity to DTO conversion"
+            }
+        ],
+        "methods": [
+            {
+                "name": "addProductImage",
+                "returnType": "ProductImageDto",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "imageDto",
+                        "type": "ProductImageDto"
+                    }
+                ],
+                "description": "Add image to product"
+            },
+            {
+                "name": "updateProductImage",
+                "returnType": "ProductImageDto",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "imageDto",
+                        "type": "ProductImageDto"
+                    }
+                ],
+                "description": "Update product image"
+            },
+            {
+                "name": "getProductImages",
+                "returnType": "List<ProductImageDto>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get all images for product"
+            },
+            {
+                "name": "getPrimaryImage",
+                "returnType": "ProductImageDto",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get primary image for product"
+            },
+            {
+                "name": "deleteProductImage",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Delete product image"
+            },
+            {
+                "name": "setPrimaryImage",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "imageId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Set primary image for product"
+            }
+        ]
+    }
+]

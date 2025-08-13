@@ -1,0 +1,699 @@
+[
+    {
+        "name": "Order",
+        "package": "com.gradlemedium204.orderprocessing.entity",
+        "type": "model",
+        "description": "Main order entity representing customer orders with order details, status, and metadata",
+        "dependencies": ["com.gradlemedium204.common.entity.BaseEntity", "com.gradlemedium204.userManagement.entity.User", "com.gradlemedium204.orderprocessing.entity.OrderItem"],
+        "implements": [],
+        "extends": "com.gradlemedium204.common.entity.BaseEntity",
+        "fields": [
+            {
+                "name": "orderNumber",
+                "type": "String",
+                "description": "Unique order number identifier"
+            },
+            {
+                "name": "user",
+                "type": "User",
+                "description": "Customer who placed the order"
+            },
+            {
+                "name": "orderItems",
+                "type": "List<OrderItem>",
+                "description": "List of items in the order"
+            },
+            {
+                "name": "status",
+                "type": "OrderStatus",
+                "description": "Current status of the order"
+            },
+            {
+                "name": "totalAmount",
+                "type": "BigDecimal",
+                "description": "Total amount of the order"
+            },
+            {
+                "name": "shippingAddress",
+                "type": "String",
+                "description": "Shipping address for the order"
+            },
+            {
+                "name": "billingAddress",
+                "type": "String",
+                "description": "Billing address for the order"
+            },
+            {
+                "name": "orderDate",
+                "type": "LocalDateTime",
+                "description": "Date and time when order was placed"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getOrderNumber",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Gets the order number"
+            },
+            {
+                "name": "setOrderNumber",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "orderNumber",
+                        "type": "String"
+                    }
+                ],
+                "description": "Sets the order number"
+            },
+            {
+                "name": "addOrderItem",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "orderItem",
+                        "type": "OrderItem"
+                    }
+                ],
+                "description": "Adds an item to the order"
+            },
+            {
+                "name": "calculateTotal",
+                "returnType": "BigDecimal",
+                "parameters": [],
+                "description": "Calculates total order amount"
+            }
+        ]
+    },
+    {
+        "name": "OrderItem",
+        "package": "com.gradlemedium204.orderprocessing.entity",
+        "type": "model",
+        "description": "Order item entity representing individual products within an order",
+        "dependencies": ["com.gradlemedium204.common.entity.BaseEntity", "com.gradlemedium204.productcatalog.entity.Product"],
+        "implements": [],
+        "extends": "com.gradlemedium204.common.entity.BaseEntity",
+        "fields": [
+            {
+                "name": "product",
+                "type": "Product",
+                "description": "Product associated with this order item"
+            },
+            {
+                "name": "quantity",
+                "type": "int",
+                "description": "Quantity of the product ordered"
+            },
+            {
+                "name": "unitPrice",
+                "type": "BigDecimal",
+                "description": "Unit price of the product at time of order"
+            },
+            {
+                "name": "totalPrice",
+                "type": "BigDecimal",
+                "description": "Total price for this line item"
+            },
+            {
+                "name": "order",
+                "type": "Order",
+                "description": "Order this item belongs to"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getProduct",
+                "returnType": "Product",
+                "parameters": [],
+                "description": "Gets the product"
+            },
+            {
+                "name": "setProduct",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "product",
+                        "type": "Product"
+                    }
+                ],
+                "description": "Sets the product"
+            },
+            {
+                "name": "calculateTotalPrice",
+                "returnType": "BigDecimal",
+                "parameters": [],
+                "description": "Calculates total price for this line item"
+            }
+        ]
+    },
+    {
+        "name": "Cart",
+        "package": "com.gradlemedium204.orderprocessing.entity",
+        "type": "model",
+        "description": "Shopping cart entity for managing customer cart items before order creation",
+        "dependencies": ["com.gradlemedium204.common.entity.BaseEntity", "com.gradlemedium204.userManagement.entity.User", "com.gradlemedium204.orderprocessing.entity.CartItem"],
+        "implements": [],
+        "extends": "com.gradlemedium204.common.entity.BaseEntity",
+        "fields": [
+            {
+                "name": "user",
+                "type": "User",
+                "description": "User who owns this cart"
+            },
+            {
+                "name": "cartItems",
+                "type": "List<CartItem>",
+                "description": "List of items in the cart"
+            },
+            {
+                "name": "totalAmount",
+                "type": "BigDecimal",
+                "description": "Total amount of items in cart"
+            },
+            {
+                "name": "sessionId",
+                "type": "String",
+                "description": "Session identifier for anonymous carts"
+            },
+            {
+                "name": "lastModified",
+                "type": "LocalDateTime",
+                "description": "Last modification timestamp"
+            }
+        ],
+        "methods": [
+            {
+                "name": "addCartItem",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "cartItem",
+                        "type": "CartItem"
+                    }
+                ],
+                "description": "Adds an item to the cart"
+            },
+            {
+                "name": "removeCartItem",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "cartItem",
+                        "type": "CartItem"
+                    }
+                ],
+                "description": "Removes an item from the cart"
+            },
+            {
+                "name": "calculateTotal",
+                "returnType": "BigDecimal",
+                "parameters": [],
+                "description": "Calculates total cart amount"
+            },
+            {
+                "name": "clearCart",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Clears all items from the cart"
+            }
+        ]
+    },
+    {
+        "name": "CartItem",
+        "package": "com.gradlemedium204.orderprocessing.entity",
+        "type": "model",
+        "description": "Cart item entity representing individual products in a shopping cart",
+        "dependencies": ["com.gradlemedium204.common.entity.BaseEntity", "com.gradlemedium204.productcatalog.entity.Product"],
+        "implements": [],
+        "extends": "com.gradlemedium204.common.entity.BaseEntity",
+        "fields": [
+            {
+                "name": "product",
+                "type": "Product",
+                "description": "Product in the cart"
+            },
+            {
+                "name": "quantity",
+                "type": "int",
+                "description": "Quantity of the product in cart"
+            },
+            {
+                "name": "unitPrice",
+                "type": "BigDecimal",
+                "description": "Unit price of the product"
+            },
+            {
+                "name": "cart",
+                "type": "Cart",
+                "description": "Cart this item belongs to"
+            },
+            {
+                "name": "addedDate",
+                "type": "LocalDateTime",
+                "description": "Date when item was added to cart"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getProduct",
+                "returnType": "Product",
+                "parameters": [],
+                "description": "Gets the product"
+            },
+            {
+                "name": "setQuantity",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "quantity",
+                        "type": "int"
+                    }
+                ],
+                "description": "Sets the quantity"
+            },
+            {
+                "name": "getTotalPrice",
+                "returnType": "BigDecimal",
+                "parameters": [],
+                "description": "Gets total price for this cart item"
+            }
+        ]
+    },
+    {
+        "name": "Payment",
+        "package": "com.gradlemedium204.orderprocessing.entity",
+        "type": "model",
+        "description": "Payment entity storing payment information and transaction details for orders",
+        "dependencies": ["com.gradlemedium204.common.entity.BaseEntity"],
+        "implements": [],
+        "extends": "com.gradlemedium204.common.entity.BaseEntity",
+        "fields": [
+            {
+                "name": "paymentReference",
+                "type": "String",
+                "description": "Unique payment reference number"
+            },
+            {
+                "name": "orderId",
+                "type": "Long",
+                "description": "Order ID this payment is for"
+            },
+            {
+                "name": "amount",
+                "type": "BigDecimal",
+                "description": "Payment amount"
+            },
+            {
+                "name": "paymentMethod",
+                "type": "String",
+                "description": "Payment method used"
+            },
+            {
+                "name": "status",
+                "type": "PaymentStatus",
+                "description": "Current payment status"
+            },
+            {
+                "name": "transactionId",
+                "type": "String",
+                "description": "External transaction identifier"
+            },
+            {
+                "name": "paymentDate",
+                "type": "LocalDateTime",
+                "description": "Date when payment was made"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getPaymentReference",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Gets the payment reference"
+            },
+            {
+                "name": "setStatus",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "status",
+                        "type": "PaymentStatus"
+                    }
+                ],
+                "description": "Sets the payment status"
+            },
+            {
+                "name": "isCompleted",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Checks if payment is completed"
+            }
+        ]
+    },
+    {
+        "name": "Shipment",
+        "package": "com.gradlemedium204.orderprocessing.entity",
+        "type": "model",
+        "description": "Shipment entity tracking shipping details and delivery information for orders",
+        "dependencies": ["com.gradlemedium204.common.entity.BaseEntity"],
+        "implements": [],
+        "extends": "com.gradlemedium204.common.entity.BaseEntity",
+        "fields": [
+            {
+                "name": "trackingNumber",
+                "type": "String",
+                "description": "Unique tracking number for the shipment"
+            },
+            {
+                "name": "orderId",
+                "type": "Long",
+                "description": "Order ID this shipment is for"
+            },
+            {
+                "name": "carrier",
+                "type": "String",
+                "description": "Shipping carrier name"
+            },
+            {
+                "name": "shippingMethod",
+                "type": "String",
+                "description": "Shipping method selected"
+            },
+            {
+                "name": "status",
+                "type": "ShipmentStatus",
+                "description": "Current shipment status"
+            },
+            {
+                "name": "shippingCost",
+                "type": "BigDecimal",
+                "description": "Cost of shipping"
+            },
+            {
+                "name": "estimatedDeliveryDate",
+                "type": "LocalDate",
+                "description": "Estimated delivery date"
+            },
+            {
+                "name": "actualDeliveryDate",
+                "type": "LocalDate",
+                "description": "Actual delivery date"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getTrackingNumber",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Gets the tracking number"
+            },
+            {
+                "name": "updateStatus",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "status",
+                        "type": "ShipmentStatus"
+                    }
+                ],
+                "description": "Updates the shipment status"
+            },
+            {
+                "name": "isDelivered",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Checks if shipment is delivered"
+            }
+        ]
+    },
+    {
+        "name": "OrderItemDto",
+        "package": "com.gradlemedium204.orderprocessing.dto",
+        "type": "model",
+        "description": "Data transfer object for order item information",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "productId",
+                "type": "Long",
+                "description": "Product identifier"
+            },
+            {
+                "name": "productName",
+                "type": "String",
+                "description": "Product name"
+            },
+            {
+                "name": "quantity",
+                "type": "int",
+                "description": "Quantity ordered"
+            },
+            {
+                "name": "unitPrice",
+                "type": "BigDecimal",
+                "description": "Unit price"
+            },
+            {
+                "name": "totalPrice",
+                "type": "BigDecimal",
+                "description": "Total price for this line item"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getProductId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Gets the product ID"
+            },
+            {
+                "name": "setProductId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Sets the product ID"
+            },
+            {
+                "name": "calculateTotalPrice",
+                "returnType": "BigDecimal",
+                "parameters": [],
+                "description": "Calculates total price"
+            }
+        ]
+    },
+    {
+        "name": "OrderDto",
+        "package": "com.gradlemedium204.orderprocessing.dto",
+        "type": "model",
+        "description": "Data transfer object for order information exchange between layers",
+        "dependencies": ["com.gradlemedium204.orderprocessing.dto.OrderItemDto"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "orderId",
+                "type": "Long",
+                "description": "Order identifier"
+            },
+            {
+                "name": "orderNumber",
+                "type": "String",
+                "description": "Order number"
+            },
+            {
+                "name": "userId",
+                "type": "Long",
+                "description": "Customer user ID"
+            },
+            {
+                "name": "orderItems",
+                "type": "List<OrderItemDto>",
+                "description": "List of order items"
+            },
+            {
+                "name": "status",
+                "type": "String",
+                "description": "Order status"
+            },
+            {
+                "name": "totalAmount",
+                "type": "BigDecimal",
+                "description": "Total order amount"
+            },
+            {
+                "name": "shippingAddress",
+                "type": "String",
+                "description": "Shipping address"
+            },
+            {
+                "name": "orderDate",
+                "type": "LocalDateTime",
+                "description": "Order date"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getOrderId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Gets the order ID"
+            },
+            {
+                "name": "setOrderId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Sets the order ID"
+            },
+            {
+                "name": "addOrderItem",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "orderItem",
+                        "type": "OrderItemDto"
+                    }
+                ],
+                "description": "Adds an order item"
+            }
+        ]
+    },
+    {
+        "name": "CartItemDto",
+        "package": "com.gradlemedium204.orderprocessing.dto",
+        "type": "model",
+        "description": "Data transfer object for cart item information",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "productId",
+                "type": "Long",
+                "description": "Product identifier"
+            },
+            {
+                "name": "productName",
+                "type": "String",
+                "description": "Product name"
+            },
+            {
+                "name": "quantity",
+                "type": "int",
+                "description": "Quantity in cart"
+            },
+            {
+                "name": "unitPrice",
+                "type": "BigDecimal",
+                "description": "Unit price"
+            },
+            {
+                "name": "addedDate",
+                "type": "LocalDateTime",
+                "description": "Date added to cart"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getProductId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Gets the product ID"
+            },
+            {
+                "name": "setQuantity",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "quantity",
+                        "type": "int"
+                    }
+                ],
+                "description": "Sets the quantity"
+            },
+            {
+                "name": "getTotalPrice",
+                "returnType": "BigDecimal",
+                "parameters": [],
+                "description": "Gets total price for this item"
+            }
+        ]
+    },
+    {
+        "name": "CartDto",
+        "package": "com.gradlemedium204.orderprocessing.dto",
+        "type": "model",
+        "description": "Data transfer object for cart information exchange",
+        "dependencies": ["com.gradlemedium204.orderprocessing.dto.CartItemDto"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "cartId",
+                "type": "Long",
+                "description": "Cart identifier"
+            },
+            {
+                "name": "userId",
+                "type": "Long",
+                "description": "User ID who owns the cart"
+            },
+            {
+                "name": "cartItems",
+                "type": "List<CartItemDto>",
+                "description": "List of cart items"
+            },
+            {
+                "name": "totalAmount",
+                "type": "BigDecimal",
+                "description": "Total cart amount"
+            },
+            {
+                "name": "sessionId",
+                "type": "String",
+                "description": "Session identifier"
+            },
+            {
+                "name": "lastModified",
+                "type": "LocalDateTime",
+                "description": "Last modification date"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getCartId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Gets the cart ID"
+            },
+            {
+                "name": "addCartItem",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "cartItem",
+                        "type": "CartItemDto"
+                    }
+                ],
+                "description": "Adds a cart item"
+            },
+            {
+                "name": "calculateTotal",
+                "returnType": "BigDecimal",
+                "parameters": [],
+                "description": "Calculates total cart amount"
+            }
+        ]
+    }
+]

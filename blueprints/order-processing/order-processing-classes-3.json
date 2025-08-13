@@ -1,0 +1,857 @@
+[
+    {
+        "name": "InventoryService",
+        "package": "com.gradlemedium204.orderprocessing.service",
+        "type": "service",
+        "description": "Service class handling inventory reservation, validation, and stock management for order processing",
+        "dependencies": ["com.gradlemedium204.productcatalog.service.ProductService", "com.gradlemedium204.awsintegration.service.DynamoDbService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "productService",
+                "type": "ProductService",
+                "description": "Product service dependency"
+            },
+            {
+                "name": "dynamoDbService",
+                "type": "DynamoDbService",
+                "description": "DynamoDB service for inventory tracking"
+            }
+        ],
+        "methods": [
+            {
+                "name": "checkInventoryAvailability",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "requestedQuantity",
+                        "type": "int"
+                    }
+                ],
+                "description": "Checks if requested quantity is available in inventory"
+            },
+            {
+                "name": "reserveInventory",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "quantity",
+                        "type": "int"
+                    }
+                ],
+                "description": "Reserves inventory for order processing"
+            },
+            {
+                "name": "releaseInventory",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "quantity",
+                        "type": "int"
+                    }
+                ],
+                "description": "Releases reserved inventory"
+            },
+            {
+                "name": "updateInventoryLevel",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "quantity",
+                        "type": "int"
+                    }
+                ],
+                "description": "Updates inventory level after order fulfillment"
+            }
+        ]
+    },
+    {
+        "name": "InventoryReservationService",
+        "package": "com.gradlemedium204.orderprocessing.service",
+        "type": "service",
+        "description": "Service class specifically handling inventory reservation and release operations for orders",
+        "dependencies": ["com.gradlemedium204.productcatalog.service.ProductService", "com.gradlemedium204.awsintegration.service.DynamoDbService", "com.gradlemedium204.awsintegration.service.SnsService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "productService",
+                "type": "ProductService",
+                "description": "Product service dependency"
+            },
+            {
+                "name": "dynamoDbService",
+                "type": "DynamoDbService",
+                "description": "DynamoDB service for reservation tracking"
+            },
+            {
+                "name": "snsService",
+                "type": "SnsService",
+                "description": "SNS service for inventory notifications"
+            }
+        ],
+        "methods": [
+            {
+                "name": "createReservation",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "quantity",
+                        "type": "int"
+                    }
+                ],
+                "description": "Creates an inventory reservation for an order"
+            },
+            {
+                "name": "confirmReservation",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "reservationId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Confirms an inventory reservation"
+            },
+            {
+                "name": "cancelReservation",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "reservationId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Cancels an inventory reservation"
+            },
+            {
+                "name": "getReservationStatus",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "reservationId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Gets the status of an inventory reservation"
+            }
+        ]
+    },
+    {
+        "name": "OrderValidationService",
+        "package": "com.gradlemedium204.orderprocessing.service",
+        "type": "service",
+        "description": "Service class for validating order data, business rules, and constraints",
+        "dependencies": ["com.gradlemedium204.orderprocessing.entity.Order", "com.gradlemedium204.orderprocessing.service.InventoryService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "inventoryService",
+                "type": "InventoryService",
+                "description": "Inventory service for stock validation"
+            }
+        ],
+        "methods": [
+            {
+                "name": "validateOrder",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "order",
+                        "type": "Order"
+                    }
+                ],
+                "description": "Validates complete order data and business rules"
+            },
+            {
+                "name": "validateOrderItems",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "orderItems",
+                        "type": "List<OrderItem>"
+                    }
+                ],
+                "description": "Validates order items for availability and pricing"
+            },
+            {
+                "name": "validateShippingAddress",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "address",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validates shipping address format and deliverability"
+            },
+            {
+                "name": "validateOrderAmount",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "amount",
+                        "type": "BigDecimal"
+                    }
+                ],
+                "description": "Validates order amount is within acceptable limits"
+            }
+        ]
+    },
+    {
+        "name": "PaymentService",
+        "package": "com.gradlemedium204.orderprocessing.service",
+        "type": "service",
+        "description": "Service class handling payment processing, validation, and payment status management",
+        "dependencies": ["com.gradlemedium204.orderprocessing.repository.PaymentRepository", "com.gradlemedium204.awsintegration.service.SnsService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "paymentRepository",
+                "type": "PaymentRepository",
+                "description": "Payment repository for data access"
+            },
+            {
+                "name": "snsService",
+                "type": "SnsService",
+                "description": "SNS service for payment notifications"
+            }
+        ],
+        "methods": [
+            {
+                "name": "processPayment",
+                "returnType": "PaymentDto",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "amount",
+                        "type": "BigDecimal"
+                    },
+                    {
+                        "name": "paymentMethod",
+                        "type": "String"
+                    }
+                ],
+                "description": "Processes payment for an order"
+            },
+            {
+                "name": "getPaymentStatus",
+                "returnType": "PaymentStatus",
+                "parameters": [
+                    {
+                        "name": "paymentReference",
+                        "type": "String"
+                    }
+                ],
+                "description": "Gets current payment status"
+            },
+            {
+                "name": "refundPayment",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "paymentReference",
+                        "type": "String"
+                    },
+                    {
+                        "name": "amount",
+                        "type": "BigDecimal"
+                    }
+                ],
+                "description": "Processes payment refund"
+            },
+            {
+                "name": "validatePayment",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "paymentDto",
+                        "type": "PaymentDto"
+                    }
+                ],
+                "description": "Validates payment data and constraints"
+            }
+        ]
+    },
+    {
+        "name": "ShipmentService",
+        "package": "com.gradlemedium204.orderprocessing.service",
+        "type": "service",
+        "description": "Service class managing shipment creation, tracking, and delivery status updates",
+        "dependencies": ["com.gradlemedium204.orderprocessing.repository.ShipmentRepository", "com.gradlemedium204.orderprocessing.service.ShippingCalculatorService", "com.gradlemedium204.awsintegration.service.SnsService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "shipmentRepository",
+                "type": "ShipmentRepository",
+                "description": "Shipment repository for data access"
+            },
+            {
+                "name": "shippingCalculatorService",
+                "type": "ShippingCalculatorService",
+                "description": "Shipping calculator service"
+            },
+            {
+                "name": "snsService",
+                "type": "SnsService",
+                "description": "SNS service for shipment notifications"
+            }
+        ],
+        "methods": [
+            {
+                "name": "createShipment",
+                "returnType": "ShipmentDto",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "shippingMethod",
+                        "type": "String"
+                    }
+                ],
+                "description": "Creates a new shipment for an order"
+            },
+            {
+                "name": "updateShipmentStatus",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "trackingNumber",
+                        "type": "String"
+                    },
+                    {
+                        "name": "status",
+                        "type": "ShipmentStatus"
+                    }
+                ],
+                "description": "Updates shipment status"
+            },
+            {
+                "name": "trackShipment",
+                "returnType": "ShipmentDto",
+                "parameters": [
+                    {
+                        "name": "trackingNumber",
+                        "type": "String"
+                    }
+                ],
+                "description": "Tracks shipment by tracking number"
+            },
+            {
+                "name": "calculateShippingCost",
+                "returnType": "BigDecimal",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "shippingMethod",
+                        "type": "String"
+                    }
+                ],
+                "description": "Calculates shipping cost for an order"
+            }
+        ]
+    },
+    {
+        "name": "CartService",
+        "package": "com.gradlemedium204.orderprocessing.service",
+        "type": "service",
+        "description": "Service class managing shopping cart operations, item additions, removals, and cart-to-order conversion",
+        "dependencies": ["com.gradlemedium204.orderprocessing.repository.CartRepository", "com.gradlemedium204.productcatalog.service.ProductService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "cartRepository",
+                "type": "CartRepository",
+                "description": "Cart repository for data access"
+            },
+            {
+                "name": "productService",
+                "type": "ProductService",
+                "description": "Product service for product validation"
+            }
+        ],
+        "methods": [
+            {
+                "name": "createCart",
+                "returnType": "CartDto",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Creates a new cart for a user"
+            },
+            {
+                "name": "addItemToCart",
+                "returnType": "CartDto",
+                "parameters": [
+                    {
+                        "name": "cartId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "quantity",
+                        "type": "int"
+                    }
+                ],
+                "description": "Adds an item to the cart"
+            },
+            {
+                "name": "removeItemFromCart",
+                "returnType": "CartDto",
+                "parameters": [
+                    {
+                        "name": "cartId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Removes an item from the cart"
+            },
+            {
+                "name": "updateCartItemQuantity",
+                "returnType": "CartDto",
+                "parameters": [
+                    {
+                        "name": "cartId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "quantity",
+                        "type": "int"
+                    }
+                ],
+                "description": "Updates quantity of an item in the cart"
+            },
+            {
+                "name": "getCartByUserId",
+                "returnType": "CartDto",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Gets cart for a specific user"
+            },
+            {
+                "name": "clearCart",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "cartId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Clears all items from the cart"
+            }
+        ]
+    },
+    {
+        "name": "OrderTrackingService",
+        "package": "com.gradlemedium204.orderprocessing.service",
+        "type": "service",
+        "description": "Service class providing order tracking capabilities and status update notifications",
+        "dependencies": ["com.gradlemedium204.orderprocessing.repository.OrderRepository", "com.gradlemedium204.orderprocessing.repository.ShipmentRepository", "com.gradlemedium204.awsintegration.service.SnsService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "orderRepository",
+                "type": "OrderRepository",
+                "description": "Order repository for data access"
+            },
+            {
+                "name": "shipmentRepository",
+                "type": "ShipmentRepository",
+                "description": "Shipment repository for tracking data"
+            },
+            {
+                "name": "snsService",
+                "type": "SnsService",
+                "description": "SNS service for tracking notifications"
+            }
+        ],
+        "methods": [
+            {
+                "name": "trackOrder",
+                "returnType": "OrderDto",
+                "parameters": [
+                    {
+                        "name": "orderNumber",
+                        "type": "String"
+                    }
+                ],
+                "description": "Tracks order by order number"
+            },
+            {
+                "name": "updateOrderStatus",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "status",
+                        "type": "OrderStatus"
+                    }
+                ],
+                "description": "Updates order status"
+            },
+            {
+                "name": "getOrderTimeline",
+                "returnType": "List<String>",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Gets order status timeline"
+            },
+            {
+                "name": "notifyOrderStatusChange",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "newStatus",
+                        "type": "OrderStatus"
+                    }
+                ],
+                "description": "Sends notification for order status change"
+            }
+        ]
+    },
+    {
+        "name": "OrderHistoryService",
+        "package": "com.gradlemedium204.orderprocessing.service",
+        "type": "service",
+        "description": "Service class managing order history, customer order retrieval, and order analytics",
+        "dependencies": ["com.gradlemedium204.orderprocessing.repository.OrderRepository", "com.gradlemedium204.awsintegration.service.DynamoDbService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "orderRepository",
+                "type": "OrderRepository",
+                "description": "Order repository for data access"
+            },
+            {
+                "name": "dynamoDbService",
+                "type": "DynamoDbService",
+                "description": "DynamoDB service for order history caching"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getUserOrderHistory",
+                "returnType": "List<OrderDto>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Gets order history for a user"
+            },
+            {
+                "name": "getOrdersByDateRange",
+                "returnType": "List<OrderDto>",
+                "parameters": [
+                    {
+                        "name": "startDate",
+                        "type": "LocalDateTime"
+                    },
+                    {
+                        "name": "endDate",
+                        "type": "LocalDateTime"
+                    }
+                ],
+                "description": "Gets orders within a date range"
+            },
+            {
+                "name": "getOrdersByStatus",
+                "returnType": "List<OrderDto>",
+                "parameters": [
+                    {
+                        "name": "status",
+                        "type": "OrderStatus"
+                    }
+                ],
+                "description": "Gets orders by status"
+            },
+            {
+                "name": "getOrderAnalytics",
+                "returnType": "Map<String, Object>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Gets order analytics for a user"
+            }
+        ]
+    },
+    {
+        "name": "OrderService",
+        "package": "com.gradlemedium204.orderprocessing.service",
+        "type": "service",
+        "description": "Main service class handling order creation, validation, processing, and lifecycle management",
+        "dependencies": ["com.gradlemedium204.orderprocessing.repository.OrderRepository", "com.gradlemedium204.orderprocessing.service.CartService", "com.gradlemedium204.orderprocessing.service.PaymentService", "com.gradlemedium204.orderprocessing.service.InventoryService", "com.gradlemedium204.awsintegration.service.SnsService", "com.gradlemedium204.awsintegration.service.SqsService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "orderRepository",
+                "type": "OrderRepository",
+                "description": "Order repository for data access"
+            },
+            {
+                "name": "cartService",
+                "type": "CartService",
+                "description": "Cart service for cart operations"
+            },
+            {
+                "name": "paymentService",
+                "type": "PaymentService",
+                "description": "Payment service for payment processing"
+            },
+            {
+                "name": "inventoryService",
+                "type": "InventoryService",
+                "description": "Inventory service for stock management"
+            },
+            {
+                "name": "snsService",
+                "type": "SnsService",
+                "description": "SNS service for notifications"
+            },
+            {
+                "name": "sqsService",
+                "type": "SqsService",
+                "description": "SQS service for message processing"
+            }
+        ],
+        "methods": [
+            {
+                "name": "createOrder",
+                "returnType": "OrderDto",
+                "parameters": [
+                    {
+                        "name": "cartId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "shippingAddress",
+                        "type": "String"
+                    },
+                    {
+                        "name": "paymentMethod",
+                        "type": "String"
+                    }
+                ],
+                "description": "Creates a new order from cart"
+            },
+            {
+                "name": "getOrderById",
+                "returnType": "OrderDto",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Gets order by ID"
+            },
+            {
+                "name": "updateOrderStatus",
+                "returnType": "OrderDto",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "status",
+                        "type": "OrderStatus"
+                    }
+                ],
+                "description": "Updates order status"
+            },
+            {
+                "name": "cancelOrder",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Cancels an order"
+            },
+            {
+                "name": "processOrder",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Processes an order through workflow"
+            }
+        ]
+    },
+    {
+        "name": "OrderWorkflowService",
+        "package": "com.gradlemedium204.orderprocessing.service",
+        "type": "service",
+        "description": "Workflow service orchestrating the complete order processing pipeline from creation to fulfillment",
+        "dependencies": ["com.gradlemedium204.orderprocessing.service.OrderService", "com.gradlemedium204.orderprocessing.service.PaymentService", "com.gradlemedium204.orderprocessing.service.ShipmentService", "com.gradlemedium204.orderprocessing.service.InventoryService", "com.gradlemedium204.awsintegration.service.SqsService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "orderService",
+                "type": "OrderService",
+                "description": "Order service for order operations"
+            },
+            {
+                "name": "paymentService",
+                "type": "PaymentService",
+                "description": "Payment service for payment processing"
+            },
+            {
+                "name": "shipmentService",
+                "type": "ShipmentService",
+                "description": "Shipment service for shipping operations"
+            },
+            {
+                "name": "inventoryService",
+                "type": "InventoryService",
+                "description": "Inventory service for stock management"
+            },
+            {
+                "name": "sqsService",
+                "type": "SqsService",
+                "description": "SQS service for workflow messaging"
+            }
+        ],
+        "methods": [
+            {
+                "name": "executeOrderWorkflow",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Executes complete order processing workflow"
+            },
+            {
+                "name": "processPaymentStep",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Processes payment step in workflow"
+            },
+            {
+                "name": "processInventoryStep",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Processes inventory reservation step"
+            },
+            {
+                "name": "processShipmentStep",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Processes shipment creation step"
+            },
+            {
+                "name": "handleWorkflowFailure",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "failureReason",
+                        "type": "String"
+                    }
+                ],
+                "description": "Handles workflow failure and rollback"
+            }
+        ]
+    }
+]

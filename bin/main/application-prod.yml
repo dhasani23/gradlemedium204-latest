@@ -1,0 +1,217 @@
+# Production environment specific configuration properties for gradlemedium204
+# This file overrides the settings in application.yml for production environment
+
+# Server configuration
+server:
+  port: 80
+  error:
+    include-stacktrace: never
+    include-message: never
+  tomcat:
+    max-threads: 200
+    max-connections: 10000
+    accept-count: 100
+    connection-timeout: 5000
+  compression:
+    enabled: true
+    min-response-size: 2048
+
+# Spring configuration
+spring:
+  # Database configuration for production
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:gradlemedium204db}
+    username: ${DB_USERNAME:dbuser}
+    password: ${DB_PASSWORD:dbpassword}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      idle-timeout: 30000
+      connection-timeout: 30000
+      max-lifetime: 1800000
+  jpa:
+    database-platform: org.hibernate.dialect.MySQL8Dialect
+    hibernate:
+      ddl-auto: none  # Use database migration tools instead
+    show-sql: false
+    properties:
+      hibernate:
+        cache:
+          use_second_level_cache: true
+          use_query_cache: true
+          region.factory_class: org.hibernate.cache.ehcache.EhCacheRegionFactory
+  h2:
+    console:
+      enabled: false  # Disable H2 console in production
+  # JSON configuration
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    default-property-inclusion: non_null
+
+# AWS Configuration for production
+aws:
+  credentials:
+    access-key: ${AWS_ACCESS_KEY}
+    secret-key: ${AWS_SECRET_KEY}
+  region: ${AWS_REGION:us-east-1}
+  # SNS configuration
+  sns:
+    endpoint: ${AWS_SNS_ENDPOINT:https://sns.us-east-1.amazonaws.com}
+    topics:
+      product-updates: ${PRODUCT_UPDATES_TOPIC:product-updates-prod}
+      inventory-alerts: ${INVENTORY_ALERTS_TOPIC:inventory-alerts-prod}
+      order-notifications: ${ORDER_NOTIFICATIONS_TOPIC:order-notifications-prod}
+  # SQS configuration
+  sqs:
+    endpoint: ${AWS_SQS_ENDPOINT:https://sqs.us-east-1.amazonaws.com}
+    queues:
+      order-processing: ${ORDER_PROCESSING_QUEUE:order-processing-prod}
+      inventory-updates: ${INVENTORY_UPDATES_QUEUE:inventory-updates-prod}
+      notification-queue: ${NOTIFICATION_QUEUE:notification-queue-prod}
+  # DynamoDB configuration
+  dynamodb:
+    endpoint: ${AWS_DYNAMODB_ENDPOINT:https://dynamodb.us-east-1.amazonaws.com}
+    tables:
+      product-cache: ${PRODUCT_CACHE_TABLE:product-cache-prod}
+      user-sessions: ${USER_SESSIONS_TABLE:user-sessions-prod}
+    auto-scaling:
+      enabled: true
+      target-utilization: 70
+      min-capacity: 5
+      max-capacity: 100
+
+# Management and Monitoring for production
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+      base-path: /actuator
+      cors:
+        allowed-origins: ${ALLOWED_ORIGINS:"https://monitoring.gradlemedium204.com"}
+        allowed-methods: GET
+  endpoint:
+    health:
+      show-details: when_authorized
+      roles: ADMIN,MONITORING
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+      cloudwatch:
+        enabled: true
+        namespace: gradlemedium204
+        batch-size: 20
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true
+      slo:
+        http.server.requests: 500ms, 1000ms
+
+# Logging configuration for production
+logging:
+  level:
+    root: WARN
+    com.gradlemedium204: INFO
+    org.springframework: WARN
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+  file:
+    name: ${LOG_PATH:/var/log/gradlemedium204}/application.log
+    max-size: 50MB
+    max-history: 60
+  logback:
+    rollingpolicy:
+      max-file-size: 50MB
+      max-history: 60
+      total-size-cap: 2GB
+
+# Module specific production configurations
+product-catalog:
+  cache:
+    enabled: true
+    ttl-seconds: 7200
+    use-redis: true
+    redis:
+      host: ${REDIS_HOST:redis-cache}
+      port: ${REDIS_PORT:6379}
+  image:
+    storage-path: ${PRODUCT_IMAGES_PATH:/data/product-images}
+    cdn-url: ${CDN_URL:https://cdn.gradlemedium204.com}
+    max-size: 5MB
+    allowed-types: jpg,jpeg,png
+
+user-management:
+  security:
+    jwt:
+      secret: ${JWT_SECRET}  # Must be provided as environment variable in production
+      expiration: 86400  # 24 hours in seconds
+    rate-limit:
+      enabled: true
+      max-attempts: 5
+      block-duration-minutes: 15
+  registration:
+    require-email-verification: true
+    verification-expiry-hours: 24
+
+order-processing:
+  payment:
+    gateway-url: ${PAYMENT_GATEWAY_URL:https://api.payment-provider.com/v1}
+    timeout-seconds: 30
+    retry:
+      max-attempts: 3
+      backoff-ms: 1000
+  shipping:
+    providers:
+      - name: standard
+        api-url: ${SHIPPING_API_URL_STANDARD:https://api.shipping-provider.com/standard}
+      - name: express
+        api-url: ${SHIPPING_API_URL_EXPRESS:https://api.shipping-provider.com/express}
+    tracking-enabled: true
+
+notification-service:
+  email:
+    enabled: true
+    from-address: no-reply@gradlemedium204.com
+    provider: aws-ses
+    rate-limit: 100  # emails per minute
+  sms:
+    enabled: true
+    provider: aws-sns
+    rate-limit: 50  # SMS per minute
+  push:
+    enabled: true
+    firebase-config-path: ${FIREBASE_CONFIG_PATH:/etc/gradlemedium204/firebase-config.json}
+
+# Connection pool settings
+connection-pool:
+  initial-size: 10
+  max-size: 100
+  max-idle-time-seconds: 300
+  
+# Rate limiting configuration
+rate-limiting:
+  enabled: true
+  default-limit: 50  # requests per IP per minute
+  paths:
+    - path: "/api/v1/products"
+      limit: 100
+    - path: "/api/v1/orders"
+      limit: 20
+    - path: "/api/v1/users"
+      limit: 10
+
+# Circuit breaker configuration
+circuit-breaker:
+  enabled: true
+  timeout-ms: 5000
+  error-threshold-percentage: 50
+  request-volume-threshold: 20
+  sleep-window-ms: 5000
+
+# TODO: Configure SSL certificate renewal automation
+# TODO: Add more granular monitoring metrics for business KPIs
+# TODO: Implement proper database migration strategy with Flyway
+# FIXME: Ensure all secrets are stored in a secure vault like AWS Secrets Manager

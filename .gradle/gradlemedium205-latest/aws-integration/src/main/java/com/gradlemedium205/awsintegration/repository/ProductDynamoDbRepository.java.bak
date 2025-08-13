@@ -1,0 +1,109 @@
+package com.gradlemedium205.awsintegration.repository;
+
+import com.amazonaws.services.dynamodbv2.datamodeling.DynamoDBMapper;
+import com.amazonaws.services.dynamodbv2.datamodeling.DynamoDBQueryExpression;
+import com.amazonaws.services.dynamodbv2.datamodeling.DynamoDBScanExpression;
+import com.gradlemedium205.awsintegration.exception.DynamoDbException;
+
+import java.util.List;
+import java.util.Optional;
+
+/**
+ * Abstract base class for DynamoDB repositories.
+ *
+ * @param <T> the entity type
+ */
+public abstract class ProductDynamoDbRepository<T> {
+
+    protected abstract DynamoDBMapper getDynamoDBMapper();
+
+    /**
+     * Save an item to DynamoDB.
+     *
+     * @param item the item to save
+     * @return the saved item
+     */
+    public T save(T item) {
+        try {
+            getDynamoDBMapper().save(item);
+            return item;
+        } catch (Exception e) {
+            throw new DynamoDbException("Failed to save item: " + e.getMessage(), e);
+        }
+    }
+
+    /**
+     * Find an item by its hash key.
+     *
+     * @param clazz the item class
+     * @param hashKey the hash key value
+     * @param <ID> the hash key type
+     * @return the item, or empty if not found
+     */
+    public <ID> Optional<T> findById(Class<T> clazz, ID hashKey) {
+        try {
+            T item = getDynamoDBMapper().load(clazz, hashKey);
+            return Optional.ofNullable(item);
+        } catch (Exception e) {
+            throw new DynamoDbException("Failed to find item by id: " + e.getMessage(), e);
+        }
+    }
+
+    /**
+     * Find all items of a given class.
+     *
+     * @param clazz the item class
+     * @return a list of all items
+     */
+    public List<T> findAll(Class<T> clazz) {
+        try {
+            DynamoDBScanExpression scanExpression = new DynamoDBScanExpression();
+            return getDynamoDBMapper().scan(clazz, scanExpression);
+        } catch (Exception e) {
+            throw new DynamoDbException("Failed to find all items: " + e.getMessage(), e);
+        }
+    }
+
+    /**
+     * Delete an item from DynamoDB.
+     *
+     * @param item the item to delete
+     */
+    public void delete(T item) {
+        try {
+            getDynamoDBMapper().delete(item);
+        } catch (Exception e) {
+            throw new DynamoDbException("Failed to delete item: " + e.getMessage(), e);
+        }
+    }
+
+    /**
+     * Query items using a query expression.
+     *
+     * @param clazz the item class
+     * @param queryExpression the query expression
+     * @return a list of matching items
+     */
+    public List<T> query(Class<T> clazz, DynamoDBQueryExpression<T> queryExpression) {
+        try {
+            return getDynamoDBMapper().query(clazz, queryExpression);
+        } catch (Exception e) {
+            throw new DynamoDbException("Failed to query items: " + e.getMessage(), e);
+        }
+    }
+
+    /**
+     * Scan items using a scan expression.
+     *
+     * @param clazz the item class
+     * @param scanExpression the scan expression
+     * @return a list of matching items
+     */
+    public List<T> scan(Class<T> clazz, DynamoDBScanExpression scanExpression) {
+        try {
+            return getDynamoDBMapper().scan(clazz, scanExpression);
+        } catch (Exception e) {
+            throw new DynamoDbException("Failed to scan items: " + e.getMessage(), e);
+        }
+    }
+}

@@ -1,0 +1,99 @@
+/*
+ * Build configuration for the order-processing module
+ * 
+ * This module manages the complete order lifecycle from cart management 
+ * to order fulfillment, including order creation, validation, processing,
+ * shipping, and tracking.
+ */
+
+apply plugin: 'java-library'
+apply plugin: 'io.spring.dependency-management'
+
+description = 'Order processing module for managing the complete order lifecycle'
+
+dependencyManagement {
+    imports {
+        mavenBom "org.springframework.boot:spring-boot-dependencies:${springBootVersion}"
+    }
+}
+
+dependencies {
+    // Internal module dependencies
+    implementation project(':common')
+    implementation project(':aws-integration')
+    implementation project(':user-management')
+    implementation project(':product-catalog')
+    
+    // Spring Boot dependencies
+    implementation('org.springframework.boot:spring-boot-starter-web')
+    implementation('org.springframework.boot:spring-boot-starter-data-jpa')
+    implementation('org.springframework.boot:spring-boot-starter-validation')
+    
+    // AWS dependencies for SNS, SQS, and DynamoDB integration
+    implementation('com.amazonaws:aws-java-sdk-sns:1.11.300')
+    implementation('com.amazonaws:aws-java-sdk-sqs:1.11.300')
+    implementation('com.amazonaws:aws-java-sdk-dynamodb:1.11.300')
+    
+    // Lombok for reducing boilerplate code
+    compileOnly('org.projectlombok:lombok:1.16.20')
+    annotationProcessor('org.projectlombok:lombok:1.16.20')
+    
+    // H2 database for local development and testing
+    runtimeOnly('com.h2database:h2:1.4.196')
+    
+    // Testing dependencies
+    testImplementation('org.springframework.boot:spring-boot-starter-test')
+    testImplementation('org.mockito:mockito-core:2.15.0')
+    testImplementation('junit:junit:4.12')
+}
+
+apply plugin: 'jacoco'
+
+// Configure test task
+test {
+    useJUnit()
+    
+    testLogging {
+        events "passed", "skipped", "failed"
+        exceptionFormat = 'full'
+    }
+}
+
+// Task for generating test coverage reports
+jacocoTestReport {
+    reports {
+        xml.required = true
+        html.required = true
+    }
+    
+    afterEvaluate {
+        classDirectories.setFrom(files(classDirectories.files.collect {
+            fileTree(dir: it, exclude: [
+                // Exclude generated code from coverage
+                "**/*Dto.*",
+                "**/*Constants.*"
+            ])
+        }))
+    }
+}
+
+// TODO: Add custom tasks for order schema validation
+// TODO: Implement integration test setup for AWS services using localstack
+
+// FIXME: Update dependency versions to use shared project variables
+// FIXME: Configure proper connection pooling for database access
+
+bootJar {
+    enabled = false
+}
+
+jar {
+    enabled = true
+    archiveBaseName = 'order-processing'
+    manifest {
+        attributes(
+            'Implementation-Title': 'Order Processing Module',
+            'Implementation-Version': project.version
+        )
+    }
+}

@@ -1,0 +1,590 @@
+[
+    {
+        "name": "PaymentDto",
+        "package": "com.gradlemedium204.orderprocessing.dto",
+        "type": "model",
+        "description": "Data transfer object for payment information exchange",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "paymentId",
+                "type": "Long",
+                "description": "Payment identifier"
+            },
+            {
+                "name": "paymentReference",
+                "type": "String",
+                "description": "Payment reference number"
+            },
+            {
+                "name": "orderId",
+                "type": "Long",
+                "description": "Order ID for this payment"
+            },
+            {
+                "name": "amount",
+                "type": "BigDecimal",
+                "description": "Payment amount"
+            },
+            {
+                "name": "paymentMethod",
+                "type": "String",
+                "description": "Payment method"
+            },
+            {
+                "name": "status",
+                "type": "String",
+                "description": "Payment status"
+            },
+            {
+                "name": "paymentDate",
+                "type": "LocalDateTime",
+                "description": "Payment date"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getPaymentId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Gets the payment ID"
+            },
+            {
+                "name": "setStatus",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "status",
+                        "type": "String"
+                    }
+                ],
+                "description": "Sets the payment status"
+            },
+            {
+                "name": "isCompleted",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Checks if payment is completed"
+            }
+        ]
+    },
+    {
+        "name": "ShipmentDto",
+        "package": "com.gradlemedium204.orderprocessing.dto",
+        "type": "model",
+        "description": "Data transfer object for shipment information exchange",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "shipmentId",
+                "type": "Long",
+                "description": "Shipment identifier"
+            },
+            {
+                "name": "trackingNumber",
+                "type": "String",
+                "description": "Tracking number"
+            },
+            {
+                "name": "orderId",
+                "type": "Long",
+                "description": "Order ID for this shipment"
+            },
+            {
+                "name": "carrier",
+                "type": "String",
+                "description": "Shipping carrier"
+            },
+            {
+                "name": "shippingMethod",
+                "type": "String",
+                "description": "Shipping method"
+            },
+            {
+                "name": "status",
+                "type": "String",
+                "description": "Shipment status"
+            },
+            {
+                "name": "shippingCost",
+                "type": "BigDecimal",
+                "description": "Shipping cost"
+            },
+            {
+                "name": "estimatedDeliveryDate",
+                "type": "LocalDate",
+                "description": "Estimated delivery date"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getShipmentId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Gets the shipment ID"
+            },
+            {
+                "name": "updateStatus",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "status",
+                        "type": "String"
+                    }
+                ],
+                "description": "Updates the shipment status"
+            },
+            {
+                "name": "isDelivered",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Checks if shipment is delivered"
+            }
+        ]
+    },
+    {
+        "name": "OrderMapper",
+        "package": "com.gradlemedium204.orderprocessing.mapper",
+        "type": "mapper",
+        "description": "Mapper class for converting between Order entities and DTOs",
+        "dependencies": ["com.gradlemedium204.orderprocessing.entity.Order", "com.gradlemedium204.orderprocessing.dto.OrderDto"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "toDto",
+                "returnType": "OrderDto",
+                "parameters": [
+                    {
+                        "name": "order",
+                        "type": "Order"
+                    }
+                ],
+                "description": "Converts Order entity to OrderDto"
+            },
+            {
+                "name": "toEntity",
+                "returnType": "Order",
+                "parameters": [
+                    {
+                        "name": "orderDto",
+                        "type": "OrderDto"
+                    }
+                ],
+                "description": "Converts OrderDto to Order entity"
+            },
+            {
+                "name": "toDtoList",
+                "returnType": "List<OrderDto>",
+                "parameters": [
+                    {
+                        "name": "orders",
+                        "type": "List<Order>"
+                    }
+                ],
+                "description": "Converts list of Order entities to list of OrderDtos"
+            }
+        ]
+    },
+    {
+        "name": "CartMapper",
+        "package": "com.gradlemedium204.orderprocessing.mapper",
+        "type": "mapper",
+        "description": "Mapper class for converting between Cart entities and DTOs",
+        "dependencies": ["com.gradlemedium204.orderprocessing.entity.Cart", "com.gradlemedium204.orderprocessing.dto.CartDto"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "toDto",
+                "returnType": "CartDto",
+                "parameters": [
+                    {
+                        "name": "cart",
+                        "type": "Cart"
+                    }
+                ],
+                "description": "Converts Cart entity to CartDto"
+            },
+            {
+                "name": "toEntity",
+                "returnType": "Cart",
+                "parameters": [
+                    {
+                        "name": "cartDto",
+                        "type": "CartDto"
+                    }
+                ],
+                "description": "Converts CartDto to Cart entity"
+            },
+            {
+                "name": "toDtoList",
+                "returnType": "List<CartDto>",
+                "parameters": [
+                    {
+                        "name": "carts",
+                        "type": "List<Cart>"
+                    }
+                ],
+                "description": "Converts list of Cart entities to list of CartDtos"
+            }
+        ]
+    },
+    {
+        "name": "PaymentMapper",
+        "package": "com.gradlemedium204.orderprocessing.mapper",
+        "type": "mapper",
+        "description": "Mapper class for converting between Payment entities and DTOs",
+        "dependencies": ["com.gradlemedium204.orderprocessing.entity.Payment", "com.gradlemedium204.orderprocessing.dto.PaymentDto"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "toDto",
+                "returnType": "PaymentDto",
+                "parameters": [
+                    {
+                        "name": "payment",
+                        "type": "Payment"
+                    }
+                ],
+                "description": "Converts Payment entity to PaymentDto"
+            },
+            {
+                "name": "toEntity",
+                "returnType": "Payment",
+                "parameters": [
+                    {
+                        "name": "paymentDto",
+                        "type": "PaymentDto"
+                    }
+                ],
+                "description": "Converts PaymentDto to Payment entity"
+            },
+            {
+                "name": "toDtoList",
+                "returnType": "List<PaymentDto>",
+                "parameters": [
+                    {
+                        "name": "payments",
+                        "type": "List<Payment>"
+                    }
+                ],
+                "description": "Converts list of Payment entities to list of PaymentDtos"
+            }
+        ]
+    },
+    {
+        "name": "OrderRepository",
+        "package": "com.gradlemedium204.orderprocessing.repository",
+        "type": "repository",
+        "description": "Repository interface for order data access operations including CRUD and custom queries",
+        "dependencies": ["org.springframework.data.jpa.repository.JpaRepository", "com.gradlemedium204.orderprocessing.entity.Order"],
+        "implements": ["org.springframework.data.jpa.repository.JpaRepository<Order, Long>"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByOrderNumber",
+                "returnType": "Optional<Order>",
+                "parameters": [
+                    {
+                        "name": "orderNumber",
+                        "type": "String"
+                    }
+                ],
+                "description": "Finds order by order number"
+            },
+            {
+                "name": "findByUserId",
+                "returnType": "List<Order>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Finds all orders for a specific user"
+            },
+            {
+                "name": "findByStatus",
+                "returnType": "List<Order>",
+                "parameters": [
+                    {
+                        "name": "status",
+                        "type": "OrderStatus"
+                    }
+                ],
+                "description": "Finds orders by status"
+            },
+            {
+                "name": "findByOrderDateBetween",
+                "returnType": "List<Order>",
+                "parameters": [
+                    {
+                        "name": "startDate",
+                        "type": "LocalDateTime"
+                    },
+                    {
+                        "name": "endDate",
+                        "type": "LocalDateTime"
+                    }
+                ],
+                "description": "Finds orders within a date range"
+            }
+        ]
+    },
+    {
+        "name": "CartRepository",
+        "package": "com.gradlemedium204.orderprocessing.repository",
+        "type": "repository",
+        "description": "Repository interface for cart data access operations and cart management queries",
+        "dependencies": ["org.springframework.data.jpa.repository.JpaRepository", "com.gradlemedium204.orderprocessing.entity.Cart"],
+        "implements": ["org.springframework.data.jpa.repository.JpaRepository<Cart, Long>"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByUserId",
+                "returnType": "Optional<Cart>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Finds cart by user ID"
+            },
+            {
+                "name": "findBySessionId",
+                "returnType": "Optional<Cart>",
+                "parameters": [
+                    {
+                        "name": "sessionId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Finds cart by session ID"
+            },
+            {
+                "name": "findByLastModifiedBefore",
+                "returnType": "List<Cart>",
+                "parameters": [
+                    {
+                        "name": "lastModified",
+                        "type": "LocalDateTime"
+                    }
+                ],
+                "description": "Finds carts that haven't been modified since a specific date"
+            },
+            {
+                "name": "deleteByUserId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Deletes cart for a specific user"
+            }
+        ]
+    },
+    {
+        "name": "PaymentRepository",
+        "package": "com.gradlemedium204.orderprocessing.repository",
+        "type": "repository",
+        "description": "Repository interface for payment data access operations and payment history queries",
+        "dependencies": ["org.springframework.data.jpa.repository.JpaRepository", "com.gradlemedium204.orderprocessing.entity.Payment"],
+        "implements": ["org.springframework.data.jpa.repository.JpaRepository<Payment, Long>"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByOrderId",
+                "returnType": "List<Payment>",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Finds payments for a specific order"
+            },
+            {
+                "name": "findByPaymentReference",
+                "returnType": "Optional<Payment>",
+                "parameters": [
+                    {
+                        "name": "paymentReference",
+                        "type": "String"
+                    }
+                ],
+                "description": "Finds payment by reference number"
+            },
+            {
+                "name": "findByStatus",
+                "returnType": "List<Payment>",
+                "parameters": [
+                    {
+                        "name": "status",
+                        "type": "PaymentStatus"
+                    }
+                ],
+                "description": "Finds payments by status"
+            },
+            {
+                "name": "findByTransactionId",
+                "returnType": "Optional<Payment>",
+                "parameters": [
+                    {
+                        "name": "transactionId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Finds payment by transaction ID"
+            }
+        ]
+    },
+    {
+        "name": "ShipmentRepository",
+        "package": "com.gradlemedium204.orderprocessing.repository",
+        "type": "repository",
+        "description": "Repository interface for shipment data access operations and tracking queries",
+        "dependencies": ["org.springframework.data.jpa.repository.JpaRepository", "com.gradlemedium204.orderprocessing.entity.Shipment"],
+        "implements": ["org.springframework.data.jpa.repository.JpaRepository<Shipment, Long>"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByOrderId",
+                "returnType": "Optional<Shipment>",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Finds shipment for a specific order"
+            },
+            {
+                "name": "findByTrackingNumber",
+                "returnType": "Optional<Shipment>",
+                "parameters": [
+                    {
+                        "name": "trackingNumber",
+                        "type": "String"
+                    }
+                ],
+                "description": "Finds shipment by tracking number"
+            },
+            {
+                "name": "findByStatus",
+                "returnType": "List<Shipment>",
+                "parameters": [
+                    {
+                        "name": "status",
+                        "type": "ShipmentStatus"
+                    }
+                ],
+                "description": "Finds shipments by status"
+            },
+            {
+                "name": "findByCarrier",
+                "returnType": "List<Shipment>",
+                "parameters": [
+                    {
+                        "name": "carrier",
+                        "type": "String"
+                    }
+                ],
+                "description": "Finds shipments by carrier"
+            }
+        ]
+    },
+    {
+        "name": "ShippingCalculatorService",
+        "package": "com.gradlemedium204.orderprocessing.service",
+        "type": "service",
+        "description": "Service class calculating shipping costs based on weight, distance, and shipping method",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "baseShippingRate",
+                "type": "BigDecimal",
+                "description": "Base shipping rate per unit weight"
+            },
+            {
+                "name": "distanceMultiplier",
+                "type": "BigDecimal",
+                "description": "Distance multiplier for shipping cost calculation"
+            }
+        ],
+        "methods": [
+            {
+                "name": "calculateShippingCost",
+                "returnType": "BigDecimal",
+                "parameters": [
+                    {
+                        "name": "weight",
+                        "type": "double"
+                    },
+                    {
+                        "name": "distance",
+                        "type": "double"
+                    },
+                    {
+                        "name": "shippingMethod",
+                        "type": "String"
+                    }
+                ],
+                "description": "Calculates shipping cost based on weight, distance, and method"
+            },
+            {
+                "name": "getShippingMethods",
+                "returnType": "List<String>",
+                "parameters": [],
+                "description": "Returns available shipping methods"
+            },
+            {
+                "name": "calculateDistance",
+                "returnType": "double",
+                "parameters": [
+                    {
+                        "name": "sourceAddress",
+                        "type": "String"
+                    },
+                    {
+                        "name": "destinationAddress",
+                        "type": "String"
+                    }
+                ],
+                "description": "Calculates distance between two addresses"
+            },
+            {
+                "name": "estimateDeliveryTime",
+                "returnType": "int",
+                "parameters": [
+                    {
+                        "name": "distance",
+                        "type": "double"
+                    },
+                    {
+                        "name": "shippingMethod",
+                        "type": "String"
+                    }
+                ],
+                "description": "Estimates delivery time in days"
+            }
+        ]
+    }
+]

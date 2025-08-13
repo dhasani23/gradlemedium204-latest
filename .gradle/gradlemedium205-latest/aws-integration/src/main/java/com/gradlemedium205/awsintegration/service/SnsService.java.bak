@@ -1,0 +1,85 @@
+package com.gradlemedium205.awsintegration.service;
+
+import com.amazonaws.services.sns.AmazonSNS;
+import com.amazonaws.services.sns.AmazonSNSClientBuilder;
+import com.amazonaws.services.sns.model.MessageAttributeValue;
+import com.amazonaws.services.sns.model.PublishRequest;
+import com.amazonaws.services.sns.model.PublishResult;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.HashMap;
+import java.util.Map;
+
+/**
+ * Service for integrating with AWS Simple Notification Service (SNS).
+ * This service handles the publishing of messages to SNS topics.
+ */
+@Service
+public class SnsService {
+
+    private final AmazonSNS snsClient;
+
+    /**
+     * Constructor that initializes the SNS client using default configuration.
+     */
+    public SnsService() {
+        this.snsClient = AmazonSNSClientBuilder.defaultClient();
+    }
+
+    /**
+     * Constructor that allows injection of SNS client.
+     *
+     * @param snsClient The AWS SNS client
+     */
+    @Autowired
+    public SnsService(AmazonSNS snsClient) {
+        this.snsClient = snsClient;
+    }
+
+    /**
+     * Publishes a message to an SNS topic.
+     *
+     * @param topicArn The ARN of the SNS topic
+     * @param message The message to publish
+     * @param subject The subject of the message
+     * @param recipient The email of the recipient (for filtering)
+     * @return The message ID of the published message
+     */
+    public String publish(String topicArn, String message, String subject, String recipient) {
+        Map<String, MessageAttributeValue> messageAttributes = new HashMap<>();
+        
+        // Add recipient as a message attribute for potential filtering
+        if (recipient != null && !recipient.isEmpty()) {
+            messageAttributes.put("recipient", 
+                new MessageAttributeValue()
+                    .withDataType("String")
+                    .withStringValue(recipient));
+        }
+        
+        // Create the publish request
+        PublishRequest publishRequest = new PublishRequest()
+                .withTopicArn(topicArn)
+                .withMessage(message)
+                .withSubject(subject)
+                .withMessageAttributes(messageAttributes);
+        
+        // Publish the message
+        PublishResult publishResult = snsClient.publish(publishRequest);
+        
+        // Return the message ID
+        return publishResult.getMessageId();
+    }
+
+    /**
+     * Publishes a message to an SNS topic without a specific recipient.
+     *
+     * @param topicArn The ARN of the SNS topic
+     * @param message The message to publish
+     * @param subject The subject of the message
+     * @return The message ID of the published message
+     */
+    public String publish(String topicArn, String message, String subject) {
+        return publish(topicArn, message, subject, null);
+    }
+}

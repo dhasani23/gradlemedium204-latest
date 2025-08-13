@@ -1,0 +1,578 @@
+[
+    {
+        "name": "BaseEntity",
+        "package": "com.gradlemedium204.common.entity",
+        "type": "model",
+        "description": "Base entity class providing common fields like id, createdAt, updatedAt, and version for all domain entities",
+        "dependencies": ["javax.persistence.Id", "javax.persistence.GeneratedValue", "lombok.Data"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Unique identifier for the entity"
+            },
+            {
+                "name": "createdAt",
+                "type": "LocalDateTime",
+                "description": "Timestamp when the entity was created"
+            },
+            {
+                "name": "updatedAt",
+                "type": "LocalDateTime",
+                "description": "Timestamp when the entity was last updated"
+            },
+            {
+                "name": "version",
+                "type": "Long",
+                "description": "Version number for optimistic locking"
+            }
+        ],
+        "methods": [
+            {
+                "name": "prePersist",
+                "returnType": "void",
+                "parameters": [],
+                "description": "JPA callback method to set createdAt and updatedAt before persisting"
+            },
+            {
+                "name": "preUpdate",
+                "returnType": "void",
+                "parameters": [],
+                "description": "JPA callback method to update the updatedAt timestamp before updating"
+            }
+        ]
+    },
+    {
+        "name": "ApiResponse",
+        "package": "com.gradlemedium204.common.dto",
+        "type": "dto",
+        "description": "Generic API response wrapper class to provide consistent response structure across all REST endpoints",
+        "dependencies": ["com.fasterxml.jackson.annotation.JsonInclude", "lombok.Data"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "success",
+                "type": "boolean",
+                "description": "Indicates if the API call was successful"
+            },
+            {
+                "name": "message",
+                "type": "String",
+                "description": "Human-readable message describing the result"
+            },
+            {
+                "name": "data",
+                "type": "T",
+                "description": "Generic data payload of the response"
+            },
+            {
+                "name": "timestamp",
+                "type": "LocalDateTime",
+                "description": "Timestamp when the response was generated"
+            },
+            {
+                "name": "errorCode",
+                "type": "String",
+                "description": "Error code if the operation failed"
+            }
+        ],
+        "methods": [
+            {
+                "name": "success",
+                "returnType": "ApiResponse<T>",
+                "parameters": [
+                    {
+                        "name": "data",
+                        "type": "T"
+                    }
+                ],
+                "description": "Creates a successful response with data"
+            },
+            {
+                "name": "success",
+                "returnType": "ApiResponse<T>",
+                "parameters": [
+                    {
+                        "name": "data",
+                        "type": "T"
+                    },
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Creates a successful response with data and message"
+            },
+            {
+                "name": "error",
+                "returnType": "ApiResponse<T>",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    },
+                    {
+                        "name": "errorCode",
+                        "type": "String"
+                    }
+                ],
+                "description": "Creates an error response with message and error code"
+            }
+        ]
+    },
+    {
+        "name": "PaginationRequest",
+        "package": "com.gradlemedium204.common.dto",
+        "type": "dto",
+        "description": "Standard pagination request object containing page number, page size, and sorting information",
+        "dependencies": ["lombok.Data", "lombok.Builder"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "page",
+                "type": "int",
+                "description": "Page number (0-based)"
+            },
+            {
+                "name": "size",
+                "type": "int",
+                "description": "Number of items per page"
+            },
+            {
+                "name": "sortBy",
+                "type": "String",
+                "description": "Field name to sort by"
+            },
+            {
+                "name": "sortDirection",
+                "type": "String",
+                "description": "Sort direction (ASC or DESC)"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getOffset",
+                "returnType": "int",
+                "parameters": [],
+                "description": "Calculates the offset for database queries"
+            },
+            {
+                "name": "isValidPageSize",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Validates if the page size is within acceptable limits"
+            },
+            {
+                "name": "getDefaultRequest",
+                "returnType": "PaginationRequest",
+                "parameters": [],
+                "description": "Creates a default pagination request with standard values"
+            }
+        ]
+    },
+    {
+        "name": "PaginationResponse",
+        "package": "com.gradlemedium204.common.dto",
+        "type": "dto",
+        "description": "Pagination response wrapper containing paginated data and metadata like total elements, total pages",
+        "dependencies": ["lombok.Data", "lombok.Builder"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "content",
+                "type": "List<T>",
+                "description": "List of items in the current page"
+            },
+            {
+                "name": "totalElements",
+                "type": "long",
+                "description": "Total number of elements across all pages"
+            },
+            {
+                "name": "totalPages",
+                "type": "int",
+                "description": "Total number of pages"
+            },
+            {
+                "name": "currentPage",
+                "type": "int",
+                "description": "Current page number (0-based)"
+            },
+            {
+                "name": "size",
+                "type": "int",
+                "description": "Number of items per page"
+            },
+            {
+                "name": "hasNext",
+                "type": "boolean",
+                "description": "Indicates if there's a next page"
+            },
+            {
+                "name": "hasPrevious",
+                "type": "boolean",
+                "description": "Indicates if there's a previous page"
+            }
+        ],
+        "methods": [
+            {
+                "name": "of",
+                "returnType": "PaginationResponse<T>",
+                "parameters": [
+                    {
+                        "name": "content",
+                        "type": "List<T>"
+                    },
+                    {
+                        "name": "totalElements",
+                        "type": "long"
+                    },
+                    {
+                        "name": "request",
+                        "type": "PaginationRequest"
+                    }
+                ],
+                "description": "Creates a pagination response from content, total elements, and pagination request"
+            },
+            {
+                "name": "empty",
+                "returnType": "PaginationResponse<T>",
+                "parameters": [],
+                "description": "Creates an empty pagination response"
+            }
+        ]
+    },
+    {
+        "name": "ErrorResponse",
+        "package": "com.gradlemedium204.common.dto",
+        "type": "dto",
+        "description": "Standard error response object containing error code, message, timestamp, and validation details",
+        "dependencies": ["lombok.Data", "lombok.Builder"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "errorCode",
+                "type": "String",
+                "description": "Unique error code identifying the type of error"
+            },
+            {
+                "name": "message",
+                "type": "String",
+                "description": "Human-readable error message"
+            },
+            {
+                "name": "timestamp",
+                "type": "LocalDateTime",
+                "description": "Timestamp when the error occurred"
+            },
+            {
+                "name": "path",
+                "type": "String",
+                "description": "Request path where the error occurred"
+            },
+            {
+                "name": "validationErrors",
+                "type": "List<ValidationError>",
+                "description": "List of field validation errors"
+            }
+        ],
+        "methods": [
+            {
+                "name": "of",
+                "returnType": "ErrorResponse",
+                "parameters": [
+                    {
+                        "name": "errorCode",
+                        "type": "String"
+                    },
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Creates an error response with code and message"
+            },
+            {
+                "name": "withValidationErrors",
+                "returnType": "ErrorResponse",
+                "parameters": [
+                    {
+                        "name": "validationErrors",
+                        "type": "List<ValidationError>"
+                    }
+                ],
+                "description": "Creates an error response with validation errors"
+            }
+        ]
+    },
+    {
+        "name": "ValidationError",
+        "package": "com.gradlemedium204.common.dto",
+        "type": "dto",
+        "description": "Validation error detail object containing field name, rejected value, and error message",
+        "dependencies": ["lombok.Data"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "field",
+                "type": "String",
+                "description": "Name of the field that failed validation"
+            },
+            {
+                "name": "rejectedValue",
+                "type": "Object",
+                "description": "The value that was rejected during validation"
+            },
+            {
+                "name": "message",
+                "type": "String",
+                "description": "Validation error message"
+            }
+        ],
+        "methods": [
+            {
+                "name": "of",
+                "returnType": "ValidationError",
+                "parameters": [
+                    {
+                        "name": "field",
+                        "type": "String"
+                    },
+                    {
+                        "name": "rejectedValue",
+                        "type": "Object"
+                    },
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Creates a validation error with field, rejected value, and message"
+            }
+        ]
+    },
+    {
+        "name": "Status",
+        "package": "com.gradlemedium204.common.enums",
+        "type": "enum",
+        "description": "Generic status enumeration for entities with ACTIVE, INACTIVE, DELETED states",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "ACTIVE",
+                "type": "Status",
+                "description": "Entity is active and available"
+            },
+            {
+                "name": "INACTIVE",
+                "type": "Status",
+                "description": "Entity is inactive but not deleted"
+            },
+            {
+                "name": "DELETED",
+                "type": "Status",
+                "description": "Entity is marked as deleted"
+            }
+        ],
+        "methods": [
+            {
+                "name": "isActive",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Checks if the status is ACTIVE"
+            },
+            {
+                "name": "isDeleted",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Checks if the status is DELETED"
+            }
+        ]
+    },
+    {
+        "name": "EntityType",
+        "package": "com.gradlemedium204.common.enums",
+        "type": "enum",
+        "description": "Enumeration defining different entity types in the system like USER, PRODUCT, ORDER, etc.",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "USER",
+                "type": "EntityType",
+                "description": "User entity type"
+            },
+            {
+                "name": "PRODUCT",
+                "type": "EntityType",
+                "description": "Product entity type"
+            },
+            {
+                "name": "ORDER",
+                "type": "EntityType",
+                "description": "Order entity type"
+            },
+            {
+                "name": "NOTIFICATION",
+                "type": "EntityType",
+                "description": "Notification entity type"
+            },
+            {
+                "name": "CATEGORY",
+                "type": "EntityType",
+                "description": "Category entity type"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getDisplayName",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Returns the human-readable display name for the entity type"
+            },
+            {
+                "name": "fromString",
+                "returnType": "EntityType",
+                "parameters": [
+                    {
+                        "name": "value",
+                        "type": "String"
+                    }
+                ],
+                "description": "Converts string value to EntityType enum"
+            }
+        ]
+    },
+    {
+        "name": "Priority",
+        "package": "com.gradlemedium204.common.enums",
+        "type": "enum",
+        "description": "Priority levels enumeration with LOW, MEDIUM, HIGH, CRITICAL values",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "LOW",
+                "type": "Priority",
+                "description": "Low priority level"
+            },
+            {
+                "name": "MEDIUM",
+                "type": "Priority",
+                "description": "Medium priority level"
+            },
+            {
+                "name": "HIGH",
+                "type": "Priority",
+                "description": "High priority level"
+            },
+            {
+                "name": "CRITICAL",
+                "type": "Priority",
+                "description": "Critical priority level"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getLevel",
+                "returnType": "int",
+                "parameters": [],
+                "description": "Returns the numeric priority level (1-4)"
+            },
+            {
+                "name": "isHigherThan",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "other",
+                        "type": "Priority"
+                    }
+                ],
+                "description": "Checks if this priority is higher than another priority"
+            }
+        ]
+    },
+    {
+        "name": "BusinessException",
+        "package": "com.gradlemedium204.common.exception",
+        "type": "exception",
+        "description": "Base business exception class for domain-specific exceptions with error codes and messages",
+        "dependencies": ["lombok.Getter"],
+        "implements": [],
+        "extends": "RuntimeException",
+        "fields": [
+            {
+                "name": "errorCode",
+                "type": "String",
+                "description": "Unique error code identifying the type of business exception"
+            },
+            {
+                "name": "context",
+                "type": "Map<String, Object>",
+                "description": "Additional context information about the exception"
+            }
+        ],
+        "methods": [
+            {
+                "name": "BusinessException",
+                "returnType": "",
+                "parameters": [
+                    {
+                        "name": "errorCode",
+                        "type": "String"
+                    },
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Constructor with error code and message"
+            },
+            {
+                "name": "BusinessException",
+                "returnType": "",
+                "parameters": [
+                    {
+                        "name": "errorCode",
+                        "type": "String"
+                    },
+                    {
+                        "name": "message",
+                        "type": "String"
+                    },
+                    {
+                        "name": "cause",
+                        "type": "Throwable"
+                    }
+                ],
+                "description": "Constructor with error code, message, and cause"
+            },
+            {
+                "name": "addContext",
+                "returnType": "BusinessException",
+                "parameters": [
+                    {
+                        "name": "key",
+                        "type": "String"
+                    },
+                    {
+                        "name": "value",
+                        "type": "Object"
+                    }
+                ],
+                "description": "Adds context information to the exception"
+            }
+        ]
+    }
+]

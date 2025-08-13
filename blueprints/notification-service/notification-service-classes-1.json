@@ -1,0 +1,740 @@
+[
+    {
+        "name": "PushNotificationRequest",
+        "package": "com.gradlemedium204.notification.dto",
+        "type": "dto",
+        "description": "Specialized data transfer object for push notification requests with mobile platform-specific fields",
+        "dependencies": [],
+        "implements": [],
+        "extends": "com.gradlemedium204.notification.dto.NotificationRequest",
+        "fields": [
+            {
+                "name": "deviceToken",
+                "type": "String",
+                "description": "Device token for push notification delivery"
+            },
+            {
+                "name": "platform",
+                "type": "String",
+                "description": "Target platform (iOS, Android, etc.)"
+            },
+            {
+                "name": "badge",
+                "type": "Integer",
+                "description": "Badge count for iOS notifications"
+            },
+            {
+                "name": "sound",
+                "type": "String",
+                "description": "Sound file to play with the notification"
+            },
+            {
+                "name": "customData",
+                "type": "Map<String, Object>",
+                "description": "Custom data payload for the application"
+            },
+            {
+                "name": "collapseKey",
+                "type": "String",
+                "description": "Collapse key for Android notifications"
+            },
+            {
+                "name": "timeToLive",
+                "type": "Integer",
+                "description": "Time to live for the notification in seconds"
+            }
+        ],
+        "methods": [
+            {
+                "name": "isValidDeviceToken",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Validate the device token format for the target platform"
+            },
+            {
+                "name": "buildPlatformPayload",
+                "returnType": "Map<String, Object>",
+                "parameters": [],
+                "description": "Build platform-specific payload for the notification"
+            }
+        ]
+    },
+    {
+        "name": "TemplateRenderRequest",
+        "package": "com.gradlemedium204.notification.dto",
+        "type": "dto",
+        "description": "Data transfer object for template rendering requests containing template identifier and variable values",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "templateId",
+                "type": "String",
+                "description": "Unique identifier of the template to render"
+            },
+            {
+                "name": "variables",
+                "type": "Map<String, Object>",
+                "description": "Variables to substitute in the template"
+            },
+            {
+                "name": "locale",
+                "type": "String",
+                "description": "Locale for template rendering"
+            },
+            {
+                "name": "outputFormat",
+                "type": "String",
+                "description": "Desired output format (HTML, plain text, etc.)"
+            }
+        ],
+        "methods": [
+            {
+                "name": "hasVariable",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "variableName",
+                        "type": "String"
+                    }
+                ],
+                "description": "Check if a specific variable is present in the request"
+            },
+            {
+                "name": "getVariableValue",
+                "returnType": "Object",
+                "parameters": [
+                    {
+                        "name": "variableName",
+                        "type": "String"
+                    }
+                ],
+                "description": "Get the value of a specific variable"
+            }
+        ]
+    },
+    {
+        "name": "PreferenceUpdateRequest",
+        "package": "com.gradlemedium204.notification.dto",
+        "type": "dto",
+        "description": "Data transfer object for updating user notification preferences",
+        "dependencies": ["com.gradlemedium204.notification.enums.NotificationChannel", "com.gradlemedium204.notification.enums.NotificationType"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "userId",
+                "type": "String",
+                "description": "Unique identifier of the user"
+            },
+            {
+                "name": "notificationType",
+                "type": "NotificationType",
+                "description": "Type of notification to update preferences for"
+            },
+            {
+                "name": "enabledChannels",
+                "type": "Set<NotificationChannel>",
+                "description": "Set of enabled notification channels"
+            },
+            {
+                "name": "quietHoursStart",
+                "type": "LocalTime",
+                "description": "Start time for quiet hours"
+            },
+            {
+                "name": "quietHoursEnd",
+                "type": "LocalTime",
+                "description": "End time for quiet hours"
+            },
+            {
+                "name": "timezone",
+                "type": "String",
+                "description": "User's timezone for time-based preferences"
+            }
+        ],
+        "methods": [
+            {
+                "name": "isChannelEnabled",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "channel",
+                        "type": "NotificationChannel"
+                    }
+                ],
+                "description": "Check if a specific channel is enabled"
+            },
+            {
+                "name": "isInQuietHours",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "time",
+                        "type": "LocalTime"
+                    }
+                ],
+                "description": "Check if a given time falls within quiet hours"
+            }
+        ]
+    },
+    {
+        "name": "NotificationHistory",
+        "package": "com.gradlemedium204.notification.entity",
+        "type": "entity",
+        "description": "Entity representing the history of sent notifications including delivery status, timestamps, and recipient information",
+        "dependencies": ["com.gradlemedium204.notification.enums.NotificationStatus", "com.gradlemedium204.notification.enums.NotificationChannel"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Primary key identifier"
+            },
+            {
+                "name": "notificationId",
+                "type": "String",
+                "description": "Unique notification identifier"
+            },
+            {
+                "name": "recipientId",
+                "type": "String",
+                "description": "Recipient user identifier"
+            },
+            {
+                "name": "recipientAddress",
+                "type": "String",
+                "description": "Recipient address (email, phone, etc.)"
+            },
+            {
+                "name": "channel",
+                "type": "NotificationChannel",
+                "description": "Delivery channel used"
+            },
+            {
+                "name": "status",
+                "type": "NotificationStatus",
+                "description": "Current delivery status"
+            },
+            {
+                "name": "subject",
+                "type": "String",
+                "description": "Notification subject or title"
+            },
+            {
+                "name": "content",
+                "type": "String",
+                "description": "Notification content body"
+            },
+            {
+                "name": "templateId",
+                "type": "String",
+                "description": "Template used for the notification"
+            },
+            {
+                "name": "createdAt",
+                "type": "LocalDateTime",
+                "description": "Timestamp when notification was created"
+            },
+            {
+                "name": "sentAt",
+                "type": "LocalDateTime",
+                "description": "Timestamp when notification was sent"
+            },
+            {
+                "name": "deliveredAt",
+                "type": "LocalDateTime",
+                "description": "Timestamp when notification was delivered"
+            },
+            {
+                "name": "errorMessage",
+                "type": "String",
+                "description": "Error message if delivery failed"
+            },
+            {
+                "name": "trackingId",
+                "type": "String",
+                "description": "External tracking identifier"
+            }
+        ],
+        "methods": [
+            {
+                "name": "markAsSent",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Mark the notification as sent and update timestamp"
+            },
+            {
+                "name": "markAsDelivered",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Mark the notification as delivered and update timestamp"
+            },
+            {
+                "name": "markAsFailed",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "errorMessage",
+                        "type": "String"
+                    }
+                ],
+                "description": "Mark the notification as failed with error message"
+            }
+        ]
+    },
+    {
+        "name": "NotificationTemplate",
+        "package": "com.gradlemedium204.notification.entity",
+        "type": "entity",
+        "description": "Entity representing notification templates with content, variables, and formatting information for different channels",
+        "dependencies": ["com.gradlemedium204.notification.enums.NotificationChannel", "com.gradlemedium204.notification.enums.TemplateType"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Primary key identifier"
+            },
+            {
+                "name": "templateId",
+                "type": "String",
+                "description": "Unique template identifier"
+            },
+            {
+                "name": "name",
+                "type": "String",
+                "description": "Human-readable template name"
+            },
+            {
+                "name": "description",
+                "type": "String",
+                "description": "Template description"
+            },
+            {
+                "name": "channel",
+                "type": "NotificationChannel",
+                "description": "Target notification channel"
+            },
+            {
+                "name": "templateType",
+                "type": "TemplateType",
+                "description": "Template content type"
+            },
+            {
+                "name": "subject",
+                "type": "String",
+                "description": "Template subject with placeholders"
+            },
+            {
+                "name": "content",
+                "type": "String",
+                "description": "Template content with placeholders"
+            },
+            {
+                "name": "variables",
+                "type": "String",
+                "description": "JSON string of available variables"
+            },
+            {
+                "name": "isActive",
+                "type": "boolean",
+                "description": "Flag indicating if template is active"
+            },
+            {
+                "name": "version",
+                "type": "Integer",
+                "description": "Template version number"
+            },
+            {
+                "name": "createdAt",
+                "type": "LocalDateTime",
+                "description": "Template creation timestamp"
+            },
+            {
+                "name": "updatedAt",
+                "type": "LocalDateTime",
+                "description": "Template last update timestamp"
+            }
+        ],
+        "methods": [
+            {
+                "name": "render",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "variables",
+                        "type": "Map<String, Object>"
+                    }
+                ],
+                "description": "Render the template with provided variables"
+            },
+            {
+                "name": "validateVariables",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "variables",
+                        "type": "Map<String, Object>"
+                    }
+                ],
+                "description": "Validate if all required variables are provided"
+            }
+        ]
+    },
+    {
+        "name": "NotificationPreference",
+        "package": "com.gradlemedium204.notification.entity",
+        "type": "entity",
+        "description": "Entity representing user notification preferences including enabled channels and subscription settings",
+        "dependencies": ["com.gradlemedium204.notification.enums.NotificationChannel", "com.gradlemedium204.notification.enums.NotificationType"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Primary key identifier"
+            },
+            {
+                "name": "userId",
+                "type": "String",
+                "description": "User identifier"
+            },
+            {
+                "name": "notificationType",
+                "type": "NotificationType",
+                "description": "Type of notification"
+            },
+            {
+                "name": "enabledChannels",
+                "type": "String",
+                "description": "JSON string of enabled channels"
+            },
+            {
+                "name": "isEnabled",
+                "type": "boolean",
+                "description": "Overall enable/disable flag"
+            },
+            {
+                "name": "quietHoursStart",
+                "type": "LocalTime",
+                "description": "Start time for quiet hours"
+            },
+            {
+                "name": "quietHoursEnd",
+                "type": "LocalTime",
+                "description": "End time for quiet hours"
+            },
+            {
+                "name": "timezone",
+                "type": "String",
+                "description": "User's timezone"
+            },
+            {
+                "name": "frequency",
+                "type": "String",
+                "description": "Notification frequency preference"
+            },
+            {
+                "name": "createdAt",
+                "type": "LocalDateTime",
+                "description": "Preference creation timestamp"
+            },
+            {
+                "name": "updatedAt",
+                "type": "LocalDateTime",
+                "description": "Preference last update timestamp"
+            }
+        ],
+        "methods": [
+            {
+                "name": "isChannelEnabled",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "channel",
+                        "type": "NotificationChannel"
+                    }
+                ],
+                "description": "Check if a specific channel is enabled"
+            },
+            {
+                "name": "isInQuietHours",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "time",
+                        "type": "LocalTime"
+                    }
+                ],
+                "description": "Check if current time is within quiet hours"
+            },
+            {
+                "name": "updateChannels",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "channels",
+                        "type": "Set<NotificationChannel>"
+                    }
+                ],
+                "description": "Update enabled channels"
+            }
+        ]
+    },
+    {
+        "name": "NotificationQueue",
+        "package": "com.gradlemedium204.notification.entity",
+        "type": "entity",
+        "description": "Entity representing queued notifications awaiting processing with priority and scheduling information",
+        "dependencies": ["com.gradlemedium204.notification.enums.NotificationStatus", "com.gradlemedium204.notification.enums.NotificationPriority"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Primary key identifier"
+            },
+            {
+                "name": "notificationId",
+                "type": "String",
+                "description": "Unique notification identifier"
+            },
+            {
+                "name": "payload",
+                "type": "String",
+                "description": "JSON payload of the notification request"
+            },
+            {
+                "name": "priority",
+                "type": "NotificationPriority",
+                "description": "Processing priority"
+            },
+            {
+                "name": "status",
+                "type": "NotificationStatus",
+                "description": "Current processing status"
+            },
+            {
+                "name": "scheduledTime",
+                "type": "LocalDateTime",
+                "description": "Scheduled processing time"
+            },
+            {
+                "name": "attemptCount",
+                "type": "Integer",
+                "description": "Number of processing attempts"
+            },
+            {
+                "name": "maxAttempts",
+                "type": "Integer",
+                "description": "Maximum allowed attempts"
+            },
+            {
+                "name": "createdAt",
+                "type": "LocalDateTime",
+                "description": "Queue entry creation timestamp"
+            },
+            {
+                "name": "processedAt",
+                "type": "LocalDateTime",
+                "description": "Processing completion timestamp"
+            },
+            {
+                "name": "errorMessage",
+                "type": "String",
+                "description": "Error message if processing failed"
+            }
+        ],
+        "methods": [
+            {
+                "name": "incrementAttemptCount",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Increment the attempt counter"
+            },
+            {
+                "name": "isExpired",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if the queue entry has expired"
+            },
+            {
+                "name": "canRetry",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if the notification can be retried"
+            }
+        ]
+    },
+    {
+        "name": "NotificationRetry",
+        "package": "com.gradlemedium204.notification.entity",
+        "type": "entity",
+        "description": "Entity representing failed notification attempts with retry count, next attempt time, and failure reasons",
+        "dependencies": ["com.gradlemedium204.notification.enums.NotificationStatus", "com.gradlemedium204.notification.enums.RetryStatus"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Primary key identifier"
+            },
+            {
+                "name": "notificationId",
+                "type": "String",
+                "description": "Related notification identifier"
+            },
+            {
+                "name": "originalPayload",
+                "type": "String",
+                "description": "Original notification payload"
+            },
+            {
+                "name": "retryCount",
+                "type": "Integer",
+                "description": "Current retry attempt count"
+            },
+            {
+                "name": "maxRetries",
+                "type": "Integer",
+                "description": "Maximum allowed retries"
+            },
+            {
+                "name": "retryStatus",
+                "type": "RetryStatus",
+                "description": "Current retry status"
+            },
+            {
+                "name": "nextAttemptTime",
+                "type": "LocalDateTime",
+                "description": "Scheduled time for next retry"
+            },
+            {
+                "name": "backoffMultiplier",
+                "type": "Double",
+                "description": "Exponential backoff multiplier"
+            },
+            {
+                "name": "lastError",
+                "type": "String",
+                "description": "Last error message"
+            },
+            {
+                "name": "createdAt",
+                "type": "LocalDateTime",
+                "description": "Retry record creation timestamp"
+            },
+            {
+                "name": "lastAttemptAt",
+                "type": "LocalDateTime",
+                "description": "Last retry attempt timestamp"
+            }
+        ],
+        "methods": [
+            {
+                "name": "calculateNextAttemptTime",
+                "returnType": "LocalDateTime",
+                "parameters": [],
+                "description": "Calculate the next retry attempt time using exponential backoff"
+            },
+            {
+                "name": "incrementRetryCount",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Increment retry count and update attempt time"
+            },
+            {
+                "name": "isRetryExhausted",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if maximum retry attempts have been reached"
+            }
+        ]
+    },
+    {
+        "name": "NotificationHistoryRepository",
+        "package": "com.gradlemedium204.notification.repository",
+        "type": "repository",
+        "description": "Repository interface for managing notification history records with query methods for tracking and reporting",
+        "dependencies": ["com.gradlemedium204.notification.entity.NotificationHistory"],
+        "implements": [],
+        "extends": "org.springframework.data.jpa.repository.JpaRepository",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByRecipientId",
+                "returnType": "List<NotificationHistory>",
+                "parameters": [
+                    {
+                        "name": "recipientId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find notification history by recipient ID"
+            },
+            {
+                "name": "findByStatus",
+                "returnType": "List<NotificationHistory>",
+                "parameters": [
+                    {
+                        "name": "status",
+                        "type": "NotificationStatus"
+                    }
+                ],
+                "description": "Find notifications by status"
+            },
+            {
+                "name": "findByChannelAndStatus",
+                "returnType": "List<NotificationHistory>",
+                "parameters": [
+                    {
+                        "name": "channel",
+                        "type": "NotificationChannel"
+                    },
+                    {
+                        "name": "status",
+                        "type": "NotificationStatus"
+                    }
+                ],
+                "description": "Find notifications by channel and status"
+            },
+            {
+                "name": "findByCreatedAtBetween",
+                "returnType": "List<NotificationHistory>",
+                "parameters": [
+                    {
+                        "name": "startDate",
+                        "type": "LocalDateTime"
+                    },
+                    {
+                        "name": "endDate",
+                        "type": "LocalDateTime"
+                    }
+                ],
+                "description": "Find notifications created within date range"
+            },
+            {
+                "name": "countByStatusAndCreatedAtAfter",
+                "returnType": "Long",
+                "parameters": [
+                    {
+                        "name": "status",
+                        "type": "NotificationStatus"
+                    },
+                    {
+                        "name": "date",
+                        "type": "LocalDateTime"
+                    }
+                ],
+                "description": "Count notifications by status after specified date"
+            }
+        ]
+    }
+]

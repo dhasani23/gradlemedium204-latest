@@ -1,0 +1,724 @@
+[
+    {
+        "name": "SecurityConfig",
+        "package": "com.gradlemedium204.usermanagement.config",
+        "type": "configuration",
+        "description": "Spring Security configuration for user authentication and authorization",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "userDetailsService",
+                "type": "UserDetailsServiceImpl",
+                "description": "Custom user details service"
+            },
+            {
+                "name": "passwordEncoder",
+                "type": "PasswordEncoder",
+                "description": "Password encoder bean"
+            }
+        ],
+        "methods": [
+            {
+                "name": "passwordEncoder",
+                "returnType": "PasswordEncoder",
+                "parameters": [],
+                "description": "Configure password encoder bean"
+            },
+            {
+                "name": "authenticationManagerBean",
+                "returnType": "AuthenticationManager",
+                "parameters": [],
+                "description": "Configure authentication manager"
+            },
+            {
+                "name": "configure",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "http",
+                        "type": "HttpSecurity"
+                    }
+                ],
+                "description": "Configure HTTP security"
+            },
+            {
+                "name": "configure",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "auth",
+                        "type": "AuthenticationManagerBuilder"
+                    }
+                ],
+                "description": "Configure authentication manager builder"
+            }
+        ]
+    },
+    {
+        "name": "UserManagementConfig",
+        "package": "com.gradlemedium204.usermanagement.config",
+        "type": "configuration",
+        "description": "Configuration class for user management module settings and beans",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "jwtSecret",
+                "type": "String",
+                "description": "JWT secret key"
+            },
+            {
+                "name": "jwtExpirationTime",
+                "type": "int",
+                "description": "JWT expiration time in seconds"
+            }
+        ],
+        "methods": [
+            {
+                "name": "jwtTokenUtil",
+                "returnType": "JwtTokenUtil",
+                "parameters": [],
+                "description": "Configure JWT token utility bean"
+            },
+            {
+                "name": "taskExecutor",
+                "returnType": "TaskExecutor",
+                "parameters": [],
+                "description": "Configure task executor for async operations"
+            },
+            {
+                "name": "sessionRegistry",
+                "returnType": "SessionRegistry",
+                "parameters": [],
+                "description": "Configure session registry for session management"
+            }
+        ]
+    },
+    {
+        "name": "UserService",
+        "package": "com.gradlemedium204.usermanagement.service",
+        "type": "service",
+        "description": "Service class providing core user management operations including CRUD operations",
+        "dependencies": ["com.gradlemedium204.usermanagement.repository.UserRepository", "com.gradlemedium204.usermanagement.repository.RoleRepository"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "userRepository",
+                "type": "UserRepository",
+                "description": "User repository for data access"
+            },
+            {
+                "name": "roleRepository",
+                "type": "RoleRepository",
+                "description": "Role repository for data access"
+            },
+            {
+                "name": "passwordEncoder",
+                "type": "PasswordEncoder",
+                "description": "Password encoder"
+            }
+        ],
+        "methods": [
+            {
+                "name": "createUser",
+                "returnType": "User",
+                "parameters": [
+                    {
+                        "name": "userRegistrationDto",
+                        "type": "UserRegistrationDto"
+                    }
+                ],
+                "description": "Create a new user account"
+            },
+            {
+                "name": "getUserById",
+                "returnType": "Optional<User>",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get user by ID"
+            },
+            {
+                "name": "getUserByUsername",
+                "returnType": "Optional<User>",
+                "parameters": [
+                    {
+                        "name": "username",
+                        "type": "String"
+                    }
+                ],
+                "description": "Get user by username"
+            },
+            {
+                "name": "getUserByEmail",
+                "returnType": "Optional<User>",
+                "parameters": [
+                    {
+                        "name": "email",
+                        "type": "String"
+                    }
+                ],
+                "description": "Get user by email"
+            },
+            {
+                "name": "updateUser",
+                "returnType": "User",
+                "parameters": [
+                    {
+                        "name": "user",
+                        "type": "User"
+                    }
+                ],
+                "description": "Update user information"
+            },
+            {
+                "name": "deleteUser",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Delete user by ID"
+            },
+            {
+                "name": "enableUser",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Enable user account"
+            },
+            {
+                "name": "lockUser",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Lock user account"
+            },
+            {
+                "name": "assignRole",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "roleName",
+                        "type": "String"
+                    }
+                ],
+                "description": "Assign role to user"
+            }
+        ]
+    },
+    {
+        "name": "AuthenticationService",
+        "package": "com.gradlemedium204.usermanagement.service",
+        "type": "service",
+        "description": "Service handling user authentication, login, logout, and token management",
+        "dependencies": ["com.gradlemedium204.usermanagement.repository.UserRepository", "com.gradlemedium204.usermanagement.repository.UserSessionRepository"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "userRepository",
+                "type": "UserRepository",
+                "description": "User repository for data access"
+            },
+            {
+                "name": "userSessionRepository",
+                "type": "UserSessionRepository",
+                "description": "User session repository"
+            },
+            {
+                "name": "authenticationManager",
+                "type": "AuthenticationManager",
+                "description": "Spring authentication manager"
+            },
+            {
+                "name": "jwtTokenUtil",
+                "type": "JwtTokenUtil",
+                "description": "JWT token utility"
+            }
+        ],
+        "methods": [
+            {
+                "name": "authenticate",
+                "returnType": "AuthenticationResponseDto",
+                "parameters": [
+                    {
+                        "name": "loginDto",
+                        "type": "UserLoginDto"
+                    }
+                ],
+                "description": "Authenticate user and generate token"
+            },
+            {
+                "name": "logout",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "sessionToken",
+                        "type": "String"
+                    }
+                ],
+                "description": "Logout user and invalidate session"
+            },
+            {
+                "name": "validateToken",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "token",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validate JWT token"
+            },
+            {
+                "name": "refreshToken",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "token",
+                        "type": "String"
+                    }
+                ],
+                "description": "Refresh JWT token"
+            },
+            {
+                "name": "createUserSession",
+                "returnType": "UserSession",
+                "parameters": [
+                    {
+                        "name": "user",
+                        "type": "User"
+                    },
+                    {
+                        "name": "token",
+                        "type": "String"
+                    },
+                    {
+                        "name": "ipAddress",
+                        "type": "String"
+                    }
+                ],
+                "description": "Create new user session"
+            }
+        ]
+    },
+    {
+        "name": "PasswordService",
+        "package": "com.gradlemedium204.usermanagement.service",
+        "type": "service",
+        "description": "Service managing password operations including hashing, validation, and reset functionality",
+        "dependencies": ["com.gradlemedium204.usermanagement.repository.PasswordResetTokenRepository", "com.gradlemedium204.usermanagement.repository.UserRepository"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "passwordResetTokenRepository",
+                "type": "PasswordResetTokenRepository",
+                "description": "Password reset token repository"
+            },
+            {
+                "name": "userRepository",
+                "type": "UserRepository",
+                "description": "User repository for data access"
+            },
+            {
+                "name": "passwordEncoder",
+                "type": "PasswordEncoder",
+                "description": "Password encoder"
+            }
+        ],
+        "methods": [
+            {
+                "name": "generateResetToken",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "email",
+                        "type": "String"
+                    }
+                ],
+                "description": "Generate password reset token for user"
+            },
+            {
+                "name": "validateResetToken",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "token",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validate password reset token"
+            },
+            {
+                "name": "resetPassword",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "passwordResetDto",
+                        "type": "PasswordResetDto"
+                    }
+                ],
+                "description": "Reset user password using token"
+            },
+            {
+                "name": "changePassword",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "oldPassword",
+                        "type": "String"
+                    },
+                    {
+                        "name": "newPassword",
+                        "type": "String"
+                    }
+                ],
+                "description": "Change user password"
+            },
+            {
+                "name": "validatePassword",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "rawPassword",
+                        "type": "String"
+                    },
+                    {
+                        "name": "encodedPassword",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validate password against encoded password"
+            }
+        ]
+    },
+    {
+        "name": "UserProfileService",
+        "package": "com.gradlemedium204.usermanagement.service",
+        "type": "service",
+        "description": "Service managing user profile operations and updates",
+        "dependencies": ["com.gradlemedium204.usermanagement.repository.UserProfileRepository", "com.gradlemedium204.usermanagement.repository.UserRepository"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "userProfileRepository",
+                "type": "UserProfileRepository",
+                "description": "User profile repository"
+            },
+            {
+                "name": "userRepository",
+                "type": "UserRepository",
+                "description": "User repository for data access"
+            }
+        ],
+        "methods": [
+            {
+                "name": "createProfile",
+                "returnType": "UserProfile",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "profileDto",
+                        "type": "UserProfileDto"
+                    }
+                ],
+                "description": "Create user profile"
+            },
+            {
+                "name": "getProfileByUserId",
+                "returnType": "Optional<UserProfile>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get user profile by user ID"
+            },
+            {
+                "name": "updateProfile",
+                "returnType": "UserProfile",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "profileDto",
+                        "type": "UserProfileDto"
+                    }
+                ],
+                "description": "Update user profile"
+            },
+            {
+                "name": "deleteProfile",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Delete user profile"
+            },
+            {
+                "name": "uploadProfileImage",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "imageFile",
+                        "type": "MultipartFile"
+                    }
+                ],
+                "description": "Upload and update profile image"
+            }
+        ]
+    },
+    {
+        "name": "UserSessionService",
+        "package": "com.gradlemedium204.usermanagement.service",
+        "type": "service",
+        "description": "Service managing user sessions including creation, validation, and cleanup",
+        "dependencies": ["com.gradlemedium204.usermanagement.repository.UserSessionRepository"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "userSessionRepository",
+                "type": "UserSessionRepository",
+                "description": "User session repository"
+            }
+        ],
+        "methods": [
+            {
+                "name": "createSession",
+                "returnType": "UserSession",
+                "parameters": [
+                    {
+                        "name": "user",
+                        "type": "User"
+                    },
+                    {
+                        "name": "ipAddress",
+                        "type": "String"
+                    },
+                    {
+                        "name": "userAgent",
+                        "type": "String"
+                    }
+                ],
+                "description": "Create new user session"
+            },
+            {
+                "name": "validateSession",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "sessionToken",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validate session token"
+            },
+            {
+                "name": "invalidateSession",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "sessionToken",
+                        "type": "String"
+                    }
+                ],
+                "description": "Invalidate user session"
+            },
+            {
+                "name": "getActiveSessionsForUser",
+                "returnType": "List<UserSession>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get active sessions for user"
+            },
+            {
+                "name": "cleanupExpiredSessions",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Clean up expired sessions"
+            }
+        ]
+    },
+    {
+        "name": "UserNotificationService",
+        "package": "com.gradlemedium204.usermanagement.service",
+        "type": "service",
+        "description": "Service handling user-related notifications through AWS SNS integration",
+        "dependencies": ["com.gradlemedium204.awsintegration.service.SnsService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "snsService",
+                "type": "SnsService",
+                "description": "AWS SNS service for sending notifications"
+            }
+        ],
+        "methods": [
+            {
+                "name": "sendWelcomeEmail",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "user",
+                        "type": "User"
+                    }
+                ],
+                "description": "Send welcome email to new user"
+            },
+            {
+                "name": "sendPasswordResetEmail",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "user",
+                        "type": "User"
+                    },
+                    {
+                        "name": "resetToken",
+                        "type": "String"
+                    }
+                ],
+                "description": "Send password reset email"
+            },
+            {
+                "name": "sendAccountActivationEmail",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "user",
+                        "type": "User"
+                    }
+                ],
+                "description": "Send account activation email"
+            },
+            {
+                "name": "sendSecurityAlert",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "user",
+                        "type": "User"
+                    },
+                    {
+                        "name": "alertMessage",
+                        "type": "String"
+                    }
+                ],
+                "description": "Send security alert notification"
+            }
+        ]
+    },
+    {
+        "name": "UserPreferencesService",
+        "package": "com.gradlemedium204.usermanagement.service",
+        "type": "service",
+        "description": "Service managing user preferences and settings",
+        "dependencies": ["com.gradlemedium204.usermanagement.repository.UserPreferencesRepository"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "userPreferencesRepository",
+                "type": "UserPreferencesRepository",
+                "description": "User preferences repository"
+            }
+        ],
+        "methods": [
+            {
+                "name": "createDefaultPreferences",
+                "returnType": "UserPreferences",
+                "parameters": [
+                    {
+                        "name": "user",
+                        "type": "User"
+                    }
+                ],
+                "description": "Create default preferences for user"
+            },
+            {
+                "name": "getPreferencesByUserId",
+                "returnType": "Optional<UserPreferences>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get preferences by user ID"
+            },
+            {
+                "name": "updatePreferences",
+                "returnType": "UserPreferences",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "preferencesDto",
+                        "type": "UserPreferencesDto"
+                    }
+                ],
+                "description": "Update user preferences"
+            },
+            {
+                "name": "resetToDefaults",
+                "returnType": "UserPreferences",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Reset preferences to default values"
+            }
+        ]
+    }
+]
