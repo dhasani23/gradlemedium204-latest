@@ -1,0 +1,121 @@
+# ===================================================================
+# Application-Common Configuration
+# ===================================================================
+# Configuration properties specific to the common module 
+# Project: gradlemedium204
+# Module: common
+# ===================================================================
+
+# Common Module Properties
+common:
+  # Feature toggles
+  enableAuditLogging: false
+  enablePerformanceLogging: false
+  
+  # Pagination defaults
+  defaultPageSize: 10
+  maxPageSize: 50
+  
+  # Cache configuration
+  cachePrefix: "gradlemedium204"
+  
+  # Validation settings
+  validation:
+    email:
+      pattern: "^[a-zA-Z0-9_!#$%&'*+/=?`{|}~^.-]+@[a-zA-Z0-9.-]+$"
+      maxLength: 255
+    password:
+      minLength: 8
+      maxLength: 100
+      # Additional requirements can be configured here
+    username:
+      minLength: 3
+      maxLength: 50
+    name:
+      maxLength: 100
+    description:
+      maxLength: 2000
+    phone:
+      pattern: "^\\+?[0-9]{1,3}?[-.\\s]?\\(?[0-9]{1,4}\\)?[-.\\s]?[0-9]{1,4}[-.\\s]?[0-9]{1,9}$"
+      maxLength: 20
+  
+  # Date and time settings
+  datetime:
+    timezone: "UTC"
+    formats:
+      iso-date: "yyyy-MM-dd"
+      iso-datetime: "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'"
+      display-date: "MM/dd/yyyy"
+      display-datetime: "MM/dd/yyyy HH:mm:ss"
+      short-date: "MM/dd/yy"
+      time: "HH:mm:ss"
+      short-time: "HH:mm"
+      full-date: "EEEE, MMMM d, yyyy"
+
+# Logging configuration for common module
+logging:
+  level:
+    com.gradlemedium204.common: INFO
+    # Set to DEBUG for more detailed logs during development
+    # com.gradlemedium204.common: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+# Spring Framework Configuration
+spring:
+  # Jackson JSON configuration
+  jackson:
+    date-format: "yyyy-MM-dd'T'HH:mm:ss.SSSZ"
+    default-property-inclusion: NON_NULL
+    serialization:
+      WRITE_DATES_AS_TIMESTAMPS: false
+      FAIL_ON_EMPTY_BEANS: false
+    deserialization:
+      FAIL_ON_UNKNOWN_PROPERTIES: false
+      ACCEPT_SINGLE_VALUE_AS_ARRAY: true
+    time-zone: "UTC"
+  
+  # JPA configuration if applicable
+  jpa:
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+        format_sql: true
+    open-in-view: false
+
+# API configuration for common responses
+api:
+  response:
+    # Default HTTP status codes
+    success-code: 200
+    error-code: 400
+    not-found-code: 404
+    unauthorized-code: 401
+    
+    # Default messages
+    not-found-message: "Resource not found"
+    validation-error-message: "Validation failed"
+    unauthorized-message: "Unauthorized access"
+    generic-error-message: "An unexpected error occurred"
+
+# AWS Service Integration Configuration
+aws:
+  # SNS Configuration
+  sns:
+    enabled: true
+    region: us-east-1
+    # Additional SNS settings would be added here
+  
+  # SQS Configuration
+  sqs:
+    enabled: true
+    region: us-east-1
+    # Additional SQS settings would be added here
+  
+  # DynamoDB Configuration
+  dynamodb:
+    enabled: true
+    region: us-east-1
+    endpoint: "" # Optional local endpoint for development
+    # Additional DynamoDB settings would be added here

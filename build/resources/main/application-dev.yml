@@ -1,0 +1,132 @@
+# Development environment specific configuration properties for gradlemedium204
+# This file overrides the settings in application.yml for development environment
+
+# Server configuration
+server:
+  port: 8080
+  error:
+    include-stacktrace: always
+    include-message: always
+
+# Spring configuration
+spring:
+  # Database configuration for development
+  datasource:
+    url: jdbc:h2:mem:gradlemedium204db_dev
+    username: sa
+    password: 
+    driver-class-name: org.h2.Driver
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        format_sql: true
+  h2:
+    console:
+      enabled: true
+      settings:
+        web-allow-others: true  # Allow remote H2 console access in development
+  
+  # Devtools
+  devtools:
+    restart:
+      enabled: true
+    livereload:
+      enabled: true
+
+# AWS Configuration - Use LocalStack in development
+aws:
+  credentials:
+    access-key: test-access-key
+    secret-key: test-secret-key
+  region: us-east-1
+  endpoint-override:
+    enabled: true
+  # SNS configuration with LocalStack
+  sns:
+    endpoint: http://localhost:4566
+    auto-create-topics: true
+  # SQS configuration with LocalStack
+  sqs:
+    endpoint: http://localhost:4566
+    auto-create-queues: true
+  # DynamoDB configuration with LocalStack
+  dynamodb:
+    endpoint: http://localhost:4566
+    auto-create-tables: true
+
+# Management and Monitoring
+management:
+  endpoints:
+    web:
+      exposure:
+        include: '*'  # Expose all actuator endpoints in development
+  endpoint:
+    health:
+      show-details: always
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+
+# Logging configuration for development
+logging:
+  level:
+    root: INFO
+    com.gradlemedium204: DEBUG
+    org.springframework: INFO
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE  # Show SQL parameter values
+    com.amazonaws: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+
+# Module specific development configurations
+product-catalog:
+  cache:
+    enabled: false  # Disable cache in development for easy testing
+  image:
+    storage-path: /tmp/dev-product-images
+
+user-management:
+  security:
+    jwt:
+      secret: dev-jwt-secret-key
+      expiration: 86400000  # 24 hours in milliseconds
+  registration:
+    require-email-verification: false  # Disable email verification in development
+
+order-processing:
+  payment:
+    gateway-url: http://localhost:9090/mock-payment
+    simulation:
+      enabled: true  # Enable payment simulation in development
+      success-rate: 95  # 95% of payments succeed in simulation
+  shipping:
+    simulation:
+      enabled: true  # Enable shipping simulation
+
+notification-service:
+  email:
+    enabled: false  # Disable actual email sending in development
+    simulation:
+      enabled: true  # Enable email simulation
+      output-dir: /tmp/dev-emails
+  sms:
+    enabled: false  # Disable actual SMS sending in development
+    simulation:
+      enabled: true
+  push:
+    enabled: false
+
+# Feature flags for development
+features:
+  new-product-search: true
+  enhanced-order-tracking: true
+  social-login: true
+
+# TODO: Add mock service configuration for integration testing
+# TODO: Configure CORS settings for frontend development
+# FIXME: Local AWS credentials should be moved to environment variables
