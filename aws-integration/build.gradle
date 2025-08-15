@@ -12,8 +12,8 @@ apply plugin: 'io.spring.dependency-management'
 
 group = 'com.example.gradlemedium204'
 version = '0.1.0-SNAPSHOT'
-sourceCompatibility = JavaVersion.VERSION_1_8
-targetCompatibility = JavaVersion.VERSION_1_8
+sourceCompatibility = JavaVersion.VERSION_17
+targetCompatibility = JavaVersion.VERSION_17
 
 dependencyManagement {
     imports {
@@ -42,8 +42,8 @@ dependencies {
     implementation 'com.amazonaws:aws-java-sdk-dynamodb:1.11.300'
     
     // Lombok
-    compileOnly 'org.projectlombok:lombok:1.16.20'
-    annotationProcessor 'org.projectlombok:lombok:1.16.20'
+    compileOnly "org.projectlombok:lombok:${lombokVersion}"
+    annotationProcessor "org.projectlombok:lombok:${lombokVersion}"
     
     // JSON Processing
     implementation 'com.fasterxml.jackson.core:jackson-databind:2.9.0'

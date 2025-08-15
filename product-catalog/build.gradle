@@ -10,9 +10,9 @@ apply plugin: 'java'
 apply plugin: 'io.spring.dependency-management'
 apply plugin: 'jacoco'
 
-// Set source compatibility for Java 8
-sourceCompatibility = 1.8
-targetCompatibility = 1.8
+// Set source compatibility for Java 17
+sourceCompatibility = 17
+targetCompatibility = 17
 
 dependencyManagement {
     imports {
@@ -42,8 +42,8 @@ dependencies {
     implementation('org.springframework.boot:spring-boot-starter-actuator')
     
     // Lombok for reducing boilerplate code
-    compileOnly('org.projectlombok:lombok:1.16.20')
-    annotationProcessor('org.projectlombok:lombok:1.16.20')
+    compileOnly("org.projectlombok:lombok:${lombokVersion}")
+    annotationProcessor("org.projectlombok:lombok:${lombokVersion}")
     
     // Database dependencies
     runtimeOnly('com.h2database:h2:1.4.196')

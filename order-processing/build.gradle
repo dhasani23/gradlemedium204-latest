@@ -11,6 +11,9 @@ apply plugin: 'io.spring.dependency-management'
 
 description = 'Order processing module for managing the complete order lifecycle'
 
+sourceCompatibility = 17
+targetCompatibility = 17
+
 dependencyManagement {
     imports {
         mavenBom "org.springframework.boot:spring-boot-dependencies:${springBootVersion}"
@@ -38,8 +41,8 @@ dependencies {
     implementation('org.json:json:20180130')
     
     // Lombok for reducing boilerplate code
-    compileOnly('org.projectlombok:lombok:1.16.20')
-    annotationProcessor('org.projectlombok:lombok:1.16.20')
+    compileOnly("org.projectlombok:lombok:${lombokVersion}")
+    annotationProcessor("org.projectlombok:lombok:${lombokVersion}")
     
     // H2 database for local development and testing
     runtimeOnly('com.h2database:h2:1.4.196')

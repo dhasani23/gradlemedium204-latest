@@ -10,8 +10,8 @@ apply plugin: 'io.spring.dependency-management'
 
 description = 'Common utilities and shared components module'
 
-sourceCompatibility = 1.8
-targetCompatibility = 1.8
+sourceCompatibility = 17
+targetCompatibility = 17
 
 dependencyManagement {
     imports {
@@ -47,8 +47,8 @@ dependencies {
     implementation 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.9.0'
     
     // Lombok for boilerplate reduction
-    compileOnly 'org.projectlombok:lombok:1.16.20'
-    annotationProcessor 'org.projectlombok:lombok:1.16.20'
+    compileOnly "org.projectlombok:lombok:${lombokVersion}"
+    annotationProcessor "org.projectlombok:lombok:${lombokVersion}"
     
     // Logging
     implementation 'org.slf4j:slf4j-api:1.7.25'

@@ -8,8 +8,8 @@
 apply plugin: 'java'
 apply plugin: 'io.spring.dependency-management'
 
-sourceCompatibility = JavaVersion.VERSION_1_8
-targetCompatibility = JavaVersion.VERSION_1_8
+sourceCompatibility = JavaVersion.VERSION_17
+targetCompatibility = JavaVersion.VERSION_17
 
 description = 'User Management Module for the gradlemedium204 application'
 
@@ -25,10 +25,15 @@ dependencies {
     implementation project(':aws-integration')
     
     // Spring Boot dependencies
-    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation('org.springframework.boot:spring-boot-starter-web') {
+        exclude group: 'javax.servlet', module: 'javax.servlet-api'
+    }
     implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
     implementation 'org.springframework.boot:spring-boot-starter-security'
     implementation 'org.springframework.boot:spring-boot-starter-validation'
+    
+    // Jakarta Servlet 6.0.0 dependency
+    implementation 'jakarta.servlet:jakarta.servlet-api:6.0.0'
     
     // JWT for authentication
     implementation 'io.jsonwebtoken:jjwt:0.9.0'
@@ -37,8 +42,8 @@ dependencies {
     implementation 'com.h2database:h2:1.4.196'
     
     // Lombok for reducing boilerplate code
-    compileOnly 'org.projectlombok:lombok:1.16.20'
-    annotationProcessor 'org.projectlombok:lombok:1.16.20'
+    compileOnly "org.projectlombok:lombok:${lombokVersion}"
+    annotationProcessor "org.projectlombok:lombok:${lombokVersion}"
     
     // AWS dependencies will be available via the aws-integration module
     
